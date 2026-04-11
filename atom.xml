@@ -18,7 +18,7 @@
         <title>23 种设计模式完整指南 - C++实现详解</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2025/11/02/2025-11-02-design-patterns-in-cpp/"/>
         <content type="html">&lt;div class=&#34;note primary&#34;&gt;
-&lt;p&gt;本章讲解 23 种设计模式并提供 C++ 代码示例。&lt;/p&gt;
+&lt;p&gt;本文系统讲解 23 种设计模式（创建型 5 种、结构型 7 种、行为型 11 种），结合 SOLID 原则与 C++ 代码示例，助你全面提升软件架构能力。&lt;/p&gt;
 &lt;/div&gt;
 &lt;h1 id=&#34;23-种设计模式完整指南-c实现详解&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#23-种设计模式完整指南-c实现详解&#34;&gt;#&lt;/a&gt; 23 种设计模式完整指南 - C++ 实现详解&lt;/h1&gt;
 &lt;h2 id=&#34;目录&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#目录&#34;&gt;#&lt;/a&gt; 目录&lt;/h2&gt;
@@ -805,7 +805,7 @@
         <title>全局对象析构陷阱：为什么不能依赖其他全局或单例对象</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2025/11/01/2025-11-01-global-destruct-trap/"/>
         <content type="html">&lt;div class=&#34;note primary&#34;&gt;
-&lt;p&gt;本章讲解 C++ 全局对象析构问题及安全实践框架。&lt;/p&gt;
+&lt;p&gt;本文深入讲解 C++ 全局对象与单例模式的析构顺序问题，揭示静态初始化顺序灾难的成因，并提供安全编程实践方案。&lt;/p&gt;
 &lt;/div&gt;
 &lt;h1 id=&#34;为什么全局对象的析构函数里不能使用其他全局对象或单例对象的方法&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#为什么全局对象的析构函数里不能使用其他全局对象或单例对象的方法&#34;&gt;#&lt;/a&gt; 为什么全局对象的析构函数里不能使用其他全局对象或单例对象的方法&lt;/h1&gt;
 &lt;h2 id=&#34;引言&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#引言&#34;&gt;#&lt;/a&gt; 引言&lt;/h2&gt;
@@ -902,7 +902,7 @@
         <title>C++ ThreadPool：02. BlockingQueue 的实现</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2025/03/18/2025-04-threadpool-by-cpp-02-blockingqueue-md/"/>
         <content type="html">&lt;div class=&#34;note primary&#34;&gt;
-&lt;p&gt;本章完成 java 四种 BlockingQueue 的 C++ 实现&lt;/p&gt;
+&lt;p&gt;本文详细讲解 Java 四种阻塞队列（ArrayBlockingQueue、LinkedBlockingQueue、SynchronousQueue、PriorityBlockingQueue）的 C++ 实现方案。&lt;/p&gt;
 &lt;/div&gt;
 &lt;h2 id=&#34;原有-blockingqueue&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#原有-blockingqueue&#34;&gt;#&lt;/a&gt; 原有 BlockingQueue&lt;/h2&gt;
 &lt;ul&gt;
@@ -934,7 +934,7 @@
         <title>C++ ThreadPool：01. Java ThreadPoolExecutor 的 C++ 实现</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2025/03/17/2025-04-threadpool-by-cpp-01-fwk/"/>
         <content type="html">&lt;div class=&#34;note primary&#34;&gt;
-&lt;p&gt;本章搭建 java ThreadPoolExecutor 线程池的 C++ 简易实现框架&lt;/p&gt;
+&lt;p&gt;本文搭建 Java ThreadPoolExecutor 线程池的 C++ 简易实现框架，介绍核心参数概念与各组件的基础功能设计，为后续实现做铺垫。&lt;/p&gt;
 &lt;/div&gt;
 &lt;h2 id=&#34;简介&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#简介&#34;&gt;#&lt;/a&gt; 简介&lt;/h2&gt;
 &lt;p&gt;近期想加固多线程场景编程能力，想使用 C++ 实现一套类似 Java  &lt;code&gt;ThreadPoolExecutor&lt;/code&gt;  的线程池。本章介绍各组件的基础功能框架。&lt;/p&gt;
@@ -973,7 +973,10 @@
         <id>https://haust-kevin.github.io/2025/03/16/2025-03-understanding-of-shared-from-this/</id>
         <title>C++：深入理解 std::enable_shared_from_this 与 shared_from_this</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2025/03/16/2025-03-understanding-of-shared-from-this/"/>
-        <content type="html">&lt;h1 id=&#34;c深入理解-stdenable_shared_from_this-与-shared_from_this&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#c深入理解-stdenable_shared_from_this-与-shared_from_this&#34;&gt;#&lt;/a&gt; C++：深入理解 std::enable_shared_from_this 与 shared_from_this&lt;/h1&gt;
+        <content type="html">&lt;div class=&#34;note primary&#34;&gt;
+&lt;p&gt;本文深入讲解 C++ 中 std::enable_shared_from_this 与 shared_from_this 的原理与使用场景，涵盖异步回调、对象生命周期管理及常见陷阱分析。&lt;/p&gt;
+&lt;/div&gt;
+&lt;h1 id=&#34;c深入理解-stdenable_shared_from_this-与-shared_from_this&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#c深入理解-stdenable_shared_from_this-与-shared_from_this&#34;&gt;#&lt;/a&gt; C++：深入理解 std::enable_shared_from_this 与 shared_from_this&lt;/h1&gt;
 &lt;h2 id=&#34;为什么以及何时使用-shared_from_this&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#为什么以及何时使用-shared_from_this&#34;&gt;#&lt;/a&gt; 为什么以及何时使用 shared_from_this&lt;/h2&gt;
 &lt;h3 id=&#34;shared_from_this-的作用&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#shared_from_this-的作用&#34;&gt;#&lt;/a&gt; shared_from_this 的作用&lt;/h3&gt;
 &lt;p&gt;在面向对象编程中，常常需要在对象的成员函数中获取指向自身的智能指针，以确保对象在某些操作（特别是异步操作）期间的生命周期。 &lt;code&gt;std::enable_shared_from_this&lt;/code&gt;  和  &lt;code&gt;shared_from_this&lt;/code&gt;  正是为了解决这一需求而设计。&lt;/p&gt;
@@ -1136,7 +1139,10 @@
         <id>https://haust-kevin.github.io/2025/02/16/2025-02-openharmony-ipc/</id>
         <title>OpenHarmony：IPC 通信编程范式</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2025/02/16/2025-02-openharmony-ipc/"/>
-        <content type="html">&lt;h2 id=&#34;简介&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#简介&#34;&gt;#&lt;/a&gt; 简介&lt;/h2&gt;
+        <content type="html">&lt;div class=&#34;note primary&#34;&gt;
+&lt;p&gt;本文详细介绍 OpenHarmony IPC 通信编程范式，涵盖 iService 定义、Proxy 客户端代理、Stub 服务端接收以及 Service 业务实现的完整开发流程与代码示例。&lt;/p&gt;
+&lt;/div&gt;
+&lt;h2 id=&#34;简介&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#简介&#34;&gt;#&lt;/a&gt; 简介&lt;/h2&gt;
 &lt;p&gt;对于 OpenHarmony 的 IPC 框架，每个部件都需要用到。本文将介绍 OpenHarmony 的进程间通信原理，并提供相应的代码示例。&lt;br /&gt;
 IPC 和 RPC 通常采用客户端 - 服务器（Client-Server）模型，在使用时，请求服务的（Client）一端进程可获取提供服务（Server）一端所在进程的代理（Proxy），并通过此代理读写数据来实现进程间的数据通信。&lt;br /&gt;
 &lt;img data-src=&#34;https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/20250217000734143.png&#34; alt=&#34;&#34; /&gt;&lt;/p&gt;
@@ -1168,7 +1174,10 @@ Service 会实现 接口类的所有业务函数。&lt;/p&gt;
         <id>https://haust-kevin.github.io/2025/01/26/2025-01-singleton-in-so/</id>
         <title>单例模式的陷阱</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2025/01/26/2025-01-singleton-in-so/"/>
-        <content type="html">&lt;p&gt;最近在写代码时发现了一个很奇怪的现象，单例模式生成的单例实例在同一进程中出现了多次。在此记录一下。&lt;/p&gt;
+        <content type="html">&lt;div class=&#34;note primary&#34;&gt;
+&lt;p&gt;本文深入探讨 C++ 单例模式在动态链接库中的陷阱，揭示在不同 .so 文件中单例实例重复出现的问题及成因，提供安全实现方案。&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;最近在写代码时发现了一个很奇怪的现象，单例模式生成的单例实例在同一进程中出现了多次。在此记录一下。&lt;/p&gt;
 &lt;p&gt;下面是我复现的代码，也可以直接在我的仓库进行下载&lt;/p&gt;
 &lt;p&gt;&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9naXRlZS5jb20vbGl0dGxlLXN3ZWV0LWNvb2tpZS9zaW5nbGV0b25fc29fdGVzdA==&#34;&gt;gitee&lt;/span&gt;&lt;/p&gt;
 &lt;figure class=&#34;highlight shell&#34;&gt;&lt;figcaption data-lang=&#34;Bash&#34;&gt;&lt;/figcaption&gt;&lt;table&gt;&lt;tr&gt;&lt;td data-num=&#34;1&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token function&#34;&gt;git&lt;/span&gt; clone https://gitee.com/little-sweet-cookie/singleton_so_test.git&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/figure&gt;&lt;p&gt;代码包括五个代码文件和一个 makefile 文件&lt;/p&gt;
@@ -1207,11 +1216,7 @@ Service 会实现 接口类的所有业务函数。&lt;/p&gt;
         <title>Rust：环境搭建</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2025/01/19/2025-01-rust-init-env/"/>
         <content type="html">&lt;div class=&#34;note primary&#34;&gt;
-&lt;p&gt;本篇文章指导搭建 Rust 开发环境。通过本文学习，你可以使用集成 IDE 进行 Rust 编程。本文包括：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;安装 rustup 工具链&lt;/li&gt;
-&lt;li&gt;安装 RustRover 集成 IDE&lt;/li&gt;
-&lt;/ol&gt;
+&lt;p&gt;本篇文章指导搭建 Rust 开发环境，详细介绍 rustup 工具链安装与 RustRover IDE 配置，帮助你快速搭建 Rust 开发环境。&lt;/p&gt;
 &lt;/div&gt;
 &lt;h2 id=&#34;安装-rust&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#安装-rust&#34;&gt;#&lt;/a&gt; 安装 Rust&lt;/h2&gt;
 &lt;h3 id=&#34;安装-rustup-管理工具链&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#安装-rustup-管理工具链&#34;&gt;#&lt;/a&gt; 安装 rustup 管理工具链&lt;/h3&gt;
@@ -1234,7 +1239,10 @@ Service 会实现 接口类的所有业务函数。&lt;/p&gt;
         <id>https://haust-kevin.github.io/2024/04/27/2024-04-leetcode-permutation-sequence/</id>
         <title>LeetCode：60. 排列序列</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2024/04/27/2024-04-leetcode-permutation-sequence/"/>
-        <content type="html">&lt;p&gt;原题链接：&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9sZWV0Y29kZS5jbi9wcm9ibGVtcy9wZXJtdXRhdGlvbi1zZXF1ZW5jZS9kZXNjcmlwdGlvbi8=&#34;&gt;60. 排列序列&lt;/span&gt;&lt;br /&gt;
+        <content type="html">&lt;div class=&#34;note primary&#34;&gt;
+&lt;p&gt;本文讲解 LeetCode 第 60 题「排列序列」的解题思路，通过数学分析与递归方法计算第 k 个全排列，学习如何利用阶乘和余数定位确定每一位数字。&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;原题链接：&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9sZWV0Y29kZS5jbi9wcm9ibGVtcy9wZXJtdXRhdGlvbi1zZXF1ZW5jZS9kZXNjcmlwdGlvbi8=&#34;&gt;60. 排列序列&lt;/span&gt;&lt;br /&gt;
 难度分类：&lt;font color=red&gt;Hard&lt;/font&gt;&lt;/p&gt;
 &lt;h2 id=&#34;problem&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#problem&#34;&gt;#&lt;/a&gt; Problem&lt;/h2&gt;
 &lt;p&gt;给出集合 [1,2,3,...,n]，其所有元素共有 n! 种排列。&lt;/p&gt;
@@ -1287,7 +1295,10 @@ Service 会实现 接口类的所有业务函数。&lt;/p&gt;
         <id>https://haust-kevin.github.io/2023/11/03/2023-11-interview-middleware-mq/</id>
         <title>面试指北：消息队列</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2023/11/03/2023-11-interview-middleware-mq/"/>
-        <content type="html">&lt;h2 id=&#34;mq&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#mq&#34;&gt;#&lt;/a&gt; MQ&lt;/h2&gt;
+        <content type="html">&lt;div class=&#34;note primary&#34;&gt;
+&lt;p&gt;本文系统梳理消息队列面试核心知识点，涵盖 MQ 队列模型、发布 - 订阅模型、Kafka 架构、MQ 三大作用与缺点以及常见 MQ 产品对比。&lt;/p&gt;
+&lt;/div&gt;
+&lt;h2 id=&#34;mq&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#mq&#34;&gt;#&lt;/a&gt; MQ&lt;/h2&gt;
 &lt;h3 id=&#34;常见-mq-模型&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#常见-mq-模型&#34;&gt;#&lt;/a&gt; 常见 MQ 模型&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;队列模型&lt;/strong&gt;&lt;br /&gt;
 最简单的消息模型，队列模式，用阻塞队列实现的生产者消费者模式，也可以看作一个队列模型的消息队列。&lt;br /&gt;
@@ -1427,7 +1438,10 @@ Service 会实现 接口类的所有业务函数。&lt;/p&gt;
         <id>https://haust-kevin.github.io/2023/11/01/2023-11-interview-web-spring/</id>
         <title>面试指北：Spring</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2023/11/01/2023-11-interview-web-spring/"/>
-        <content type="html">&lt;h2 id=&#34;framework&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#framework&#34;&gt;#&lt;/a&gt; Framework&lt;/h2&gt;
+        <content type="html">&lt;div class=&#34;note primary&#34;&gt;
+&lt;p&gt;本文系统梳理 Spring 框架面试核心知识点，涵盖 Spring 模块结构、IOC 控制反转与 DI 依赖注入、AOP 面向切面编程及其两种动态代理实现（JDK 与 CGLIB）。&lt;/p&gt;
+&lt;/div&gt;
+&lt;h2 id=&#34;framework&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#framework&#34;&gt;#&lt;/a&gt; Framework&lt;/h2&gt;
 &lt;p&gt;Spring 总共大约有 20 个模块， 由 1300 多个不同的文件构成。 而这些组件被分别整合在核心容器（Core Container） 、 AOP（Aspect Oriented Programming）和设备支持（Instrmentation） 、数据访问与集成（Data Access/Integeration） 、 Web、 消息（Messaging） 、 Test 等 6 个模块中。 以下是 Spring 5 的模块结构图：&lt;br /&gt;
 &lt;img data-src=&#34;https://cdn.jsdelivr.net/gh/haust-Kevin/static@master//images/202311021759403.png&#34; alt=&#34;&#34; /&gt;&lt;/p&gt;
 &lt;ul&gt;
@@ -1701,7 +1715,10 @@ ApplicationContext 在启动的时候就把所有的 Bean 全部实例化了。�
         <id>https://haust-kevin.github.io/2023/10/28/2023-10-interview-db-redis/</id>
         <title>面试指北：Redis 数据库</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2023/10/28/2023-10-interview-db-redis/"/>
-        <content type="html">&lt;h2 id=&#34;redis&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#redis&#34;&gt;#&lt;/a&gt; Redis&lt;/h2&gt;
+        <content type="html">&lt;div class=&#34;note primary&#34;&gt;
+&lt;p&gt;本文系统梳理 Redis 面试核心知识点，涵盖 Redis 特性、持久化方案（RDB 与 AOF）、过期键删除策略、高并发实现以及集群架构。&lt;/p&gt;
+&lt;/div&gt;
+&lt;h2 id=&#34;redis&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#redis&#34;&gt;#&lt;/a&gt; Redis&lt;/h2&gt;
 &lt;p&gt;Redis，英文全称是 Remote Dictionary Server（远程字典服务），是一个开源的使用 ANSI C 语言编写、支持网络、可基于内存亦可持久化的日志型、Key-Value 数据库，并提供多种语言的 API。&lt;/p&gt;
 &lt;p&gt;与 MySQL 数据库不同的是， Redis 的数据是存在内存中的。它的读写速度非常快，每秒可以处理超过 10 万次读写操作。因此 redis 被广泛应用于缓存，另外， Redis 也经常用来做分布式锁。除此之外， Redis 支持事务、持久化、LUA 脚本、LRU 驱动事件、多种集群方案。&lt;/p&gt;
 &lt;h3 id=&#34;redis-为何这么快&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#redis-为何这么快&#34;&gt;#&lt;/a&gt; Redis 为何这么快&lt;/h3&gt;
@@ -1998,8 +2015,7 @@ XX ：只在键已经存在时，才对键进行设置操作。&lt;/p&gt;
 &lt;li&gt;redis-cluster 采用去中心化的思想，没有中心节点的说法，客户端与 Redis 节点直连，不需要中间代理层，客户端不需要连接集群所有节点，连接集群中任何一个可用节点即可。&lt;/li&gt;
 &lt;/ul&gt;
 </content>
-        <category term="面试指北" scheme="https://haust-kevin.github.io/categories/%E9%9D%A2%E8%AF%95%E6%8C%87%E5%8C%97/" />
-        <category term="数据库" scheme="https://haust-kevin.github.io/categories/%E9%9D%A2%E8%AF%95%E6%8C%87%E5%8C%97/%E6%95%B0%E6%8D%AE%E5%BA%93/" />
+        <category term="数据库" scheme="https://haust-kevin.github.io/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/" />
         <category term="八股文" scheme="https://haust-kevin.github.io/tags/%E5%85%AB%E8%82%A1%E6%96%87/" />
         <category term="数据库" scheme="https://haust-kevin.github.io/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/" />
         <category term="Redis" scheme="https://haust-kevin.github.io/tags/Redis/" />
@@ -2009,7 +2025,10 @@ XX ：只在键已经存在时，才对键进行设置操作。&lt;/p&gt;
         <id>https://haust-kevin.github.io/2023/10/28/2023-10-interview-db-mysql/</id>
         <title>面试指北：MySQL 数据库</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2023/10/28/2023-10-interview-db-mysql/"/>
-        <content type="html">&lt;h2 id=&#34;事务&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#事务&#34;&gt;#&lt;/a&gt; 事务&lt;/h2&gt;
+        <content type="html">&lt;div class=&#34;note primary&#34;&gt;
+&lt;p&gt;本文系统梳理 MySQL 面试核心知识点，涵盖事务特性（ACID）、隔离级别、并发问题（脏读、幻读等）、MVCC 机制以及索引原理与优化策略。&lt;/p&gt;
+&lt;/div&gt;
+&lt;h2 id=&#34;事务&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#事务&#34;&gt;#&lt;/a&gt; 事务&lt;/h2&gt;
 &lt;p&gt;数据库中的事务是指对数据库执行一批操作，在同一个事务当中，这些操作最终要么全部执行成功，要么全部失败，不会存在部分成功的情况。&lt;/p&gt;
 &lt;h3 id=&#34;acid&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#acid&#34;&gt;#&lt;/a&gt; ACID&lt;/h3&gt;
 &lt;p&gt;事务具有四个特征：原子性（ Atomicity ）、一致性（ Consistency ）、隔离性（ Isolation ）和持久性（ Durability ）。这四个特性简称为 ACID 特性。&lt;/p&gt;
@@ -2146,8 +2165,7 @@ MySQL 在遇到字符串和数字比较的时候，会自动把字符串转为�
 &lt;li&gt;优化器选错索引&lt;/li&gt;
 &lt;/ul&gt;
 </content>
-        <category term="面试指北" scheme="https://haust-kevin.github.io/categories/%E9%9D%A2%E8%AF%95%E6%8C%87%E5%8C%97/" />
-        <category term="数据库" scheme="https://haust-kevin.github.io/categories/%E9%9D%A2%E8%AF%95%E6%8C%87%E5%8C%97/%E6%95%B0%E6%8D%AE%E5%BA%93/" />
+        <category term="数据库" scheme="https://haust-kevin.github.io/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/" />
         <category term="八股文" scheme="https://haust-kevin.github.io/tags/%E5%85%AB%E8%82%A1%E6%96%87/" />
         <category term="数据库" scheme="https://haust-kevin.github.io/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/" />
         <category term="MySQL" scheme="https://haust-kevin.github.io/tags/MySQL/" />
@@ -2157,7 +2175,10 @@ MySQL 在遇到字符串和数字比较的时候，会自动把字符串转为�
         <id>https://haust-kevin.github.io/2023/10/26/2023-10-interview-jvm/</id>
         <title>面试指北：Java 虚拟机</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2023/10/26/2023-10-interview-jvm/"/>
-        <content type="html">&lt;h2 id=&#34;内存区域&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#内存区域&#34;&gt;#&lt;/a&gt; 内存区域&lt;/h2&gt;
+        <content type="html">&lt;div class=&#34;note primary&#34;&gt;
+&lt;p&gt;本文系统梳理 Java 虚拟机核心知识点，涵盖运行时内存区域划分、对象内存布局、偏向锁原理以及 JVM 调优相关概念。&lt;/p&gt;
+&lt;/div&gt;
+&lt;h2 id=&#34;内存区域&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#内存区域&#34;&gt;#&lt;/a&gt; 内存区域&lt;/h2&gt;
 &lt;h3 id=&#34;java-内存区域划分&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#java-内存区域划分&#34;&gt;#&lt;/a&gt; Java 内存区域划分&lt;/h3&gt;
 &lt;p&gt;Java 虚拟机规范规定的区域分为以下 5 个部分：&lt;/p&gt;
 &lt;ul&gt;
@@ -2514,7 +2535,10 @@ CMS 使用 增量更新的方式解决「对象消失」的问题。&lt;/p&gt;
         <id>https://haust-kevin.github.io/2023/10/25/2023-10-interview-Java-basic/</id>
         <title>面试指北：Java 基础</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2023/10/25/2023-10-interview-Java-basic/"/>
-        <content type="html">&lt;h2 id=&#34;面向对象&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#面向对象&#34;&gt;#&lt;/a&gt; 面向对象&lt;/h2&gt;
+        <content type="html">&lt;div class=&#34;note primary&#34;&gt;
+&lt;p&gt;本文系统梳理 Java 面试高频考点，涵盖面向对象三大特性、String 与可变字符串、异常体系、四种引用方式以及容器集合框架与 HashMap 底层原理。&lt;/p&gt;
+&lt;/div&gt;
+&lt;h2 id=&#34;面向对象&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#面向对象&#34;&gt;#&lt;/a&gt; 面向对象&lt;/h2&gt;
 &lt;h3 id=&#34;面向对象的三大特征&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#面向对象的三大特征&#34;&gt;#&lt;/a&gt; 面向对象的三大特征&lt;/h3&gt;
 &lt;p&gt;面向对象的程序设计方法具有三个基本特征：封装、继承、多态。&lt;br /&gt;
 &lt;strong&gt;封装&lt;/strong&gt;指的是将对象的实现细节隐藏起来，然后通过一些公用方法来暴露该对象的功能；&lt;br /&gt;
@@ -2789,7 +2813,10 @@ start () 方法用于启动线程，run () 方法用于执行线程的运行时�
         <id>https://haust-kevin.github.io/2023/10/24/2023-10-interview-network/</id>
         <title>面试指北：计算机网络</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2023/10/24/2023-10-interview-network/"/>
-        <content type="html">&lt;h2 id=&#34;osi-七层网络模型&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#osi-七层网络模型&#34;&gt;#&lt;/a&gt; OSI 七层网络模型&lt;/h2&gt;
+        <content type="html">&lt;div class=&#34;note primary&#34;&gt;
+&lt;p&gt;本文系统梳理计算机网络面试核心知识点，涵盖 OSI 七层模型、三次握手与四次挥手流程、TCP 粘包原因分析及解决方案。&lt;/p&gt;
+&lt;/div&gt;
+&lt;h2 id=&#34;osi-七层网络模型&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#osi-七层网络模型&#34;&gt;#&lt;/a&gt; OSI 七层网络模型&lt;/h2&gt;
 &lt;p&gt;OSI 的七层协议主要包括：物理层（physical layer）、数据链路层（data link layer）、网络层（network layer）、运输层（transport layer）、会话层（session layer）、表示层（presentation layer）、应用层（application layer）。&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -3261,7 +3288,7 @@ DNS 解析：将域名解析成 IP 地址&lt;br /&gt;
         <title>冒泡排序、鸡尾酒排序、梳子排序</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2023/10/17/2023-10-bubble-sort/"/>
         <content type="html">&lt;div class=&#34;note primary&#34;&gt;
-&lt;p&gt;冒泡排序及其变种&lt;/p&gt;
+&lt;p&gt;本文详细介绍冒泡排序的三种变体：冒泡排序、鸡尾酒排序和梳子排序的原理分析与 C++ 代码实现。&lt;/p&gt;
 &lt;/div&gt;
 &lt;h1 id=&#34;冒泡排序&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#冒泡排序&#34;&gt;#&lt;/a&gt; 冒泡排序&lt;/h1&gt;
 &lt;h2 id=&#34;介绍&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#介绍&#34;&gt;#&lt;/a&gt; 介绍&lt;/h2&gt;
@@ -3309,7 +3336,7 @@ DNS 解析：将域名解析成 IP 地址&lt;br /&gt;
         <title>三国杀官方原画</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2023/09/04/2023-09-sgs-wallpaper/"/>
         <content type="html">&lt;div class=&#34;note primary&#34;&gt;
-&lt;p&gt;官方公开的原画。&lt;/p&gt;
+&lt;p&gt;本文分享三国杀官方公开的原画作品，包含二十四节气系列精美图片，汇总了从立春到大寒的节气主题插画。&lt;/p&gt;
 &lt;/div&gt;
 &lt;p&gt;最近在找 DIY 三国杀武将制图的资料，发现三国杀官方有公开的部分原画，我通过 Python 提取出来给大家分享一下。&lt;/p&gt;
 &lt;h1 id=&#34;二十四节气&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#二十四节气&#34;&gt;#&lt;/a&gt; 二十四节气&lt;/h1&gt;
@@ -3584,7 +3611,7 @@ DNS 解析：将域名解析成 IP 地址&lt;br /&gt;
         <title>罗翔说刑法：重刑主义</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2023/08/22/2023-08-%E7%BD%97%E7%BF%94%E8%B0%88%E3%80%8A%E9%87%8D%E5%88%91%E4%B8%BB%E4%B9%89%E3%80%8B/"/>
         <content type="html">&lt;div class=&#34;note primary&#34;&gt;
-&lt;h1 id=&#34;罗翔说刑法网络判案人均死刑聊聊重刑主义概要与观后感&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#罗翔说刑法网络判案人均死刑聊聊重刑主义概要与观后感&#34;&gt;#&lt;/a&gt; 罗翔说刑法：《网络判案，人均死刑？聊聊重刑主义》—— 概要与观后感&lt;/h1&gt;
+&lt;p&gt;本文为罗翔老师关于「重刑主义」的刑法课堂笔记，通过「偷花案」等案例探讨刑罚原则，解析重刑主义为何不能解决社会问题。&lt;/p&gt;
 &lt;/div&gt;
 &lt;h2 id=&#34;一-原视频信息&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#一-原视频信息&#34;&gt;#&lt;/a&gt; 一、原视频信息&lt;/h2&gt;
 &lt;ul&gt;
@@ -3679,7 +3706,7 @@ DNS 解析：将域名解析成 IP 地址&lt;br /&gt;
         <title>狂人日记</title>
         <link rel="alternate" href="https://haust-kevin.github.io/2023/08/20/2023-08-%E7%8B%82%E4%BA%BA%E6%97%A5%E8%AE%B0/"/>
         <content type="html">&lt;div class=&#34;note primary&#34;&gt;
-&lt;p&gt;重温《狂人日记》，就像是重新穿越时光回到了一个扑朔迷离的内心世界。每一段都是对人性深刻探索的旅程，通过主人公的独白，我们能感受到他内心的冲突、挣扎和反思。作品以幽默的笔触揭示了社会的荒谬，同时也展示了个体在困境中的无奈。在这片文字的海洋中，我们或许能找到一丝启示，一个更加清晰的思考角度，甚至是对现实的勇敢直面。《狂人日记》不仅仅是一部文学作品，更是一次对自我和社会的深刻审视，值得每个人在不同的生命阶段多次品味。无论是初读还是再读，它都能带给我们新的领悟和共鸣，让我们更加深刻地思考人性与世界，即使《狂人日记》的著作环境已是百年前，仍能带给我们无比的震撼。&lt;/p&gt;
+&lt;p&gt;重温鲁迅经典小说《狂人日记》，跟随日记主人的独白，深入探索人性的矛盾与挣扎，揭示社会的荒谬与吃人的本质。&lt;/p&gt;
 &lt;/div&gt;
 &lt;h1 id=&#34;全文&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#全文&#34;&gt;#&lt;/a&gt; 全文&lt;/h1&gt;
 &lt;h2 id=&#34;序言&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#序言&#34;&gt;#&lt;/a&gt; 序言&lt;/h2&gt;

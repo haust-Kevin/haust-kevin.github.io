@@ -8,11 +8,361 @@
     <author>
       <name>小饼干</name>
     </author>
-    <updated>2025-11-02T13:44:08.000Z</updated>
+    <updated>2026-04-12T09:35:00.000Z</updated>
     <category term="开发" />
     <category term="技术" />
     <category term="后端" />
     <category term="Java" />
+    <entry>
+        <id>https://haust-kevin.github.io/2026/04/12/2026-04-12-playwright-mcp-usage/</id>
+        <title>Playwright MCP 使用指南</title>
+        <link rel="alternate" href="https://haust-kevin.github.io/2026/04/12/2026-04-12-playwright-mcp-usage/"/>
+        <content type="html">&lt;div class=&#34;note primary&#34;&gt;
+&lt;p&gt;本文详细介绍 Playwright MCP 的配置与使用方法，帮助你在 AI 助手中实现强大的浏览器自动化能力，支持网页导航、表单填写、截图捕获等丰富功能。&lt;/p&gt;
+&lt;/div&gt;
+&lt;h1 id=&#34;playwright-mcp-使用指南&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#playwright-mcp-使用指南&#34;&gt;#&lt;/a&gt; Playwright MCP 使用指南&lt;/h1&gt;
+&lt;p&gt;在 AI 辅助开发领域，让 AI 能够控制浏览器执行自动化操作是一个重要的能力需求。Playwright MCP 作为 Microsoft 官方提供的 Model Context Protocol 实现，让 AI 助手能够通过结构化的可访问性快照与网页进行交互，无需依赖视觉模型即可完成各种浏览器操作。&lt;/p&gt;
+&lt;p&gt;本文将详细介绍 Playwright MCP 的安装配置和使用方法，帮助你打造更智能的开发环境。&lt;/p&gt;
+&lt;h2 id=&#34;什么是-playwright-mcp&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#什么是-playwright-mcp&#34;&gt;#&lt;/a&gt; 什么是 Playwright MCP？&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Playwright MCP&lt;/strong&gt; 是一个基于 Model Context Protocol 的浏览器自动化服务器，使用 Playwright 框架实现。它能够让大语言模型通过结构化的可访问性快照与网页进行交互，无需截图或视觉模型即可完成各种浏览器操作。&lt;/p&gt;
+&lt;p&gt;Playwright MCP 具有以下特点：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;轻量高效&lt;/strong&gt;：基于结构化数据运行，快速、轻量且确定性高&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;多浏览器支持&lt;/strong&gt;：支持 Chrome、Firefox、WebKit、Edge 等多种浏览器&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;灵活运行&lt;/strong&gt;：支持有头模式和无头模式&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;广泛集成&lt;/strong&gt;：支持 VS Code、Cursor、Claude Desktop、OpenCode 等多种 AI 助手&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;playwright-mcp-能做什么&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#playwright-mcp-能做什么&#34;&gt;#&lt;/a&gt; Playwright MCP 能做什么？&lt;/h2&gt;
+&lt;p&gt;通过 Playwright MCP，你的 AI 助手可以获得以下浏览器自动化能力：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;🌐 网页导航&lt;/strong&gt;：访问任意 URL，加载网页内容&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;👆 元素点击&lt;/strong&gt;：点击按钮、链接、图片等各种页面元素&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;⌨️ 表单填写&lt;/strong&gt;：输入文本、填写表单、选择选项&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;📸 截图捕获&lt;/strong&gt;：截取页面截图，支持可视区域和全页面截图&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;📄 PDF 生成&lt;/strong&gt;：将网页导出为 PDF 文件&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;🔍 元素悬停&lt;/strong&gt;：悬停在特定元素上触发交互&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;📋 标签管理&lt;/strong&gt;：创建、关闭、切换浏览器标签页&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;🌐 网络请求&lt;/strong&gt;：监控和分析网络请求&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;🛠️ 开发者工具&lt;/strong&gt;：访问浏览器开发者工具&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;在-opencode-中配置-playwright-mcp&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#在-opencode-中配置-playwright-mcp&#34;&gt;#&lt;/a&gt; 在 OpenCode 中配置 Playwright MCP&lt;/h2&gt;
+&lt;p&gt;OpenCode 支持本地部署 Playwright MCP Server。下面详细介绍配置步骤。&lt;/p&gt;
+&lt;h3 id=&#34;前置要求&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#前置要求&#34;&gt;#&lt;/a&gt; 前置要求&lt;/h3&gt;
+&lt;p&gt;在开始配置之前，确保已安装以下环境：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Node.js&lt;/strong&gt;：建议 v18 或更高版本&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;npm&lt;/strong&gt;：Node.js 包管理器&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;浏览器&lt;/strong&gt;：Chrome、Firefox、WebKit、Edge 中至少安装一个&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;步骤一安装-playwright-浏览器&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#步骤一安装-playwright-浏览器&#34;&gt;#&lt;/a&gt; 步骤一：安装 Playwright 浏览器&lt;/h3&gt;
+&lt;p&gt;如果本地没有安装 Playwright 浏览器，需要先安装：&lt;/p&gt;
+&lt;figure class=&#34;highlight bash&#34;&gt;&lt;figcaption data-lang=&#34;bash&#34;&gt;&lt;/figcaption&gt;&lt;table&gt;&lt;tr&gt;&lt;td data-num=&#34;1&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token comment&#34;&gt;# 安装 Chromium（默认）&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;2&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;npx playwright &lt;span class=&#34;token function&#34;&gt;install&lt;/span&gt; chromium&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;3&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;4&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token comment&#34;&gt;# 或安装所有浏览器&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;5&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;npx playwright &lt;span class=&#34;token function&#34;&gt;install&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/figure&gt;&lt;h3 id=&#34;步骤二配置-opencodejsonc&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#步骤二配置-opencodejsonc&#34;&gt;#&lt;/a&gt; 步骤二：配置 opencode.jsonc&lt;/h3&gt;
+&lt;p&gt;在项目根目录创建或编辑  &lt;code&gt;opencode.jsonc&lt;/code&gt;  文件，添加以下配置内容：&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;language-jsonc&#34;&gt;&amp;#123;
+  &amp;quot;$schema&amp;quot;: &amp;quot;https://opencode.ai/config.json&amp;quot;,
+  &amp;quot;mcp&amp;quot;: &amp;#123;
+    &amp;quot;playwright&amp;quot;: &amp;#123;
+      &amp;quot;type&amp;quot;: &amp;quot;local&amp;quot;,
+      &amp;quot;command&amp;quot;: [
+        &amp;quot;npx&amp;quot;,
+        &amp;quot;@playwright/mcp@latest&amp;quot;
+      ],
+      &amp;quot;enabled&amp;quot;: true
+    &amp;#125;
+  &amp;#125;
+&amp;#125;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;配置项详细说明：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;配置项&lt;/th&gt;
+&lt;th&gt;说明&lt;/th&gt;
+&lt;th&gt;必填&lt;/th&gt;
+&lt;th&gt;示例值&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;mcp&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;MCP 配置根节点&lt;/td&gt;
+&lt;td&gt;是&lt;/td&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;playwright&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;MCP Server 名称&lt;/td&gt;
+&lt;td&gt;是&lt;/td&gt;
+&lt;td&gt;可自定义&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;type&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Server 类型&lt;/td&gt;
+&lt;td&gt;是&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;local&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;command&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;启动命令&lt;/td&gt;
+&lt;td&gt;是&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;[&amp;quot;npx&amp;quot;, &amp;quot;@playwright/mcp@latest&amp;quot;]&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;enabled&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;是否启用&lt;/td&gt;
+&lt;td&gt;否&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;true&lt;/code&gt; （默认）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&#34;步骤三重启-opencode&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#步骤三重启-opencode&#34;&gt;#&lt;/a&gt; 步骤三：重启 OpenCode&lt;/h3&gt;
+&lt;p&gt;配置完成后，需要重启 OpenCode 使配置生效：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;关闭当前 OpenCode 会话&lt;/li&gt;
+&lt;li&gt;重新打开项目目录&lt;/li&gt;
+&lt;li&gt;OpenCode 会自动加载配置文件并启动 MCP Server&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;步骤四验证连接&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#步骤四验证连接&#34;&gt;#&lt;/a&gt; 步骤四：验证连接&lt;/h3&gt;
+&lt;p&gt;让我们从一个简单的例子开始，感受 AI 自动化的魅力。&lt;br /&gt;
+在 opencode 窗口内输入：&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;请打开百度首页 (https://www.baidu.com)，在搜索框里输入&#39;上海天气&#39;，然后搜索。
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&#34;高级配置选项&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#高级配置选项&#34;&gt;#&lt;/a&gt; 高级配置选项&lt;/h3&gt;
+&lt;p&gt;Playwright MCP 支持丰富的配置选项，可以通过命令行参数自定义行为：&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;language-jsonc&#34;&gt;&amp;#123;
+  &amp;quot;mcp&amp;quot;: &amp;#123;
+    &amp;quot;playwright&amp;quot;: &amp;#123;
+      &amp;quot;type&amp;quot;: &amp;quot;local&amp;quot;,
+      &amp;quot;command&amp;quot;: [
+        &amp;quot;npx&amp;quot;,
+        &amp;quot;@playwright/mcp@latest&amp;quot;,
+        &amp;quot;--headless&amp;quot;,
+        &amp;quot;--browser=chromium&amp;quot;,
+        &amp;quot;--viewport-size=1280x720&amp;quot;
+      ],
+      &amp;quot;enabled&amp;quot;: true
+    &amp;#125;
+  &amp;#125;
+&amp;#125;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;常用命令行参数：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;参数&lt;/th&gt;
+&lt;th&gt;说明&lt;/th&gt;
+&lt;th&gt;示例值&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--headless&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;无头模式运行&lt;/td&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--browser&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;指定浏览器&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;chromium&lt;/code&gt; 、 &lt;code&gt;firefox&lt;/code&gt; 、 &lt;code&gt;webkit&lt;/code&gt; 、 &lt;code&gt;msedge&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--port&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;HTTP 服务端口&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;8931&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--viewport-size&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;视口大小&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;1280x720&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;--caps&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;启用功能&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;vision,pdf,devtools&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;总结&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#总结&#34;&gt;#&lt;/a&gt; 总结&lt;/h2&gt;
+&lt;p&gt;通过 Playwright MCP，OpenCode 获得了强大的浏览器自动化能力。你可以直接在 AI 助手中完成网页浏览、表单填写、截图捕获等操作，真正实现「让 AI 帮你操作浏览器」的高效工作体验。&lt;/p&gt;
+&lt;p&gt;无论是自动化测试、数据抓取还是网页操作，Playwright MCP 都能大大提升工作效率。快去按照本文的步骤配置试试吧！&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;&lt;strong&gt;参考文档：&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9naXRodWIuY29tL21pY3Jvc29mdC9wbGF5d3JpZ2h0LW1jcA==&#34;&gt;Playwright MCP 官方 GitHub&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9wbGF5d3JpZ2h0LmRldi8=&#34;&gt;Playwright 官方文档&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9vcGVuY29kZS10dXRvcmlhbC5jb20vZW4vZG9jcy9tY3Atc2VydmVycw==&#34;&gt;OpenCode MCP Servers 官方文档&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        <category term="AI" scheme="https://haust-kevin.github.io/categories/AI/" />
+        <category term="OpenCode" scheme="https://haust-kevin.github.io/categories/AI/OpenCode/" />
+        <category term="MCP" scheme="https://haust-kevin.github.io/tags/MCP/" />
+        <category term="Playwright" scheme="https://haust-kevin.github.io/tags/Playwright/" />
+        <updated>2026-04-12T09:35:00.000Z</updated>
+    </entry>
+    <entry>
+        <id>https://haust-kevin.github.io/2026/04/12/2026-04-12-Connecting-OpenCode-to-GitHub-MCP-Server/</id>
+        <title>在 OpenCode 里使用 GitHub MCP Server 访问 GitHub</title>
+        <link rel="alternate" href="https://haust-kevin.github.io/2026/04/12/2026-04-12-Connecting-OpenCode-to-GitHub-MCP-Server/"/>
+        <content type="html">&lt;div class=&#34;note primary&#34;&gt;
+&lt;p&gt;本文详细介绍如何在 OpenCode 中配置 GitHub MCP Server，通过五个简单步骤实现 AI 助手与 GitHub 的深度集成，支持 Issue 管理、PR 操作、Actions 监控等丰富功能。&lt;/p&gt;
+&lt;/div&gt;
+&lt;h1 id=&#34;在-opencode-里使用-github-mcp-server-访问-github&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#在-opencode-里使用-github-mcp-server-访问-github&#34;&gt;#&lt;/a&gt; 在 OpenCode 里使用 GitHub MCP Server 访问 GitHub&lt;/h1&gt;
+&lt;p&gt;在现代开发工作流中，AI 助手与代码托管平台的深度集成已成为提升开发效率的关键。GitHub MCP Server 作为官方提供的 Model Context Protocol 实现，让 AI 助手能够直接与 GitHub 进行交互 —— 无论是管理 Issue、PR，还是搜索代码库、查看 Actions 状态。&lt;/p&gt;
+&lt;p&gt;本文将详细介绍如何在 OpenCode 中配置并使用 GitHub MCP Server，帮助你打造更智能的开发环境。&lt;/p&gt;
+&lt;h2 id=&#34;什么是-mcp&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#什么是-mcp&#34;&gt;#&lt;/a&gt; 什么是 MCP？&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Model Context Protocol（MCP）&lt;/strong&gt; 是由 Anthropic 于 2024 年 11 月推出的开放标准，旨在标准化 AI 系统与外部工具、数据源的交互方式。在 MCP 出现之前，每个 AI 平台都需要为各种外部工具单独构建定制集成，而 MCP 充当了 AI 助手与第三方工具之间的标准化桥梁。&lt;/p&gt;
+&lt;p&gt;你可以把 MCP 理解为 AI 领域的「USB 接口」—— 无论是什么类型的设备（AI 助手），只要符合标准，就能直接连接各种外设（GitHub、数据库、文件系统等）。&lt;/p&gt;
+&lt;h2 id=&#34;github-mcp-server-能做什么&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#github-mcp-server-能做什么&#34;&gt;#&lt;/a&gt; GitHub MCP Server 能做什么？&lt;/h2&gt;
+&lt;p&gt;通过 GitHub MCP Server，你的 AI 助手可以获得以下能力：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;📂 仓库浏览&lt;/strong&gt;：读取代码文件、搜索提交记录、理解项目结构&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;🔧 Issue 管理&lt;/strong&gt;：创建、更新、关闭 Issue，添加评论和标签&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;📝 PR 操作&lt;/strong&gt;：创建和管理 Pull Request，添加审查意见&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;⚙️ Actions 监控&lt;/strong&gt;：查看工作流状态，分析构建失败原因&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;🔒 安全告警&lt;/strong&gt;：查看 Dependabot 警报、密钥扫描结果&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;💬 Discussions&lt;/strong&gt;：管理社区讨论&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;📦 其他功能&lt;/strong&gt;：访问 Gists、组织数据、项目看板等&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;简单来说，你可以直接在 AI 助手中完成大部分 GitHub 网页端的操作，极大提升开发效率。&lt;/p&gt;
+&lt;h2 id=&#34;在-opencode-中配置-github-mcp-server&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#在-opencode-中配置-github-mcp-server&#34;&gt;#&lt;/a&gt; 在 OpenCode 中配置 GitHub MCP Server&lt;/h2&gt;
+&lt;p&gt;OpenCode 支持两种方式连接 GitHub MCP Server：远程部署和本地部署。下面详细介绍远程连接方式。&lt;/p&gt;
+&lt;h3 id=&#34;使用远程-mcp-server推荐&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#使用远程-mcp-server推荐&#34;&gt;#&lt;/a&gt; 使用远程 MCP Server（推荐）&lt;/h3&gt;
+&lt;p&gt;远程 MCP Server 由 GitHub 官方托管，无需本地安装配置，非常适合大多数开发者。相比本地部署，远程方式有以下优势：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;无需安装&lt;/strong&gt;：不需要 Node.js 环境&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;自动认证&lt;/strong&gt;：使用 OAuth 完成授权，无需手动管理 Token&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;自动更新&lt;/strong&gt;：GitHub 官方维护，新功能自动可用&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;更安全&lt;/strong&gt;：凭证存储在 GitHub 端，不泄露给本地&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id=&#34;步骤一创建-github-personal-access-token&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#步骤一创建-github-personal-access-token&#34;&gt;#&lt;/a&gt; 步骤一：创建 GitHub Personal Access Token&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;访问 &lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9naXRodWIuY29tL3NldHRpbmdzL3BlcnNvbmFsLWFjY2Vzcy10b2tlbnMvbmV3&#34;&gt;GitHub Settings &amp;gt; Developer settings &amp;gt; Personal access tokens &amp;gt; Fine-grained tokens&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;点击「Generate new token」&lt;/li&gt;
+&lt;li&gt;在「Note」中填写令牌名称（如「OpenCode MCP」）&lt;/li&gt;
+&lt;li&gt;在「Permissions」中勾选必要的权限：直接全部选择&lt;/li&gt;
+&lt;li&gt;设置令牌有效期（No expiration）&lt;/li&gt;
+&lt;li&gt;点击「Generate token」生成令牌&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;重要&lt;/strong&gt;：复制并妥善保存生成的 Token（页面刷新后将无法查看）&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h4 id=&#34;步骤二创建本地密钥文件&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#步骤二创建本地密钥文件&#34;&gt;#&lt;/a&gt; 步骤二：创建本地密钥文件&lt;/h4&gt;
+&lt;p&gt;为了安全地存储 GitHub Token，我们需要创建一个密钥文件：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;在目录： &lt;code&gt;~/.config/opencode/&lt;/code&gt;  下创建密钥目录： &lt;code&gt;.secrets&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;在 &lt;code&gt;~/.config/opencode/.secrets&lt;/code&gt;  下新增文件 &lt;code&gt;github-pat&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;将 GitHub Token 写入文件（直接写入 Token 文本，不要任何格式）&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h4 id=&#34;步骤三配置-opencodejsonc-同-opencodejson&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#步骤三配置-opencodejsonc-同-opencodejson&#34;&gt;#&lt;/a&gt; 步骤三：配置 opencode.jsonc （同 opencode.json ）&lt;/h4&gt;
+&lt;p&gt;在项目根目录创建或编辑  &lt;code&gt;opencode.jsonc&lt;/code&gt;  文件，添加以下配置内容：&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;language-jsonc&#34;&gt;&amp;#123;
+  &amp;quot;$schema&amp;quot;: &amp;quot;https://opencode.ai/config.json&amp;quot;,
+  &amp;quot;mcp&amp;quot;: &amp;#123;
+    &amp;quot;github&amp;quot;: &amp;#123;
+      &amp;quot;type&amp;quot;: &amp;quot;remote&amp;quot;,
+      &amp;quot;url&amp;quot;: &amp;quot;https://api.githubcopilot.com/mcp/&amp;quot;,
+      &amp;quot;enabled&amp;quot;: true,
+      &amp;quot;headers&amp;quot;: &amp;#123;
+        &amp;quot;Authorization&amp;quot;: &amp;quot;Bearer &amp;#123;file:~/.config/opencode/.secrets/github-pat&amp;#125;&amp;quot;
+      &amp;#125;
+    &amp;#125;
+  &amp;#125;
+&amp;#125;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;注意： &lt;code&gt;&amp;#123;file:path&amp;#125;&lt;/code&gt;  是 OpenCode 的特殊语法，用于从指定文件读取内容&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;配置项详细说明：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;配置项&lt;/th&gt;
+&lt;th&gt;说明&lt;/th&gt;
+&lt;th&gt;必填&lt;/th&gt;
+&lt;th&gt;示例值&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;mcp&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;MCP 配置根节点&lt;/td&gt;
+&lt;td&gt;是&lt;/td&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;github&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;MCP Server 名称&lt;/td&gt;
+&lt;td&gt;是&lt;/td&gt;
+&lt;td&gt;可自定义&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;type&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Server 类型&lt;/td&gt;
+&lt;td&gt;是&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;remote&lt;/code&gt;  或  &lt;code&gt;local&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;url&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;远程 Server 端点&lt;/td&gt;
+&lt;td&gt;是（remote）&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;https://api.githubcopilot.com/mcp/&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;enabled&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;是否启用&lt;/td&gt;
+&lt;td&gt;否&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;true&lt;/code&gt; （默认）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;headers&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;请求头配置&lt;/td&gt;
+&lt;td&gt;否&lt;/td&gt;
+&lt;td&gt;-&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;Authorization&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;认证令牌&lt;/td&gt;
+&lt;td&gt;否&lt;/td&gt;
+&lt;td&gt;Bearer Token&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h4 id=&#34;步骤四重启-opencode&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#步骤四重启-opencode&#34;&gt;#&lt;/a&gt; 步骤四：重启 OpenCode&lt;/h4&gt;
+&lt;p&gt;配置完成后，需要重启 OpenCode 使配置生效：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;关闭当前 OpenCode 会话（Ctrl+C 或关闭窗口）&lt;/li&gt;
+&lt;li&gt;重新打开项目目录&lt;/li&gt;
+&lt;li&gt;OpenCode 会自动加载配置文件并连接 MCP Server&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;你也可以使用命令手动触发重载：&lt;/p&gt;
+&lt;figure class=&#34;highlight bash&#34;&gt;&lt;figcaption data-lang=&#34;bash&#34;&gt;&lt;/figcaption&gt;&lt;table&gt;&lt;tr&gt;&lt;td data-num=&#34;1&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token comment&#34;&gt;# 重新加载配置&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;2&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;opencode reload&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/figure&gt;&lt;h4 id=&#34;步骤五验证配置&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#步骤五验证配置&#34;&gt;#&lt;/a&gt; 步骤五：验证配置&lt;/h4&gt;
+&lt;p&gt;配置生效后，可以通过以下方式验证 GitHub MCP 是否正常工作：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;方法一：使用工具列表&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;在 OpenCode 中输入：&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;查看我可用的 GitHub MCP tools
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;如果成功，应该能看到一系列 GitHub 相关的工具，如  &lt;code&gt;list_issues&lt;/code&gt; 、 &lt;code&gt;create_pull_request&lt;/code&gt; 、 &lt;code&gt;list_commits&lt;/code&gt;  等。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;方法二：直接执行操作&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;尝试执行一个简单的 GitHub 操作：&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;查看我 github 所有的代码仓
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;如果成功返回你的仓库列表，说明配置完成！&lt;/p&gt;
+&lt;h2 id=&#34;总结&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#总结&#34;&gt;#&lt;/a&gt; 总结&lt;/h2&gt;
+&lt;p&gt;通过 GitHub MCP Server，OpenCode 获得了强大的 GitHub 集成能力。你可以直接在 AI 助手中完成代码审查、Issue 管理、PR 创建、Actions 监控等操作，真正实现「让 AI 帮你管理代码仓库」的高效工作体验。&lt;/p&gt;
+&lt;p&gt;无论你是个人开发者还是团队开发者，配置 GitHub MCP Server 都能显著提升工作效率。快去按照本文的步骤配置试试吧！&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;&lt;strong&gt;参考文档：&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9vcGVuY29kZS10dXRvcmlhbC5jb20vZW4vZG9jcy9tY3Atc2VydmVycw==&#34;&gt;OpenCode MCP Servers 官方文档&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9kb2NzLmdpdGh1Yi5jb20vZW4vY29waWxvdC9ob3ctdG9zL3Byb3ZpZGUtY29udGV4dC91c2UtbWNwL3NldC11cC10aGUtZ2l0aHViLW1jcC1zZXJ2ZXI=&#34;&gt;GitHub MCP Server 官方文档&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9tb2RlbGNvbnRleHRwcm90b2NvbC5pby9pbnRyb2R1Y3Rpb24=&#34;&gt;MCP 规范介绍&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        <category term="AI" scheme="https://haust-kevin.github.io/categories/AI/" />
+        <category term="OpenCode" scheme="https://haust-kevin.github.io/categories/AI/OpenCode/" />
+        <category term="MCP" scheme="https://haust-kevin.github.io/tags/MCP/" />
+        <category term="OpenCode" scheme="https://haust-kevin.github.io/tags/OpenCode/" />
+        <category term="GitHub" scheme="https://haust-kevin.github.io/tags/GitHub/" />
+        <updated>2026-04-12T09:05:05.000Z</updated>
+    </entry>
     <entry>
         <id>https://haust-kevin.github.io/2025/11/02/2025-11-02-design-patterns-in-cpp/</id>
         <title>23 种设计模式完整指南 - C++实现详解</title>
@@ -3605,203 +3955,5 @@ DNS 解析：将域名解析成 IP 地址&lt;br /&gt;
 </content>
         <category term="三国杀" scheme="https://haust-kevin.github.io/tags/%E4%B8%89%E5%9B%BD%E6%9D%80/" />
         <updated>2023-09-04T10:13:39.000Z</updated>
-    </entry>
-    <entry>
-        <id>https://haust-kevin.github.io/2023/08/22/2023-08-%E7%BD%97%E7%BF%94%E8%B0%88%E3%80%8A%E9%87%8D%E5%88%91%E4%B8%BB%E4%B9%89%E3%80%8B/</id>
-        <title>罗翔说刑法：重刑主义</title>
-        <link rel="alternate" href="https://haust-kevin.github.io/2023/08/22/2023-08-%E7%BD%97%E7%BF%94%E8%B0%88%E3%80%8A%E9%87%8D%E5%88%91%E4%B8%BB%E4%B9%89%E3%80%8B/"/>
-        <content type="html">&lt;div class=&#34;note primary&#34;&gt;
-&lt;p&gt;本文为罗翔老师关于「重刑主义」的刑法课堂笔记，通过「偷花案」等案例探讨刑罚原则，解析重刑主义为何不能解决社会问题。&lt;/p&gt;
-&lt;/div&gt;
-&lt;h2 id=&#34;一-原视频信息&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#一-原视频信息&#34;&gt;#&lt;/a&gt; 一、原视频信息&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;视频名称：【罗翔】网络判案，人均死刑？聊聊重刑主义&lt;/li&gt;
-&lt;li&gt;视频链接： &lt;code&gt;https://www.bilibili.com/video/BV1Ep4y1J7mk&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;直达视频：&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly93d3cuYmlsaWJpbGkuY29tL3ZpZGVvL0JWMUVwNHkxSjdtaw==&#34;&gt;【罗翔】网络判案，人均死刑？聊聊重刑主义&lt;/span&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr /&gt;
-&lt;h2 id=&#34;二-视频精要&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#二-视频精要&#34;&gt;#&lt;/a&gt; 二、视频精要&lt;/h2&gt;
-&lt;h3 id=&#34;案例导入&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#案例导入&#34;&gt;#&lt;/a&gt; 案例导入&lt;/h3&gt;
-&lt;p&gt;夏某在汪某家施工时，看到两朵名贵花便挖走带回家。被报案后，经鉴定两朵花价值 &lt;strong&gt;70,000 元&lt;/strong&gt;。案件的争议在于：&lt;br /&gt;
-夏某主观认为花只值几十到几百元，而客观价值远超其认知。如何认定盗窃数额、如何权衡主观与客观因素，成为刑法学的重要讨论点。&lt;/p&gt;
-&lt;h3 id=&#34;重刑主义的核心讨论&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#重刑主义的核心讨论&#34;&gt;#&lt;/a&gt; 重刑主义的核心讨论&lt;/h3&gt;
-&lt;p&gt;罗翔指出，如果对所有犯罪不加区分、一律以重刑对待，反而可能产生 “宁死不退” 的效应：&lt;br /&gt;
-既然偷一万要判死刑，那不如偷一百万、甚至杀人灭口。&lt;br /&gt;
-因此，刑罚设计不能只靠 “重” 来解决问题，必须讲原则与比例。&lt;/p&gt;
-&lt;p&gt;刑法三原则：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;罪行法定&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;刑法面前人人平等&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;罪刑相当&lt;/strong&gt;&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;古代法家《韩非子》也曾提到 “以重制轻”，但罗翔认为，现代法治更注重比例与理性，而非以重刑求治。&lt;/p&gt;
-&lt;hr /&gt;
-&lt;h2 id=&#34;三-重刑主义支持与反对&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#三-重刑主义支持与反对&#34;&gt;#&lt;/a&gt; 三、重刑主义：支持与反对&lt;/h2&gt;
-&lt;h3 id=&#34;支持观点&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#支持观点&#34;&gt;#&lt;/a&gt; 支持观点&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;严刑能有效威慑潜在犯罪，维护社会秩序。&lt;/li&gt;
-&lt;li&gt;对严重犯罪施以重刑，是对被害者的公正与社会价值的维护。&lt;/li&gt;
-&lt;li&gt;报应观念强调 “作恶须受罚”，惩罚有助于恢复受害人的尊严。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&#34;反对观点&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#反对观点&#34;&gt;#&lt;/a&gt; 反对观点&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;过度重刑可能侵犯人权，与人道主义相悖。&lt;/li&gt;
-&lt;li&gt;严刑并非总能带来预期的威慑效果，还可能导致犯罪升级。&lt;/li&gt;
-&lt;li&gt;把人仅当作被恐吓的对象，忽视了改造与再社会化的价值。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr /&gt;
-&lt;h2 id=&#34;四-刑罚正当化的两大理论&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#四-刑罚正当化的两大理论&#34;&gt;#&lt;/a&gt; 四、刑罚正当化的两大理论&lt;/h2&gt;
-&lt;h3 id=&#34;1-报应主义回望过去&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#1-报应主义回望过去&#34;&gt;#&lt;/a&gt; 1. 报应主义（回望过去）&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;立场&lt;/strong&gt;：犯罪既已发生，惩罚是道德上的回应。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;核心&lt;/strong&gt;：尊重犯罪人的理性选择 —— 既然选择犯罪，就应承担后果。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;价值&lt;/strong&gt;：惩罚能恢复被害人的人格尊严。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;不足&lt;/strong&gt;：过度强调报应可能忽视预防与改造功能。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&#34;2-功利主义面向未来&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2-功利主义面向未来&#34;&gt;#&lt;/a&gt; 2. 功利主义（面向未来）&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;立场&lt;/strong&gt;：惩罚是为了预防未来犯罪，追求社会整体利益最大化。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;一般预防&lt;/strong&gt;：通过惩罚震慑公众（“杀鸡给猴看”）。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;特殊预防&lt;/strong&gt;：针对罪犯本人，教育改造、防止再犯。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;衡量标准&lt;/strong&gt;：刑罚的社会痛苦不能超过其防止犯罪所带来的好处。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr /&gt;
-&lt;h2 id=&#34;五-古今法治思想的对照&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#五-古今法治思想的对照&#34;&gt;#&lt;/a&gt; 五、古今法治思想的对照&lt;/h2&gt;
-&lt;p&gt;古代以 “重刑制轻罪” 来防微杜渐，如《韩非子》提到 “灰于公道者断其手”，其逻辑在于：&lt;br /&gt;
-小错若不惩，大错将生。&lt;br /&gt;
-但现代法治更强调比例原则、程序公正与人权保障，不能简单以古代逻辑类比现代刑罚。&lt;/p&gt;
-&lt;hr /&gt;
-&lt;h2 id=&#34;六-视频结尾启发&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#六-视频结尾启发&#34;&gt;#&lt;/a&gt; 六、视频结尾启发&lt;/h2&gt;
-&lt;p&gt;罗翔以 “弃灰于路是否该剁手” 为喻，指出：&lt;br /&gt;
-法律不是冷冰冰的逻辑系统，而是建立在社会经验和人性现实之上的制度。&lt;br /&gt;
-法律专家的意见也许小众，但必须被听见，因为&lt;strong&gt;法律没有最优解，只能提供相对较好的方案&lt;/strong&gt;。&lt;/p&gt;
-&lt;hr /&gt;
-&lt;h2 id=&#34;七-个人总结与反思&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#七-个人总结与反思&#34;&gt;#&lt;/a&gt; 七、个人总结与反思&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;重刑主义在特定情境下具有威慑和报应价值，但不能被滥用。&lt;/li&gt;
-&lt;li&gt;刑罚应在&lt;strong&gt;法理、伦理、社会成本&lt;/strong&gt;之间平衡，保证罪刑相当。&lt;/li&gt;
-&lt;li&gt;法治的意义不在于创造完美社会，而在于防止最坏的情况发生。&lt;/li&gt;
-&lt;li&gt;真正的正义在于找到报应与功利、威慑与改造之间的平衡点，让刑罚既有&lt;strong&gt;正义感&lt;/strong&gt;，又有&lt;strong&gt;现实效果&lt;/strong&gt;。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr /&gt;
-&lt;h2 id=&#34;八-进一步优化建议&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#八-进一步优化建议&#34;&gt;#&lt;/a&gt; 八、进一步优化建议&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;添加开头引言&lt;/strong&gt;：引用视频中的一句金句吸引读者。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;扩展案例分析&lt;/strong&gt;：探讨 “主观认识差异” 对量刑的影响。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;结尾引导讨论&lt;/strong&gt;：可提出问题，如 “你是否赞同重刑主义？为什么？”&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;学术化引用&lt;/strong&gt;：如用于论文，可加入刑法条文、学术观点或罗翔引言出处。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;hr /&gt;
-&lt;blockquote&gt;
-&lt;p&gt;“法律的生命在于经验，而非逻辑。”—— 霍姆斯&lt;br /&gt;
-或许，这句话正是罗翔想通过本期视频传达的核心。&lt;/p&gt;
-&lt;/blockquote&gt;
-</content>
-        <category term="人文社科" scheme="https://haust-kevin.github.io/categories/%E4%BA%BA%E6%96%87%E7%A4%BE%E7%A7%91/" />
-        <category term="罗翔说刑法" scheme="https://haust-kevin.github.io/tags/%E7%BD%97%E7%BF%94%E8%AF%B4%E5%88%91%E6%B3%95/" />
-        <updated>2023-08-21T16:00:01.000Z</updated>
-    </entry>
-    <entry>
-        <id>https://haust-kevin.github.io/2023/08/20/2023-08-%E7%8B%82%E4%BA%BA%E6%97%A5%E8%AE%B0/</id>
-        <title>狂人日记</title>
-        <link rel="alternate" href="https://haust-kevin.github.io/2023/08/20/2023-08-%E7%8B%82%E4%BA%BA%E6%97%A5%E8%AE%B0/"/>
-        <content type="html">&lt;div class=&#34;note primary&#34;&gt;
-&lt;p&gt;重温鲁迅经典小说《狂人日记》，跟随日记主人的独白，深入探索人性的矛盾与挣扎，揭示社会的荒谬与吃人的本质。&lt;/p&gt;
-&lt;/div&gt;
-&lt;h1 id=&#34;全文&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#全文&#34;&gt;#&lt;/a&gt; 全文&lt;/h1&gt;
-&lt;h2 id=&#34;序言&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#序言&#34;&gt;#&lt;/a&gt; 序言&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;某君昆仲，今隐其名，皆余昔日在中学时良友；分隔多年，消息渐阙。日前偶闻其一大病；适归故乡，迂道往访，则仅晤一人，言病者其弟也。劳君远道来视，然已早愈，赴某地候补矣。因大笑，出示日记二册，谓可见当日病状，不妨献诸旧友。持归阅一过，知所患盖 “迫害狂” 之类。语颇错杂无伦次，又多荒唐之言；亦不著月日，惟墨色字体不一，知非一时所书。间亦有略具联络者，今撮录一篇，以供医家研究。记中语误，一字不易；惟人名虽皆村人，不为世间所知，无关大体，然亦悉易去。至于书名，则本人愈后所题，不复改也。七年四月二日识。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h2 id=&#34;第一话&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#第一话&#34;&gt;#&lt;/a&gt; 第一话&lt;/h2&gt;
-&lt;p&gt;今天晚上，很好的月光。&lt;br /&gt;
-我不见他，已是三十多年；今天见了，精神分外爽快。才知道以前的三十多年，全是发昏；然而须十分小心。不然，那赵家的狗，何以看我两眼呢？&lt;br /&gt;
-我怕得有理。&lt;/p&gt;
-&lt;h2 id=&#34;第二话&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#第二话&#34;&gt;#&lt;/a&gt; 第二话&lt;/h2&gt;
-&lt;p&gt;今天全没月光，我知道不妙。早上小心出门，赵贵翁的眼色便怪：似乎怕我，似乎想害我。还有七八个人，交头接耳的议论我，张着嘴，对我笑了一笑；我便从头直冷到脚根，晓得他们布置，都已妥当了。&lt;br /&gt;
-我可不怕，仍旧走我的路。前面一伙小孩子，也在那里议论我；眼色也同赵贵翁一样，脸色也铁青。我想我同小孩子有什么仇，他也这样。忍不住大声说，“你告诉我！” 他们可就跑了。&lt;br /&gt;
-我想：我同赵贵翁有什么仇，同路上的人又有什么仇；只有廿年以前，把古久先生的陈年流水簿子，踹了一脚，古久先生很不高兴。赵贵翁虽然不认识他，一定也听到风声，代抱不平；约定路上的人，同我作冤对。但是小孩子呢？那时候，他们还没有出世，何以今天也睁着怪眼睛，似乎怕我，似乎想害我。这真教我怕，教我纳罕而且伤心。&lt;br /&gt;
-我明白了。这是他们娘老子教的！&lt;/p&gt;
-&lt;h2 id=&#34;第三话&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#第三话&#34;&gt;#&lt;/a&gt; 第三话&lt;/h2&gt;
-&lt;p&gt;晚上总是睡不着。凡事须得研究，才会明白。&lt;br /&gt;
-他们 —— 也有给知县打枷过的，也有给绅士掌过嘴的，也有衙役占了他妻子的，也有老子娘被债主逼死的；他们那时候的脸色，全没有昨天这么怕，也没有这么凶。&lt;br /&gt;
-最奇怪的是昨天街上的那个女人，打他儿子，嘴里说道，“老子呀！我要咬你几口才出气！” 他眼睛却看着我。我出了一惊，遮掩不住；那青面獠牙的一伙人，便都哄笑起来。陈老五赶上前，硬把我拖回家中了。&lt;br /&gt;
-拖我回家，家里的人都装作不认识我；他们的脸色，也全同别人一样。进了书房，便反扣上门，宛然是关了一只鸡鸭。这一件事，越教我猜不出底细。&lt;br /&gt;
-前几天，狼子村的佃户来告荒，对我大哥说，他们村里的一个大恶人，给大家打死了；几个人便挖出他的心肝来，用油煎炒了吃，可以壮壮胆子。我插了一句嘴，佃户和大哥便都看我几眼。今天才晓得他们的眼光，全同外面的那伙人一模一样。&lt;br /&gt;
-想起来，我从顶上直冷到脚跟。&lt;br /&gt;
-他们会吃人，就未必不会吃我。&lt;br /&gt;
-你看那女人 “咬你几口” 的话，和一伙青面獠牙人的笑，和前天佃户的话，明明是暗号。我看出他话中全是毒，笑中全是刀。他们的牙齿，全是白厉厉的排着，这就是吃人的家伙。&lt;br /&gt;
-照我自己想，虽然不是恶人，自从踹了古家的簿子，可就难说了。他们似乎别有心思，我全猜不出。况且他们一翻脸，便说人是恶人。我还记得大哥教我做论，无论怎样好人，翻他几句，他便打上几个圈；原谅坏人几句，他便说 “翻天妙手，与众不同”。我那里猜得到他们的心思，究竟怎样；况且是要吃的时候。&lt;br /&gt;
-凡事总须研究，才会明白。古来时常吃人，我也还记得，可是不甚清楚。我翻开历史一查，这历史没有年代，歪歪斜斜的每叶上都写着 “仁义道德” 几个字。我横竖睡不着，仔细看了半夜，才从字缝里看出字来，满本都写着两个字是 “吃人”！&lt;br /&gt;
-书上写着这许多字，佃户说了这许多话，却都笑吟吟的睁着怪眼看我。&lt;br /&gt;
-我也是人，他们想要吃我了！&lt;/p&gt;
-&lt;h2 id=&#34;第四话&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#第四话&#34;&gt;#&lt;/a&gt; 第四话&lt;/h2&gt;
-&lt;p&gt;早上，我静坐了一会儿。陈老五送进饭来，一碗菜，一碗蒸鱼；这鱼的眼睛，白而且硬，张着嘴，同那一伙想吃人的人一样。吃了几筷，滑溜溜的不知是鱼是人，便把他兜肚连肠的吐出。&lt;br /&gt;
-我说 “老五，对大哥说，我闷得慌，想到园里走走。” 老五不答应，走了；停一会，可就来开了门。&lt;br /&gt;
-我也不动，研究他们如何摆布我；知道他们一定不肯放松。果然！我大哥引了一个老头子，慢慢走来；他满眼凶光，怕我看出，只是低头向着地，从眼镜横边暗暗看我。大哥说，“今天你仿佛很好。” 我说 “是的。” 大哥说，“今天请何先生来，给你诊一诊。” 我说 “可以！” 其实我岂不知道这老头子是刽子手扮的！无非借了看脉这名目，揣一揣肥瘠：因这功劳，也分一片肉吃。我也不怕；虽然不吃人，胆子却比他们还壮。伸出两个拳头，看他如何下手。老头子坐着，闭了眼睛，摸了好一会，呆了好一会；便张开他鬼眼睛说，“不要乱想。静静的养几天，就好了。”&lt;br /&gt;
- 不要乱想，静静的养！养肥了，他们是自然可以多吃；我有什么好处，怎么会 “好了”？他们这群人，又想吃人，又是鬼鬼祟祟，想法子遮掩，不敢直截下手，真要令我笑死。我忍不住，便放声大笑起来，十分快活。自己晓得这笑声里面，有的是义勇和正气。老头子和大哥，都失了色，被我这勇气正气镇压住了。&lt;br /&gt;
-但是我有勇气，他们便越想吃我，沾光一点这勇气。老头子跨出门，走不多远，便低声对大哥说道，“赶紧吃罢！” 大哥点点头。原来也有你！这一件大发见，虽似意外，也在意中：合伙吃我的人，便是我的哥哥！&lt;br /&gt;
-吃人的是我哥哥！&lt;br /&gt;
-我是吃人的人的兄弟！&lt;br /&gt;
-我自己被人吃了，可仍然是吃人的人的兄弟！&lt;/p&gt;
-&lt;h2 id=&#34;第五话&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#第五话&#34;&gt;#&lt;/a&gt; 第五话&lt;/h2&gt;
-&lt;p&gt;这几天是退一步想：假使那老头子不是刽子手扮的，真是医生，也仍然是吃人的人。他们的祖师李时珍做的 “本草什么” 上，明明写着人肉可以煎吃；他还能说自己不吃人么？&lt;br /&gt;
-至于我家大哥，也毫不冤枉他。他对我讲书的时候，亲口说过可以 “易子而食”；又一回偶然议论起一个不好的人，他便说不但该杀，还当 “食肉寝皮”。我那时年纪还小，心跳了好半天。前天狼子村佃户来说吃心肝的事，他也毫不奇怪，不住的点头。可见心思是同从前一样狠。既然可以 “易子而食”，便什么都易得，什么人都吃得。我从前单听他讲道理，也糊涂过去；现在晓得他讲道理的时候，不但唇边还抹着人油，而且心里满装着吃人的意思。&lt;/p&gt;
-&lt;h2 id=&#34;第六话&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#第六话&#34;&gt;#&lt;/a&gt; 第六话&lt;/h2&gt;
-&lt;p&gt;黑漆漆的，不知是日是夜。赵家的狗又叫起来了。&lt;br /&gt;
-狮子似的凶心，兔子的怯弱，狐狸的狡猾，……&lt;/p&gt;
-&lt;h2 id=&#34;第七话&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#第七话&#34;&gt;#&lt;/a&gt; 第七话&lt;/h2&gt;
-&lt;p&gt;我晓得他们的方法，直捷杀了，是不肯的，而且也不敢，怕有祸祟。所以他们大家连络，布满了罗网，逼我自戕。试看前几天街上男女的样子，和这几天我大哥的作为，便足可悟出八九分了。最好是解下腰带，挂在梁上，自己紧紧勒死；他们没有杀人的罪名，又偿了心愿，自然都欢天喜地的发出一种呜呜咽咽的笑声。否则惊吓忧愁死了，虽则略瘦，也还可以首肯几下。&lt;br /&gt;
-他们是只会吃死肉的！—— 记得什么书上说，有一种东西，叫 “海乙那” 的，眼光和样子都很难看；时常吃死肉，连极大的骨头，都细细嚼烂，咽下肚子去，想起来也教人害怕。“海乙那” 是狼的亲眷，狼是狗的本家。前天赵家的狗，看我几眼，可见他也同谋，早已接洽。老头子眼看着地，岂能瞒得我过。&lt;br /&gt;
-最可怜的是我的大哥，他也是人，何以毫不害怕；而且合伙吃我呢？还是历来惯了，不以为非呢？还是丧了良心，明知故犯呢？&lt;br /&gt;
-我诅咒吃人的人，先从他起头；要劝转吃人的人，也先从他下手。&lt;/p&gt;
-&lt;h2 id=&#34;第八话&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#第八话&#34;&gt;#&lt;/a&gt; 第八话&lt;/h2&gt;
-&lt;p&gt;其实这种道理，到了现在，他们也该早已懂得，……&lt;br /&gt;
- 忽然来了一个人；年纪不过二十左右，相貌是不很看得清楚，满面笑容，对了我点头，他的笑也不像真笑。我便问他，“吃人的事，对么？” 他仍然笑着说，“不是荒年，怎么会吃人。” 我立刻就晓得，他也是一伙，喜欢吃人的；便自勇气百倍，偏要问他。&lt;br /&gt;
-“对么？”&lt;br /&gt;
-“这等事问他什么。你真会…… 说笑话。…… 今天天气很好。”&lt;br /&gt;
- 天气是好，月色也很亮了。可是我要问你，“对么？”&lt;br /&gt;
- 他不以为然了。含含胡胡的答道，“不……”&lt;br /&gt;
-“不对？他们何以竟吃？！”&lt;br /&gt;
-“没有的事……”&lt;br /&gt;
-“没有的事？狼子村现吃；还有书上都写着，通红斩新！”&lt;br /&gt;
- 他便变了脸，铁一般青。睁着眼说，“有许有的，这是从来如此……”&lt;br /&gt;
-“从来如此，便对么？”&lt;br /&gt;
-“我不同你讲这些道理；总之你不该说，你说便是你错！”&lt;br /&gt;
- 我直跳起来，张开眼，这人便不见了。全身出了一大片汗。他的年纪，比我大哥小得远，居然也是一伙；这一定是他娘老子先教的。还怕已经教给他儿子了；所以连小孩子，也都恶狠狠的看我。&lt;/p&gt;
-&lt;h2 id=&#34;第九话&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#第九话&#34;&gt;#&lt;/a&gt; 第九话&lt;/h2&gt;
-&lt;p&gt;自己想吃人，又怕被别人吃了，都用着疑心极深的眼光，面面相觑。……&lt;br /&gt;
- 去了这心思，放心做事走路吃饭睡觉，何等舒服。这只是一条门槛，一个关头。他们可是父子兄弟夫妇朋友师生仇敌和各不相识的人，都结成一伙，互相劝勉，互相牵掣，死也不肯跨过这一步。&lt;/p&gt;
-&lt;h2 id=&#34;第十话&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#第十话&#34;&gt;#&lt;/a&gt; 第十话&lt;/h2&gt;
-&lt;p&gt;大清早，去寻我大哥；他立在堂门外看天，我便走到他背后，拦住门，格外沉静，格外和气的对他说，&lt;br /&gt;
-“大哥，我有话告诉你。”&lt;br /&gt;
-“你说就是，” 他赶紧回过脸来，点点头。&lt;br /&gt;
-“我只有几句话，可是说不出来。大哥，大约当初野蛮的人，都吃过一点人。后来因为心思不同，有的不吃人了，一味要好，便变了人，变了真的人。有的却还吃，—— 也同虫子一样，有的变了鱼鸟猴子，一直变到人。有的不要好，至今还是虫子。这吃人的人比不吃人的人，何等惭愧。怕比虫子的惭愧猴子，还差得很远很远。&lt;br /&gt;
-“易牙蒸了他儿子，给桀纣吃，还是一直从前的事。谁晓得从盘古开辟天地以后，一直吃到易牙的儿子；从易牙的儿子，一直吃到徐锡林；从徐锡林，又一直吃到狼子村捉住的人。去年城里杀了犯人，还有一个生痨病的人，用馒头蘸血舐。&lt;br /&gt;
-“他们要吃我，你一个人，原也无法可想；然而又何必去入伙。吃人的人，什么事做不出；他们会吃我，也会吃你，一伙里面，也会自吃。但只要转一步，只要立刻改了，也就是人人太平。虽然从来如此，我们今天也可以格外要好，说是不能！大哥，我相信你能说，前天佃户要减租，你说过不能。”&lt;br /&gt;
- 当初，他还只是冷笑，随后眼光便凶狠起来，一到说破他们的隐情，那就满脸都变成青色了。大门外立着一伙人，赵贵翁和他的狗，也在里面，都探头探脑的挨进来。有的是看不出面貌，似乎用布蒙着；有的是仍旧青面獠牙，抿着嘴笑。我认识他们是一伙，都是吃人的人。可是也晓得他们心思很不一样，一种是以为从来如此，应该吃的；一种是知道不该吃，可是仍然要吃，又怕别人说破他，所以听了我的话，越发气愤不过，可是抿着嘴冷笑。&lt;br /&gt;
-这时候，大哥也忽然显出凶相，高声喝道，“都出去！疯子有什么好看！”&lt;br /&gt;
- 这时候，我又懂得一件他们的巧妙了。他们岂但不肯改，而且早已布置；预备下一个疯子的名目罩上我。将来吃了，不但太平无事，怕还会有人见情。佃户说的大家吃了一个恶人，正是这方法。这是他们的老谱！&lt;br /&gt;
-陈老五也气愤愤的直走进来。如何按得住我的口，我偏要对这伙人说，“你们可以改了，从真心改起！要晓得将来容不得吃人的人，活在世上。&lt;br /&gt;
-“你们要不改，自己也会吃尽。即使生得多，也会给真的人除灭了，同猎人打完狼子一样！—— 同虫子一样！”&lt;br /&gt;
- 那一伙人，都被陈老五赶走了。大哥也不知那里去了。陈老五劝我回屋子里去。屋里面全是黑沉沉的。横梁和椽子都在头上发抖；抖了一会，就大起来，堆在我身上。&lt;br /&gt;
-万分沉重，动弹不得；他的意思是要我死。我晓得他的沉重是假的，便挣扎出来，出了一身汗。可是偏要说，“你们立刻改了，从真心改起！你们要晓得将来是容不得吃人的人，……”&lt;/p&gt;
-&lt;h2 id=&#34;第十一话&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#第十一话&#34;&gt;#&lt;/a&gt; 第十一话&lt;/h2&gt;
-&lt;p&gt;太阳也不出，门也不开，日日是两顿饭。&lt;br /&gt;
-我捏起筷子，便想起我大哥；晓得妹子死掉的缘故，也全在他。那时我妹子才五岁，可爱可怜的样子，还在眼前。母亲哭个不住，他却劝母亲不要哭；大约因为自己吃了，哭起来不免有点过意不去。如果还能过意不去，…… 妹子是被大哥吃了，母亲知道没有，我可不得而知。&lt;br /&gt;
-母亲想也知道；不过哭的时候，却并没有说明，大约也以为应当的了。记得我四五岁时，坐在堂前乘凉，大哥说爷娘生病，做儿子的须割下一片肉来，煮熟了请他吃，才算好人；母亲也没有说不行。一片吃得，整个的自然也吃得。但是那天的哭法，现在想起来，实在还教人伤心，这真是奇极的事！&lt;/p&gt;
-&lt;h2 id=&#34;第十二话&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#第十二话&#34;&gt;#&lt;/a&gt; 第十二话&lt;/h2&gt;
-&lt;p&gt;不能想了。&lt;br /&gt;
-四千年来时时吃人的地方，今天才明白，我也在其中混了多年；大哥正管着家务，妹子恰恰死了，他未必不和在饭菜里，暗暗给我们吃。&lt;br /&gt;
-我未必无意之中，不吃了我妹子的几片肉，现在也轮到我自己，…… 有了四千年吃人履历的我，当初虽然不知道，现在明白，难见真的人！&lt;/p&gt;
-&lt;h2 id=&#34;第十三话&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#第十三话&#34;&gt;#&lt;/a&gt; 第十三话&lt;/h2&gt;
-&lt;p&gt;没有吃过人的孩子，或者还有？&lt;br /&gt;
-救救孩子……&lt;/p&gt;
-&lt;p&gt;一九一八年四月。&lt;/p&gt;
-</content>
-        <category term="好文摘抄" scheme="https://haust-kevin.github.io/categories/%E5%A5%BD%E6%96%87%E6%91%98%E6%8A%84/" />
-        <category term="小说" scheme="https://haust-kevin.github.io/categories/%E5%A5%BD%E6%96%87%E6%91%98%E6%8A%84/%E5%B0%8F%E8%AF%B4/" />
-        <category term="鲁迅" scheme="https://haust-kevin.github.io/tags/%E9%B2%81%E8%BF%85/" />
-        <updated>2023-08-20T12:02:57.000Z</updated>
     </entry>
 </feed>

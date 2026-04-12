@@ -21,8 +21,8 @@
             <title>Playwright MCP 使用指南</title>
             <link>https://haust-kevin.github.io/2026/04/12/2026-04-12-playwright-mcp-usage/</link>
             <category term="AI" scheme="https://haust-kevin.github.io/categories/AI/" />
-            <category term="OpenCode" scheme="https://haust-kevin.github.io/categories/AI/OpenCode/" />
             <category term="MCP" scheme="https://haust-kevin.github.io/tags/MCP/" />
+            <category term="OpenCode" scheme="https://haust-kevin.github.io/tags/OpenCode/" />
             <category term="Playwright" scheme="https://haust-kevin.github.io/tags/Playwright/" />
             <pubDate>Sun, 12 Apr 2026 17:35:00 +0800</pubDate>
             <description><![CDATA[ &lt;div class=&#34;note primary&#34;&gt;
@@ -192,7 +192,7 @@
 &lt;/table&gt;
 &lt;h2 id=&#34;总结&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#总结&#34;&gt;#&lt;/a&gt; 总结&lt;/h2&gt;
 &lt;p&gt;通过 Playwright MCP，OpenCode 获得了强大的浏览器自动化能力。你可以直接在 AI 助手中完成网页浏览、表单填写、截图捕获等操作，真正实现「让 AI 帮你操作浏览器」的高效工作体验。&lt;/p&gt;
-&lt;p&gt;无论是自动化测试、数据抓取还是网页操作，Playwright MCP 都能大大提升工作效率。快去按照本文的步骤配置试试吧！&lt;/p&gt;
+&lt;p&gt;无论是自动化测试、数据抓取还是网页操作，Playwright MCP 都能大大提升工作效率。&lt;/p&gt;
 &lt;hr /&gt;
 &lt;p&gt;&lt;strong&gt;参考文档：&lt;/strong&gt;&lt;/p&gt;
 &lt;ul&gt;
@@ -207,7 +207,6 @@
             <title>在 OpenCode 里使用 GitHub MCP Server 访问 GitHub</title>
             <link>https://haust-kevin.github.io/2026/04/12/2026-04-12-Connecting-OpenCode-to-GitHub-MCP-Server/</link>
             <category term="AI" scheme="https://haust-kevin.github.io/categories/AI/" />
-            <category term="OpenCode" scheme="https://haust-kevin.github.io/categories/AI/OpenCode/" />
             <category term="MCP" scheme="https://haust-kevin.github.io/tags/MCP/" />
             <category term="OpenCode" scheme="https://haust-kevin.github.io/tags/OpenCode/" />
             <category term="GitHub" scheme="https://haust-kevin.github.io/tags/GitHub/" />
@@ -356,13 +355,344 @@
 &lt;p&gt;如果成功返回你的仓库列表，说明配置完成！&lt;/p&gt;
 &lt;h2 id=&#34;总结&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#总结&#34;&gt;#&lt;/a&gt; 总结&lt;/h2&gt;
 &lt;p&gt;通过 GitHub MCP Server，OpenCode 获得了强大的 GitHub 集成能力。你可以直接在 AI 助手中完成代码审查、Issue 管理、PR 创建、Actions 监控等操作，真正实现「让 AI 帮你管理代码仓库」的高效工作体验。&lt;/p&gt;
-&lt;p&gt;无论你是个人开发者还是团队开发者，配置 GitHub MCP Server 都能显著提升工作效率。快去按照本文的步骤配置试试吧！&lt;/p&gt;
+&lt;p&gt;无论你是个人开发者还是团队开发者，配置 GitHub MCP Server 都能显著提升工作效率。&lt;/p&gt;
 &lt;hr /&gt;
 &lt;p&gt;&lt;strong&gt;参考文档：&lt;/strong&gt;&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9vcGVuY29kZS10dXRvcmlhbC5jb20vZW4vZG9jcy9tY3Atc2VydmVycw==&#34;&gt;OpenCode MCP Servers 官方文档&lt;/span&gt;&lt;/li&gt;
 &lt;li&gt;&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9kb2NzLmdpdGh1Yi5jb20vZW4vY29waWxvdC9ob3ctdG9zL3Byb3ZpZGUtY29udGV4dC91c2UtbWNwL3NldC11cC10aGUtZ2l0aHViLW1jcC1zZXJ2ZXI=&#34;&gt;GitHub MCP Server 官方文档&lt;/span&gt;&lt;/li&gt;
 &lt;li&gt;&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9tb2RlbGNvbnRleHRwcm90b2NvbC5pby9pbnRyb2R1Y3Rpb24=&#34;&gt;MCP 规范介绍&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+ ]]></description>
+        </item>
+        <item>
+            <guid isPermalink="true">https://haust-kevin.github.io/2026/04/12/2026-04-12-opencode-agent-skills-mcp/</guid>
+            <title>OpenCode 中 Agent、Skills 与 MCP 的区别与使用</title>
+            <link>https://haust-kevin.github.io/2026/04/12/2026-04-12-opencode-agent-skills-mcp/</link>
+            <category term="AI" scheme="https://haust-kevin.github.io/categories/AI/" />
+            <category term="MCP" scheme="https://haust-kevin.github.io/tags/MCP/" />
+            <category term="OpenCode" scheme="https://haust-kevin.github.io/tags/OpenCode/" />
+            <category term="Agent" scheme="https://haust-kevin.github.io/tags/Agent/" />
+            <category term="Skills" scheme="https://haust-kevin.github.io/tags/Skills/" />
+            <pubDate>Sun, 12 Apr 2026 14:50:00 +0800</pubDate>
+            <description><![CDATA[ &lt;div class=&#34;note primary&#34;&gt;
+&lt;p&gt;本文详细介绍 OpenCode 中三个核心概念的区别与使用方法：Agent（智能体）、Skills（技能）和 MCP（模型上下文协议），帮助你更好地理解和使用 OpenCode 的扩展能力。&lt;/p&gt;
+&lt;/div&gt;
+&lt;h1 id=&#34;opencode-中-agent-skills-与-mcp-的区别与使用&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#opencode-中-agent-skills-与-mcp-的区别与使用&#34;&gt;#&lt;/a&gt; OpenCode 中 Agent、Skills 与 MCP 的区别与使用&lt;/h1&gt;
+&lt;p&gt;在使用 OpenCode 进行开发时，我们经常会遇到三个核心概念：Agent、Skills 和 MCP。它们分别代表了不同的扩展机制，帮助 AI 助手获得更强的能力。本文将详细介绍这三者的区别与使用方法。&lt;/p&gt;
+&lt;h2 id=&#34;一分钟理解三者区别&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#一分钟理解三者区别&#34;&gt;#&lt;/a&gt; 一分钟理解三者区别&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;概念&lt;/th&gt;
+&lt;th&gt;定位&lt;/th&gt;
+&lt;th&gt;作用&lt;/th&gt;
+&lt;th&gt;类比&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Agent&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;AI 助手&lt;/td&gt;
+&lt;td&gt;执行特定任务的智能体&lt;/td&gt;
+&lt;td&gt;员工 / 专家&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Skills&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;指令集&lt;/td&gt;
+&lt;td&gt;提供任务相关的指导文档&lt;/td&gt;
+&lt;td&gt;手册 / 最佳实践&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;MCP&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;工具桥&lt;/td&gt;
+&lt;td&gt;连接外部服务和工具&lt;/td&gt;
+&lt;td&gt;USB 接口&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;agent智能体&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#agent智能体&#34;&gt;#&lt;/a&gt; Agent（智能体）&lt;/h2&gt;
+&lt;h3 id=&#34;权威定义&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#权威定义&#34;&gt;#&lt;/a&gt; 权威定义&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;DeepMind（2022 ReAct 顶会论文）&lt;/strong&gt;：将大语言模型的推理能力与外部环境的行动能力结合，通过思考 - 行动 - 观察的迭代闭环，自主完成复杂目标的智能系统。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;OpenAI 官方定义&lt;/strong&gt;：能够基于用户指令，自主调用工具、处理数据、完成多步骤任务的大模型应用形态，核心是自主决策 + 环境交互。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;底层本质&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#底层本质&#34;&gt;#&lt;/a&gt; 底层本质&lt;/h3&gt;
+&lt;p&gt;Agent 不是大模型本身，大模型只是 Agent 的「大脑」，Agent 是以 LLM 为核心的完整闭环系统。它解决了原生大模型的三大核心痛点：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;知识截止&lt;/strong&gt;：无法获取实时数据与最新信息&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;能力边界&lt;/strong&gt;：无法与外部系统、数据源、硬件进行交互&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;复杂任务拆解&lt;/strong&gt;：无法自主完成多步骤、长链路的确定性任务&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;agent-类型&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#agent-类型&#34;&gt;#&lt;/a&gt; Agent 类型&lt;/h3&gt;
+&lt;p&gt;OpenCode 中的 Agent 分为两类：&lt;/p&gt;
+&lt;h4 id=&#34;primary-agent主智能体&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#primary-agent主智能体&#34;&gt;#&lt;/a&gt; Primary Agent（主智能体）&lt;/h4&gt;
+&lt;p&gt;Primary Agent 是直接与用户交互的主要助手。OpenCode 内置两个 Primary Agent：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Build&lt;/strong&gt;：默认的开发智能体，拥有所有工具权限，可以进行文件编辑、命令执行等操作&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plan&lt;/strong&gt;：计划与分析智能体，默认限制编辑和 bash 权限，用于分析和规划而不实际修改代码&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4 id=&#34;subagent子智能体&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#subagent子智能体&#34;&gt;#&lt;/a&gt; Subagent（子智能体）&lt;/h4&gt;
+&lt;p&gt;Subagent 是专门的助手，可以被主智能体调用执行特定任务。OpenCode 内置两个 Subagent：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;General&lt;/strong&gt;：通用任务智能体，可以执行多步骤的研究和任务&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Explore&lt;/strong&gt;：代码探查智能体，只能读取文件，用于快速搜索和理解代码库&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;使用-agent&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#使用-agent&#34;&gt;#&lt;/a&gt; 使用 Agent&lt;/h3&gt;
+&lt;figure class=&#34;highlight bash&#34;&gt;&lt;figcaption data-lang=&#34;bash&#34;&gt;&lt;/figcaption&gt;&lt;table&gt;&lt;tr&gt;&lt;td data-num=&#34;1&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token comment&#34;&gt;# 切换主智能体 - 使用 Tab 键循环切换&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;2&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token operator&#34;&gt;&amp;lt;&lt;/span&gt;Tab&lt;span class=&#34;token operator&#34;&gt;&gt;&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;3&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;4&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token comment&#34;&gt;# 调用子智能体 - 使用 @ 提及&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;5&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;@explore 查找认证相关的代码&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/figure&gt;&lt;h3 id=&#34;创建自定义-agent&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#创建自定义-agent&#34;&gt;#&lt;/a&gt; 创建自定义 Agent&lt;/h3&gt;
+&lt;p&gt;可以通过配置文件创建自定义 Agent：&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;language-jsonc&#34;&gt;&amp;#123;
+  &amp;quot;agent&amp;quot;: &amp;#123;
+    &amp;quot;review&amp;quot;: &amp;#123;
+      &amp;quot;description&amp;quot;: &amp;quot;代码审查智能体&amp;quot;,
+      &amp;quot;mode&amp;quot;: &amp;quot;subagent&amp;quot;,
+      &amp;quot;tools&amp;quot;: &amp;#123;
+        &amp;quot;write&amp;quot;: false,
+        &amp;quot;edit&amp;quot;: false,
+        &amp;quot;bash&amp;quot;: false
+      &amp;#125;
+    &amp;#125;
+  &amp;#125;
+&amp;#125;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;或者创建 Markdown 格式的智能体（保存在  &lt;code&gt;~/.config/opencode/agents/&lt;/code&gt;  或  &lt;code&gt;.opencode/agents/&lt;/code&gt; ）：&lt;/p&gt;
+&lt;figure class=&#34;highlight markdown&#34;&gt;&lt;figcaption data-lang=&#34;markdown&#34;&gt;&lt;/figcaption&gt;&lt;table&gt;&lt;tr&gt;&lt;td data-num=&#34;1&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token front-matter-block&#34;&gt;&lt;span class=&#34;token punctuation&#34;&gt;---&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;2&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token front-matter yaml language-yaml&#34;&gt;&lt;span class=&#34;token key atrule&#34;&gt;description&lt;/span&gt;&lt;span class=&#34;token punctuation&#34;&gt;:&lt;/span&gt; 代码审查智能体&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;3&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token key atrule&#34;&gt;mode&lt;/span&gt;&lt;span class=&#34;token punctuation&#34;&gt;:&lt;/span&gt; subagent&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;4&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token key atrule&#34;&gt;tools&lt;/span&gt;&lt;span class=&#34;token punctuation&#34;&gt;:&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;5&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;  &lt;span class=&#34;token key atrule&#34;&gt;write&lt;/span&gt;&lt;span class=&#34;token punctuation&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;token boolean important&#34;&gt;false&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;6&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;  &lt;span class=&#34;token key atrule&#34;&gt;edit&lt;/span&gt;&lt;span class=&#34;token punctuation&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;token boolean important&#34;&gt;false&lt;/span&gt;&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;7&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token punctuation&#34;&gt;---&lt;/span&gt;&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;8&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;9&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;你是一个代码审查专家。专注于：&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;10&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token list punctuation&#34;&gt;-&lt;/span&gt; 代码质量和最佳实践&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;11&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token list punctuation&#34;&gt;-&lt;/span&gt; 潜在的 bug 和边缘情况&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;12&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token list punctuation&#34;&gt;-&lt;/span&gt; 性能和安全问题&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/figure&gt;&lt;h2 id=&#34;skills技能&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#skills技能&#34;&gt;#&lt;/a&gt; Skills（技能）&lt;/h2&gt;
+&lt;h3 id=&#34;权威定义-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#权威定义-2&#34;&gt;#&lt;/a&gt; 权威定义&lt;/h3&gt;
+&lt;p&gt;Skills（业界也称为 Tools），是可被大模型精准调度、完成单一明确任务、标准化封装的原子化能力模块，定义来自 OpenAI 2023 年 Function Calling 官方文档与 Assistants API 规范。&lt;/p&gt;
+&lt;h3 id=&#34;底层本质-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#底层本质-2&#34;&gt;#&lt;/a&gt; 底层本质&lt;/h3&gt;
+&lt;p&gt;Skills 是 Agent 的「手脚」，是连接大模型语言理解能力与现实世界操作能力的唯一桥梁。没有 Skills 的 Agent，只能是「纸上谈兵」的文本生成器，无法完成任何需要实际操作的任务。&lt;/p&gt;
+&lt;p&gt;Skills 的 5 个核心标准特征（工业级落地必须严格遵守）：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;单一职责原则&lt;/strong&gt;：一个 Skill 只完成一件明确的事，禁止复合功能封装。例如「查询指定城市实时天气」是合格的 Skill，「查天气 + 生成出行建议 + 发邮件」是不合格的复合 Skill。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;标准化接口规范&lt;/strong&gt;：必须有明确的入参、出参、异常处理规范，完全兼容 JSON Schema 与 OpenAI Function Calling 格式。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;可被 LLM 理解&lt;/strong&gt;：必须有清晰、无歧义的功能描述（Description），明确说明「该 Skill 的用途、适用场景、入参含义、限制范围」，这是 LLM 准确调度的核心前提。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;可观测可追溯&lt;/strong&gt;：必须包含完整的调用日志、执行耗时、结果状态、异常信息上报，支持 Agent 的决策闭环与问题排查。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;无状态与幂等性&lt;/strong&gt;：Skill 执行不依赖全局状态，相同入参多次执行的结果一致，避免 LLM 重试调用时出现数据不一致问题。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;skill-文件位置&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#skill-文件位置&#34;&gt;#&lt;/a&gt; Skill 文件位置&lt;/h3&gt;
+&lt;p&gt;OpenCode 从以下位置发现 Skills：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;项目配置： &lt;code&gt;.opencode/skills/&amp;lt;name&amp;gt;/SKILL.md&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;全局配置： &lt;code&gt;~/.config/opencode/skills/&amp;lt;name&amp;gt;/SKILL.md&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Claude 兼容： &lt;code&gt;.claude/skills/&amp;lt;name&amp;gt;/SKILL.md&lt;/code&gt; 、 &lt;code&gt;~/.claude/skills/&amp;lt;name&amp;gt;/SKILL.md&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Agent 兼容： &lt;code&gt;.agents/skills/&amp;lt;name&amp;gt;/SKILL.md&lt;/code&gt; 、 &lt;code&gt;~/.agents/skills/&amp;lt;name&amp;gt;/SKILL.md&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;创建-skill&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#创建-skill&#34;&gt;#&lt;/a&gt; 创建 Skill&lt;/h3&gt;
+&lt;p&gt;创建  &lt;code&gt;.opencode/skills/git-release/SKILL.md&lt;/code&gt; ：&lt;/p&gt;
+&lt;figure class=&#34;highlight markdown&#34;&gt;&lt;figcaption data-lang=&#34;markdown&#34;&gt;&lt;/figcaption&gt;&lt;table&gt;&lt;tr&gt;&lt;td data-num=&#34;1&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token front-matter-block&#34;&gt;&lt;span class=&#34;token punctuation&#34;&gt;---&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;2&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token front-matter yaml language-yaml&#34;&gt;&lt;span class=&#34;token key atrule&#34;&gt;name&lt;/span&gt;&lt;span class=&#34;token punctuation&#34;&gt;:&lt;/span&gt; git&lt;span class=&#34;token punctuation&#34;&gt;-&lt;/span&gt;release&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;3&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token key atrule&#34;&gt;description&lt;/span&gt;&lt;span class=&#34;token punctuation&#34;&gt;:&lt;/span&gt; 创建一致的发布和变更日志&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;4&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token key atrule&#34;&gt;license&lt;/span&gt;&lt;span class=&#34;token punctuation&#34;&gt;:&lt;/span&gt; MIT&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;5&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token key atrule&#34;&gt;compatibility&lt;/span&gt;&lt;span class=&#34;token punctuation&#34;&gt;:&lt;/span&gt; opencode&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;6&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token punctuation&#34;&gt;---&lt;/span&gt;&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;7&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;8&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token title important&#34;&gt;&lt;span class=&#34;token punctuation&#34;&gt;##&lt;/span&gt; 我能做什么&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;9&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token list punctuation&#34;&gt;-&lt;/span&gt; 从合并的 PR 中起草发布说明&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;10&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token list punctuation&#34;&gt;-&lt;/span&gt; 提出版本升级建议&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;11&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token list punctuation&#34;&gt;-&lt;/span&gt; 提供可复制的 &lt;span class=&#34;token code-snippet code keyword&#34;&gt;`gh release create`&lt;/span&gt; 命令&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;12&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;13&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token title important&#34;&gt;&lt;span class=&#34;token punctuation&#34;&gt;##&lt;/span&gt; 使用场景&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;14&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;当你准备标记发布时使用此技能。&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;15&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;如果目标版本方案不明确，请提出澄清问题。&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/figure&gt;&lt;h3 id=&#34;使用-skill&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#使用-skill&#34;&gt;#&lt;/a&gt; 使用 Skill&lt;/h3&gt;
+&lt;p&gt;在对话中告诉 Agent 使用某个 Skill：&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;使用 git-release 技能帮我创建发布
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&#34;配置-skill-权限&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#配置-skill-权限&#34;&gt;#&lt;/a&gt; 配置 Skill 权限&lt;/h3&gt;
+&lt;p&gt;可以在  &lt;code&gt;opencode.json&lt;/code&gt;  中配置 Skill 权限：&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;language-jsonc&#34;&gt;&amp;#123;
+  &amp;quot;permission&amp;quot;: &amp;#123;
+    &amp;quot;skill&amp;quot;: &amp;#123;
+      &amp;quot;*&amp;quot;: &amp;quot;allow&amp;quot;,
+      &amp;quot;internal-*&amp;quot;: &amp;quot;deny&amp;quot;,
+      &amp;quot;experimental-*&amp;quot;: &amp;quot;ask&amp;quot;
+    &amp;#125;
+  &amp;#125;
+&amp;#125;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;权限说明：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;allow&lt;/code&gt; ：立即加载&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;deny&lt;/code&gt; ：对 Agent 隐藏，拒绝访问&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ask&lt;/code&gt; ：加载前提示用户确认&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;mcp模型上下文协议&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#mcp模型上下文协议&#34;&gt;#&lt;/a&gt; MCP（模型上下文协议）&lt;/h2&gt;
+&lt;h3 id=&#34;权威定义-3&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#权威定义-3&#34;&gt;#&lt;/a&gt; 权威定义&lt;/h3&gt;
+&lt;p&gt;MCP 全称 Model Context Protocol（模型上下文协议），是 Anthropic 在 2024 年 11 月正式发布的、开源的、标准化的通信协议。官方定义：一种用于在大语言模型与外部工具、数据源、系统之间建立安全、标准化、双向通信的开放协议，核心解决不同工具、不同语言、不同环境之间的能力互操作问题。&lt;/p&gt;
+&lt;h3 id=&#34;底层本质-3&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#底层本质-3&#34;&gt;#&lt;/a&gt; 底层本质&lt;/h3&gt;
+&lt;p&gt;MCP 不是工具、不是 Skill、不是插件，而是一套全球统一的「电网标准与插座规范」。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;类比&lt;/strong&gt;：Skill 是电器，MCP 是国家统一的 220V 插座规范；无论你是哪个厂家、用什么技术生产的电器（Skill），只要符合插座规范（MCP），就能插到任何符合规范的插座（支持 MCP 的 Agent）上使用，无需单独适配。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;MCP 诞生的核心背景&lt;/strong&gt;：解决 Agent 生态的碎片化痛点&lt;/p&gt;
+&lt;p&gt;在 MCP 诞生之前，Agent 生态处于严重的碎片化状态：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;每个 Agent 框架（LangChain、LlamaIndex、AutoGPT）都有自己的 Tool 定义规范，互不兼容&lt;/li&gt;
+&lt;li&gt;Python 写的 Skill 无法被 Java 写的 Agent 调用，反之亦然，跨语言互操作成本极高&lt;/li&gt;
+&lt;li&gt;本地部署的 Skill 无法被云端 Agent 安全调用，环境隔离问题无法解决&lt;/li&gt;
+&lt;li&gt;开发者需要为每一个 Skill 单独编写适配代码，开发成本极高、扩展性极差&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;MCP 的出现，彻底解决了这些问题，为全球的 Agent 与 Skill 制定了一套统一的互操作标准。&lt;/p&gt;
+&lt;h3 id=&#34;mcp-的核心设计原则来自官方-v10-规范&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#mcp-的核心设计原则来自官方-v10-规范&#34;&gt;#&lt;/a&gt; MCP 的核心设计原则（来自官方 v1.0 规范）&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;语言与运行时无关&lt;/strong&gt;：无论 Skill 用 Java、Python、Go、Node.js 编写，只要符合 MCP 规范，就能被任何 Agent 调用&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;双向通信能力&lt;/strong&gt;：既支持 LLM 向服务端发起 Skill 调用，也支持服务端向 LLM 推送事件、更新上下文&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;安全优先设计&lt;/strong&gt;：内置细粒度权限控制、沙箱隔离、调用审计、签名校验，解决工具调用的核心安全问题&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;标准化能力模型&lt;/strong&gt;：统一了 Tool（Skill）、上下文提示（Prompts）、资源（Resources）的定义规范，完全兼容 OpenAI Function Calling&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;轻量易实现&lt;/strong&gt;：基于 JSON-RPC 2.0 标准，传输层支持 STDIO、HTTP、WebSocket，兼容性极强，开发成本极低&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;mcp-的核心组件&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#mcp-的核心组件&#34;&gt;#&lt;/a&gt; MCP 的核心组件&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;MCP Client&lt;/strong&gt;：部署在 Agent 端，负责向 MCP Host 发起能力发现、Skill 调用请求，接收执行结果&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;MCP Host&lt;/strong&gt;：部署在 Skill 提供端，负责 Skill 的注册、暴露、请求校验、权限控制，转发请求给对应 Skill 执行&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;MCP Protocol&lt;/strong&gt;：基于 JSON-RPC 2.0 的标准化通信规范，定义了所有请求、响应、事件的格式&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;mcp-能做什么&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#mcp-能做什么&#34;&gt;#&lt;/a&gt; MCP 能做什么？&lt;/h3&gt;
+&lt;p&gt;通过 MCP，OpenCode 可以连接各种外部服务：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GitHub&lt;/strong&gt;：Issue 管理、PR 操作、代码搜索&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Playwright&lt;/strong&gt;：浏览器自动化&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sentry&lt;/strong&gt;：错误监控&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Context7&lt;/strong&gt;：文档搜索&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;数据库&lt;/strong&gt;：数据查询和操作&lt;/li&gt;
+&lt;li&gt;等等&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;mcp-类型&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#mcp-类型&#34;&gt;#&lt;/a&gt; MCP 类型&lt;/h3&gt;
+&lt;h4 id=&#34;local本地部署&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#local本地部署&#34;&gt;#&lt;/a&gt; Local（本地部署）&lt;/h4&gt;
+&lt;p&gt;本地部署 MCP Server：&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;language-jsonc&#34;&gt;&amp;#123;
+  &amp;quot;mcp&amp;quot;: &amp;#123;
+    &amp;quot;playwright&amp;quot;: &amp;#123;
+      &amp;quot;type&amp;quot;: &amp;quot;local&amp;quot;,
+      &amp;quot;command&amp;quot;: [
+        &amp;quot;npx&amp;quot;,
+        &amp;quot;@playwright/mcp@latest&amp;quot;
+      ],
+      &amp;quot;enabled&amp;quot;: true
+    &amp;#125;
+  &amp;#125;
+&amp;#125;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h4 id=&#34;remote远程部署&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#remote远程部署&#34;&gt;#&lt;/a&gt; Remote（远程部署）&lt;/h4&gt;
+&lt;p&gt;连接远程 MCP Server：&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;language-jsonc&#34;&gt;&amp;#123;
+  &amp;quot;mcp&amp;quot;: &amp;#123;
+    &amp;quot;github&amp;quot;: &amp;#123;
+      &amp;quot;type&amp;quot;: &amp;quot;remote&amp;quot;,
+      &amp;quot;url&amp;quot;: &amp;quot;https://api.githubcopilot.com/mcp/&amp;quot;,
+      &amp;quot;enabled&amp;quot;: true,
+      &amp;quot;headers&amp;quot;: &amp;#123;
+        &amp;quot;Authorization&amp;quot;: &amp;quot;Bearer &amp;#123;file:~/.config/opencode/.secrets/github-pat&amp;#125;&amp;quot;
+      &amp;#125;
+    &amp;#125;
+  &amp;#125;
+&amp;#125;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&#34;使用-mcp&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#使用-mcp&#34;&gt;#&lt;/a&gt; 使用 MCP&lt;/h3&gt;
+&lt;p&gt;配置完成后，可以通过以下方式使用：&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;使用 github 列出我的所有仓库
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;或者在 &lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cDovL0FHRU5UUy5tZA==&#34;&gt;AGENTS.md&lt;/span&gt; 中设置默认行为：&lt;/p&gt;
+&lt;figure class=&#34;highlight markdown&#34;&gt;&lt;figcaption data-lang=&#34;markdown&#34;&gt;&lt;/figcaption&gt;&lt;table&gt;&lt;tr&gt;&lt;td data-num=&#34;1&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;当你需要搜索文档时，使用 &lt;span class=&#34;token code-snippet code keyword&#34;&gt;`context7`&lt;/span&gt; 工具。&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/figure&gt;&lt;h3 id=&#34;常用-mcp-server&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#常用-mcp-server&#34;&gt;#&lt;/a&gt; 常用 MCP Server&lt;/h3&gt;
+&lt;h4 id=&#34;github-mcp&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#github-mcp&#34;&gt;#&lt;/a&gt; GitHub MCP&lt;/h4&gt;
+&lt;pre&gt;&lt;code class=&#34;language-jsonc&#34;&gt;&amp;#123;
+  &amp;quot;mcp&amp;quot;: &amp;#123;
+    &amp;quot;github&amp;quot;: &amp;#123;
+      &amp;quot;type&amp;quot;: &amp;quot;remote&amp;quot;,
+      &amp;quot;url&amp;quot;: &amp;quot;https://api.githubcopilot.com/mcp/&amp;quot;,
+      &amp;quot;enabled&amp;quot;: true,
+      &amp;quot;headers&amp;quot;: &amp;#123;
+        &amp;quot;Authorization&amp;quot;: &amp;quot;Bearer &amp;#123;file:~/.config/opencode/.secrets/github-pat&amp;#125;&amp;quot;
+      &amp;#125;
+    &amp;#125;
+  &amp;#125;
+&amp;#125;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h4 id=&#34;context7-文档搜索&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#context7-文档搜索&#34;&gt;#&lt;/a&gt; Context7 文档搜索&lt;/h4&gt;
+&lt;pre&gt;&lt;code class=&#34;language-jsonc&#34;&gt;&amp;#123;
+  &amp;quot;mcp&amp;quot;: &amp;#123;
+    &amp;quot;context7&amp;quot;: &amp;#123;
+      &amp;quot;type&amp;quot;: &amp;quot;remote&amp;quot;,
+      &amp;quot;url&amp;quot;: &amp;quot;https://mcp.context7.com/mcp&amp;quot;,
+      &amp;quot;enabled&amp;quot;: true
+    &amp;#125;
+  &amp;#125;
+&amp;#125;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h4 id=&#34;sentry-错误监控&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#sentry-错误监控&#34;&gt;#&lt;/a&gt; Sentry 错误监控&lt;/h4&gt;
+&lt;pre&gt;&lt;code class=&#34;language-jsonc&#34;&gt;&amp;#123;
+  &amp;quot;mcp&amp;quot;: &amp;#123;
+    &amp;quot;sentry&amp;quot;: &amp;#123;
+      &amp;quot;type&amp;quot;: &amp;quot;remote&amp;quot;,
+      &amp;quot;url&amp;quot;: &amp;quot;https://mcp.sentry.dev/mcp&amp;quot;,
+      &amp;quot;enabled&amp;quot;: true,
+      &amp;quot;oauth&amp;quot;: &amp;#123;&amp;#125;
+    &amp;#125;
+  &amp;#125;
+&amp;#125;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;认证 Sentry：&lt;/p&gt;
+&lt;figure class=&#34;highlight bash&#34;&gt;&lt;figcaption data-lang=&#34;bash&#34;&gt;&lt;/figcaption&gt;&lt;table&gt;&lt;tr&gt;&lt;td data-num=&#34;1&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;opencode mcp auth sentry&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/figure&gt;&lt;h2 id=&#34;三者对比与选择&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#三者对比与选择&#34;&gt;#&lt;/a&gt; 三者对比与选择&lt;/h2&gt;
+&lt;h3 id=&#34;什么时候用-agent&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#什么时候用-agent&#34;&gt;#&lt;/a&gt; 什么时候用 Agent？&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;需要长期存在的任务执行单元&lt;/li&gt;
+&lt;li&gt;需要指定不同的模型&lt;/li&gt;
+&lt;li&gt;需要独立的工具权限控制&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;示例：创建一个代码审查 Agent，专门用于代码质量检查&lt;/p&gt;
+&lt;h3 id=&#34;什么时候用-skills&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#什么时候用-skills&#34;&gt;#&lt;/a&gt; 什么时候用 Skills？&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;提供任务相关的指导文档&lt;/li&gt;
+&lt;li&gt;需要在多个 Agent 间共享的指令&lt;/li&gt;
+&lt;li&gt;轻量级的任务描述&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;示例：创建一个 Git 发布 Skill，提供发布流程指导&lt;/p&gt;
+&lt;h3 id=&#34;什么时候用-mcp&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#什么时候用-mcp&#34;&gt;#&lt;/a&gt; 什么时候用 MCP？&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;需要连接外部服务或 API&lt;/li&gt;
+&lt;li&gt;需要扩展工具能力&lt;/li&gt;
+&lt;li&gt;需要访问第三方数据&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;示例：配置 GitHub MCP 来管理仓库&lt;/p&gt;
+&lt;h2 id=&#34;各层级的核心职责&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#各层级的核心职责&#34;&gt;#&lt;/a&gt; 各层级的核心职责&lt;/h2&gt;
+&lt;h3 id=&#34;1-顶层agent-智能体层&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#1-顶层agent-智能体层&#34;&gt;#&lt;/a&gt; 1. 顶层：Agent 智能体层&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;唯一的决策主体&lt;/strong&gt;，负责理解用户目标、拆解任务、制定执行计划&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;自主决策&lt;/strong&gt;：基于推理结果，决策「什么时候、调用哪个 Skill、传入什么参数」&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;迭代推理&lt;/strong&gt;：接收 Skill 执行结果，迭代推理，直到完成用户目标，形成完整闭环&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;异常处理&lt;/strong&gt;：处理异常情况，执行重试、降级、终止等操作&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;2-中间层mcp-协议层&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2-中间层mcp-协议层&#34;&gt;#&lt;/a&gt; 2. 中间层：MCP 协议层&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;能力注册与发现&lt;/strong&gt;：Agent 通过 MCP 获取所有可用的 Skill 列表&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;通信协议转换&lt;/strong&gt;：将 Agent 的决策指令转换为标准化的 Skill 调用请求&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;全链路管控&lt;/strong&gt;：负责请求校验、权限控制、限流熔断、调用审计&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;结果标准化返回&lt;/strong&gt;：将 Skill 的执行结果封装为统一格式，返回给 Agent&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;3-底层skills-能力层&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#3-底层skills-能力层&#34;&gt;#&lt;/a&gt; 3. 底层：Skills 能力层&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;唯一执行主体&lt;/strong&gt;：负责完成具体的、单一的操作任务&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;外部交互&lt;/strong&gt;：与外部环境、系统、数据源进行交互，完成实际操作&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;结果返回&lt;/strong&gt;：处理执行过程中的异常，返回标准化的执行结果或错误信息&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;被动执行&lt;/strong&gt;：不具备决策能力，只负责被动执行指令&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;总结&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#总结&#34;&gt;#&lt;/a&gt; 总结&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;概念&lt;/th&gt;
+&lt;th&gt;选择场景&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Agent&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;需要独立执行单元、专属模型、权限控制时&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Skills&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;需要指导文档、多 Agent 共享指令时&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;MCP&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;需要连接外部服务、扩展工具能力时&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;在实际使用中，这三者常常配合使用。例如：你可以通过 Agent 创建专门的代码审查智能体，使用 Skills 来提供审查标准，并通过 MCP 来连接代码库获取信息。&lt;/p&gt;
+&lt;p&gt;通过灵活运用这三个概念，你可以将 OpenCode 打造成最适合自己工作流程的 AI 开发助手。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;&lt;strong&gt;参考文档：&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9vcGVuY29kZS5haS9kb2NzLw==&#34;&gt;OpenCode 官方文档&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9vcGVuY29kZS5haS9kb2NzL2FnZW50cw==&#34;&gt;OpenCode Agents&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9vcGVuY29kZS5haS9kb2NzL3NraWxscw==&#34;&gt;OpenCode Skills&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9vcGVuY29kZS5haS9kb2NzL21jcC1zZXJ2ZXJz&#34;&gt;OpenCode MCP Servers&lt;/span&gt;&lt;/li&gt;
 &lt;/ul&gt;
  ]]></description>
         </item>
@@ -3682,281 +4012,6 @@ DNS 解析：将域名解析成 IP 地址&lt;br /&gt;
 &lt;/p&gt;
 &lt;h1 id=&#34;总结&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#总结&#34;&gt;#&lt;/a&gt; 总结&lt;/h1&gt;
 &lt;p&gt;冒泡排序、鸡尾酒排序、梳排序都是优美的算法，后两种属于第一种的优化，但是冒泡排序只适合处理序列大致有序的情况，对于绝大多数的一般序列远不如归并排序、快速排序等算法。也不会有任何语言将冒泡排序作为默认的排序算法，他们大都选择快速排序 + 插入排序的组合算法。&lt;/p&gt;
- ]]></description>
-        </item>
-        <item>
-            <guid isPermalink="true">https://haust-kevin.github.io/2023/09/04/2023-09-sgs-wallpaper/</guid>
-            <title>三国杀官方原画</title>
-            <link>https://haust-kevin.github.io/2023/09/04/2023-09-sgs-wallpaper/</link>
-            <category term="三国杀" scheme="https://haust-kevin.github.io/tags/%E4%B8%89%E5%9B%BD%E6%9D%80/" />
-            <pubDate>Mon, 04 Sep 2023 18:13:39 +0800</pubDate>
-            <description><![CDATA[ &lt;div class=&#34;note primary&#34;&gt;
-&lt;p&gt;本文分享三国杀官方公开的原画作品，包含二十四节气系列精美图片，汇总了从立春到大寒的节气主题插画。&lt;/p&gt;
-&lt;/div&gt;
-&lt;p&gt;最近在找 DIY 三国杀武将制图的资料，发现三国杀官方有公开的部分原画，我通过 Python 提取出来给大家分享一下。&lt;/p&gt;
-&lt;h1 id=&#34;二十四节气&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#二十四节气&#34;&gt;#&lt;/a&gt; 二十四节气&lt;/h1&gt;
-&lt;h2 id=&#34;处暑&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#处暑&#34;&gt;#&lt;/a&gt; 处暑&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/K30Wdy1ApCF4lv5QEaU4dW2mUUlrMGAb6GAfui4n.jpeg&#34; alt=&#34;处暑&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;立秋&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#立秋&#34;&gt;#&lt;/a&gt; 立秋&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/YsCiKuMeW3YFL0qIsvXd83RK2e7Q8sfwyVaySOpM.jpeg&#34; alt=&#34;立秋&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;大暑&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#大暑&#34;&gt;#&lt;/a&gt; 大暑&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/6l6qW7xf9JOX1Epbt2Jl2echk8WBBN5Km4O1DXu9.jpeg&#34; alt=&#34;大暑&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;小暑&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#小暑&#34;&gt;#&lt;/a&gt; 小暑&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/OIHSRVQq9qMwqHfapVW9fYCkfAn4EdS0d3Sc1uHt.jpeg&#34; alt=&#34;小暑&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;夏至&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#夏至&#34;&gt;#&lt;/a&gt; 夏至&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/QT4SbPC8ahaR4K4YQe5IJl20fVyF5hEgA18YsbF1.jpeg&#34; alt=&#34;夏至&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;芒种&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#芒种&#34;&gt;#&lt;/a&gt; 芒种&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/yfzhEPpe7XR9qdi7kAEPG9PYGkayHY0ZO50sOPGd.jpeg&#34; alt=&#34;芒种&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;小满&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#小满&#34;&gt;#&lt;/a&gt; 小满&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/JUtT7BNyLNBXuYVF5zMRoMjbOnSS7TpVID2mG4XM.jpeg&#34; alt=&#34;小满&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;立夏&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#立夏&#34;&gt;#&lt;/a&gt; 立夏&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/NxSSX3l6fXHgmSoBJ3rjLf5fVrqPZX97UK7sR5tO.jpeg&#34; alt=&#34;立夏&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;谷雨&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#谷雨&#34;&gt;#&lt;/a&gt; 谷雨&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/AAeaiENBOa3DIdXIUr9YMD0Jb69IPWA0qm9yQawi.jpeg&#34; alt=&#34;谷雨&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;清明&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#清明&#34;&gt;#&lt;/a&gt; 清明&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/EXWshTCXLobNtegeCbCUrs1qB1Do1x120s1K8lPv.jpeg&#34; alt=&#34;清明&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;春分&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#春分&#34;&gt;#&lt;/a&gt; 春分&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/URX7WOFGoKE2eTkrX7XBGx43qemQiixqWsxw8bKy.jpeg&#34; alt=&#34;春分&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;惊蛰&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#惊蛰&#34;&gt;#&lt;/a&gt; 惊蛰&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/C6oeBaGMxPXnp6hCqoUhQfNHw9XCesCqJj4B18wU.jpeg&#34; alt=&#34;惊蛰&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;雨水&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#雨水&#34;&gt;#&lt;/a&gt; 雨水&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/SxfAs41sLug4Hjn62jS4HpymRSmwClo2KwyoqATJ.jpeg&#34; alt=&#34;雨水&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;立春&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#立春&#34;&gt;#&lt;/a&gt; 立春&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/CXVpDNndOnquHeltGSuYEVk4qxZuDlzpJxzp31cZ.jpeg&#34; alt=&#34;立春&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;大寒&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#大寒&#34;&gt;#&lt;/a&gt; 大寒&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/XZkwkQkIALrWgyGOG2sSh1X9qlgiNoXan64qepCA.jpeg&#34; alt=&#34;大寒&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;小寒&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#小寒&#34;&gt;#&lt;/a&gt; 小寒&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/uk8pjnheZ3TOZJlCs48s6656KRVTyroszkN7izSu.jpeg&#34; alt=&#34;小寒&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;冬至&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#冬至&#34;&gt;#&lt;/a&gt; 冬至&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/dDRSORSJvwyK7JslxXhMZrBJHB1YFto5T5qfvOAU.jpeg&#34; alt=&#34;冬至&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;大雪&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#大雪&#34;&gt;#&lt;/a&gt; 大雪&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/JX3Dp9ca3cDkeNUak6X7W5AO66Ywc2XTfSsmjbx3.jpeg&#34; alt=&#34;大雪&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;霜降&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#霜降&#34;&gt;#&lt;/a&gt; 霜降&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/nDtqZ7PDhMGlkEu8t8fb8kEDyWU7YioE8D6Mi5cY.jpeg&#34; alt=&#34;霜降&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;小雪&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#小雪&#34;&gt;#&lt;/a&gt; 小雪&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/w3Nz1MLoiu3E84DC81vQpvnoYi2M5cKJV59x7U3z.jpeg&#34; alt=&#34;小雪&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;小暑-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#小暑-2&#34;&gt;#&lt;/a&gt; 小暑&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/Rt2IG88FWYskcTQR36EJDn8Io8cjQYqMftdiu9ip.jpeg&#34; alt=&#34;小暑&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;秋分&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#秋分&#34;&gt;#&lt;/a&gt; 秋分&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/0rABBF488yydCkoYjBoMSYnFQv8CjGkRnZRaUexK.jpeg&#34; alt=&#34;秋分&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;立秋-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#立秋-2&#34;&gt;#&lt;/a&gt; 立秋&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/QvirFR4gaNnSPTWegOwvPwaPZTAFPvIMRpXJGzGI.jpeg&#34; alt=&#34;立秋&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;立冬&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#立冬&#34;&gt;#&lt;/a&gt; 立冬&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/WEQ6Tm7I8PftgPSkXBQLugsfyGWorwlsEUMVcnN5.jpeg&#34; alt=&#34;立冬&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;寒露&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#寒露&#34;&gt;#&lt;/a&gt; 寒露&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/0ojelnJjtdrOvR0aLwIOu2ZMIFvsD1VFrf0G6NKm.jpeg&#34; alt=&#34;寒露&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;大暑-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#大暑-2&#34;&gt;#&lt;/a&gt; 大暑&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/G9HhmaUkiKmLWoshxADXkFfZYqtN1TF1Lv339e4A.jpeg&#34; alt=&#34;大暑&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;处暑-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#处暑-2&#34;&gt;#&lt;/a&gt; 处暑&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/G88qKGvPR9JWiRrBSnE5c8bg4BHsjFRJCDU5Ucpy.jpeg&#34; alt=&#34;处暑&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;白露&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#白露&#34;&gt;#&lt;/a&gt; 白露&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/p84hrkkwTTGS8stmA2YSHRY7aP4u1QXV1GoFbkcK.jpeg&#34; alt=&#34;白露&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;立秋-3&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#立秋-3&#34;&gt;#&lt;/a&gt; 立秋&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/20221010045423c5e07ed4214486f3417dc81cb21ea23a.jpeg&#34; alt=&#34;立秋&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;寒露-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#寒露-2&#34;&gt;#&lt;/a&gt; 寒露&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/20221010045409123cc3d787608ea2b28a9b5bc2eda06f.jpeg&#34; alt=&#34;寒露&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;大暑-3&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#大暑-3&#34;&gt;#&lt;/a&gt; 大暑&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/2022101004535804ebef8b059965c26a9141358e20ee3f.jpeg&#34; alt=&#34;大暑&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;小暑-3&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#小暑-3&#34;&gt;#&lt;/a&gt; 小暑&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/20221010045344804109cf6cfa4c2af24809d1224ce975.jpeg&#34; alt=&#34;小暑&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;秋分-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#秋分-2&#34;&gt;#&lt;/a&gt; 秋分&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/202210100453310ba4b1c7cfdbbf5542f8a6f183af1cb1.jpeg&#34; alt=&#34;秋分&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;处暑-3&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#处暑-3&#34;&gt;#&lt;/a&gt; 处暑&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/202210100453196a4d1a12415b91f5387009df63f8a7f5.jpeg&#34; alt=&#34;处暑&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;白露-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#白露-2&#34;&gt;#&lt;/a&gt; 白露&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/20221010045305747ee83d80d4d567e237a1a15b431036.jpeg&#34; alt=&#34;白露&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;雨水-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#雨水-2&#34;&gt;#&lt;/a&gt; 雨水&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/20221010045253d55e387a56f50ca73ffe34a2073347c8.jpeg&#34; alt=&#34;雨水&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;小雪-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#小雪-2&#34;&gt;#&lt;/a&gt; 小雪&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/20221010045241b701ca8392f071c586e706fd07ad4d5e.jpeg&#34; alt=&#34;小雪&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;小满-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#小满-2&#34;&gt;#&lt;/a&gt; 小满&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/20221010045228bdeeab34890b66188b689adf33dfd7d8.jpeg&#34; alt=&#34;小满&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;小寒-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#小寒-2&#34;&gt;#&lt;/a&gt; 小寒&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/20221010045220fc7b0b28fa4892320840707c60b44290.jpeg&#34; alt=&#34;小寒&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;夏至-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#夏至-2&#34;&gt;#&lt;/a&gt; 夏至&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/20221010045106dbbaa5f93b6f5445be99f2d47e0e21e4.jpeg&#34; alt=&#34;夏至&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;霜降-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#霜降-2&#34;&gt;#&lt;/a&gt; 霜降&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/20221010045056fe2d9728f870209539c43ffa633a214e.jpeg&#34; alt=&#34;霜降&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;芒种-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#芒种-2&#34;&gt;#&lt;/a&gt; 芒种&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/20221010045042f993813aa3183ba51bdc12563d6bc4c5.jpeg&#34; alt=&#34;芒种&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;立夏-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#立夏-2&#34;&gt;#&lt;/a&gt; 立夏&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/2022101004501381a72e66b146e10d5f60ada7aaea968b.jpeg&#34; alt=&#34;立夏&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;立春-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#立春-2&#34;&gt;#&lt;/a&gt; 立春&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/202210100449567318cf603d9b32ba930a88a70d3a4444.jpeg&#34; alt=&#34;立春&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;惊蛰-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#惊蛰-2&#34;&gt;#&lt;/a&gt; 惊蛰&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/20221010044941f15843d99be0d1b3ba0670fa651409f8.jpeg&#34; alt=&#34;惊蛰&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;谷雨-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#谷雨-2&#34;&gt;#&lt;/a&gt; 谷雨&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/20221010044927974a79b4105e1db8ee467880302cb083.jpeg&#34; alt=&#34;谷雨&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;冬至-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#冬至-2&#34;&gt;#&lt;/a&gt; 冬至&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/202210100447241c8326f952a464301e4051375673f0ff.jpeg&#34; alt=&#34;冬至&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;大雪-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#大雪-2&#34;&gt;#&lt;/a&gt; 大雪&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/20221010044711a26ac4777f8f886192488c0e26922f47.jpeg&#34; alt=&#34;大雪&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;大寒-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#大寒-2&#34;&gt;#&lt;/a&gt; 大寒&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/2022101004465648203934bdd7df0e0daa221e740eb072.jpeg&#34; alt=&#34;大寒&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;春分-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#春分-2&#34;&gt;#&lt;/a&gt; 春分&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/20221010040341f0cf9922b6ca9a51fdb88ee3e880e50d.jpeg&#34; alt=&#34;春分&#34; /&gt;&lt;/p&gt;
-&lt;h1 id=&#34;原画皮肤&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#原画皮肤&#34;&gt;#&lt;/a&gt; 原画皮肤&lt;/h1&gt;
-&lt;h2 id=&#34;钟会-潜蛟觊天-终极形态&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#钟会-潜蛟觊天-终极形态&#34;&gt;#&lt;/a&gt; 钟会 - 潜蛟觊天 - 终极形态&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/D7TrosDX18Emcsgh0N5VS2npeSYTUl5qlijW815K.jpeg&#34; alt=&#34;钟会-潜蛟觊天-终极形态&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;钟会-潜蛟觊天&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#钟会-潜蛟觊天&#34;&gt;#&lt;/a&gt; 钟会 - 潜蛟觊天&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/CkjlwbTwtAL1VmWNs0nk2e7F6f8BpEv2Dp8a2EMU.jpeg&#34; alt=&#34;钟会-潜蛟觊天&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;貂蝉-舞惑群心&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#貂蝉-舞惑群心&#34;&gt;#&lt;/a&gt; 貂蝉 - 舞惑群心&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/jFRfaD6OGALMzUHw4bxO0kN4HN3vNpeaFU2YaTTy.jpeg&#34; alt=&#34;貂蝉-舞惑群心&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;刘协-困龙犹斗&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#刘协-困龙犹斗&#34;&gt;#&lt;/a&gt; 刘协 - 困龙犹斗&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/eMpeYXFvgqaI3AE96GT0wuqmMTVxS4W4Cvm329ty.jpeg&#34; alt=&#34;刘协-困龙犹斗&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;神张辽-威震江东&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#神张辽-威震江东&#34;&gt;#&lt;/a&gt; 神张辽 - 威震江东&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/YcVOpo7kZQBg8RyOZ2VB8EGFFzzcwm7cqmiEk70V.jpeg&#34; alt=&#34;神张辽-威震江东&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;神刘备-龙兴海内&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#神刘备-龙兴海内&#34;&gt;#&lt;/a&gt; 神刘备 - 龙兴海内&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/vx9DxmSHCTzXrfETQoKi2FZ2LVoqAvmMJxd76Kym.jpeg&#34; alt=&#34;神刘备-龙兴海内&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;神关羽-佑子伐吴&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#神关羽-佑子伐吴&#34;&gt;#&lt;/a&gt; 神关羽 - 佑子伐吴&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/fOD2tOaTnm67Y7YxV7rcKf1JRqs43s7LtqZsrTMF.jpeg&#34; alt=&#34;神关羽-佑子伐吴&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;卑弥呼-呼风唤雨&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#卑弥呼-呼风唤雨&#34;&gt;#&lt;/a&gt; 卑弥呼 - 呼风唤雨&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/QPvP8MP3HnzmRkIiSyZmzH1cHM9JunNmnYm0T6yQ.jpeg&#34; alt=&#34;卑弥呼-呼风唤雨&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;钟会-欲谋自立&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#钟会-欲谋自立&#34;&gt;#&lt;/a&gt; 钟会 - 欲谋自立&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/pZV3fY9x7R2AIodn6D82N78EIIq31noN68WDFNld.jpeg&#34; alt=&#34;钟会-欲谋自立&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;许攸-火烧乌巢&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#许攸-火烧乌巢&#34;&gt;#&lt;/a&gt; 许攸 - 火烧乌巢&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/8L2NDoxFZNbFRESjCsHt6FSCY6zhnKlI7uUOVIyE.jpeg&#34; alt=&#34;许攸-火烧乌巢&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;步练师-鸾飞凤舞&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#步练师-鸾飞凤舞&#34;&gt;#&lt;/a&gt; 步练师 - 鸾飞凤舞&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/OljZVmbHXPlMJDpC25FfVznGeeajkS8KmpxRi8JM.jpeg&#34; alt=&#34;步练师-鸾飞凤舞&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;大乔小乔-姐妹情深&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#大乔小乔-姐妹情深&#34;&gt;#&lt;/a&gt; 大乔小乔 - 姐妹情深&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/a8JpNERvdL5ZpFnj2Pc65zz0MadFHN0xuSsWEmys.jpeg&#34; alt=&#34;大乔小乔-姐妹情深&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;王元姬-谆谆教导&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#王元姬-谆谆教导&#34;&gt;#&lt;/a&gt; 王元姬 - 谆谆教导&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/JyeWpcFXiPJn8xxbF1J7pLTgc2gpmLy8fEB6PCsY.jpeg&#34; alt=&#34;王元姬-谆谆教导&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;周仓-青龙化力&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#周仓-青龙化力&#34;&gt;#&lt;/a&gt; 周仓 - 青龙化力&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/3J9gOIVWmOwNWuE2bPizDdJIWkJ16qETmpEpqh3r.jpeg&#34; alt=&#34;周仓-青龙化力&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;曹操-逐鹿天下&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#曹操-逐鹿天下&#34;&gt;#&lt;/a&gt; 曹操 - 逐鹿天下&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/aUeA9b40tMLmX3n5tIZi6sOrEC9brFqu0zCyHZtP.jpeg&#34; alt=&#34;曹操-逐鹿天下&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;神郭嘉-倚星折月-终极形态&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#神郭嘉-倚星折月-终极形态&#34;&gt;#&lt;/a&gt; 神郭嘉 - 倚星折月 - 终极形态&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/ky7OzRF3OHmSltrKlOvGVwZkALhmGKhtfkF9UEwh.jpeg&#34; alt=&#34;神郭嘉-倚星折月-终极形态&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;神郭嘉-倚星折月&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#神郭嘉-倚星折月&#34;&gt;#&lt;/a&gt; 神郭嘉 - 倚星折月&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/E4rhS2qUZFCQg6KpIsVkcsTOSlFjkwJvgazJTYD1.jpeg&#34; alt=&#34;神郭嘉-倚星折月&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;周泰-烈火冲杀&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#周泰-烈火冲杀&#34;&gt;#&lt;/a&gt; 周泰 - 烈火冲杀&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/XTDq5vMyGErjT5il3UtziXp31pTFtsMqhOT6gNTt.jpeg&#34; alt=&#34;周泰-烈火冲杀&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;小乔-采莲江南&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#小乔-采莲江南&#34;&gt;#&lt;/a&gt; 小乔 - 采莲江南&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/BJTKuvl2CiZJXhjN2fRpT7sqIuJj9Zow8Xkyv66m.jpeg&#34; alt=&#34;小乔-采莲江南&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;大乔-衣垂绿川-&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#大乔-衣垂绿川-&#34;&gt;#&lt;/a&gt; 大乔 - 衣垂绿川 -&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/UIWYW3QxaPoq5qe9oAMrPXW7eRjyuzqcbhIDR8pw.jpeg&#34; alt=&#34;大乔-衣垂绿川-&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;陆逊-烈火烛天&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#陆逊-烈火烛天&#34;&gt;#&lt;/a&gt; 陆逊 - 烈火烛天&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/o9BbZrdbPZ1pSMlZZr3A3nYuH296m0hDaoCRPEUX.jpeg&#34; alt=&#34;陆逊-烈火烛天&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;孙尚香-星流霆击&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#孙尚香-星流霆击&#34;&gt;#&lt;/a&gt; 孙尚香 - 星流霆击&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/GV01N2RLPYafpdCKzd5b5Loyz44476hhzeklz4f9.jpeg&#34; alt=&#34;孙尚香-星流霆击&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;关银屏-步步生花&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#关银屏-步步生花&#34;&gt;#&lt;/a&gt; 关银屏 - 步步生花&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/GX9UMBsFtZChnFngjPNNsVQuJuA3TRjxfzR3k8VE.jpeg&#34; alt=&#34;关银屏-步步生花&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;秦宓神吕布-冠绝天下&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#秦宓神吕布-冠绝天下&#34;&gt;#&lt;/a&gt; 秦宓 &amp;amp; 神吕布 - 冠绝天下&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/7zvbyqfX8sSPkeuwHUb8KgQ5izWHpqEA57WETMxO.jpeg&#34; alt=&#34;秦宓&amp;amp;神吕布-冠绝天下&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;刘赪黄忠-明良千古&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#刘赪黄忠-明良千古&#34;&gt;#&lt;/a&gt; 刘赪 &amp;amp; 黄忠 - 明良千古&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/6KsY6GsKFaZdY1WKsb1XJfAbyCCXpNVJdqfsATfB.jpeg&#34; alt=&#34;刘赪&amp;amp;黄忠-明良千古&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;李丰-太仓聚粟&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#李丰-太仓聚粟&#34;&gt;#&lt;/a&gt; 李丰 - 太仓聚粟&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/iZeZqJJANdmyb2IKGW1dywQtPSuEu8HAbcGj9uoh.jpeg&#34; alt=&#34;李丰-太仓聚粟&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;甘夫人-为君担忧&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#甘夫人-为君担忧&#34;&gt;#&lt;/a&gt; 甘夫人 - 为君担忧&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/Ep5DCfSDMRSNjZSnpAwYStLx5CIA3hZfKid4aHiF.jpeg&#34; alt=&#34;甘夫人-为君担忧&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;诸葛瞻-绵竹之殇&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#诸葛瞻-绵竹之殇&#34;&gt;#&lt;/a&gt; 诸葛瞻 - 绵竹之殇&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/3SPA2wJ5R3IL8nbaZncvtdzFL52XNRndGSIG8YP7.jpeg&#34; alt=&#34;诸葛瞻-绵竹之殇&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;曹婴-水清濯缨&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#曹婴-水清濯缨&#34;&gt;#&lt;/a&gt; 曹婴 - 水清濯缨&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/1xpoJxWaed8wcop0LMqiskbB4SmsYMohrKyapqSa.jpeg&#34; alt=&#34;曹婴-水清濯缨&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;张昌蒲-月下佳人&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#张昌蒲-月下佳人&#34;&gt;#&lt;/a&gt; 张昌蒲 - 月下佳人&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/pqhXT0XONQT6oniuPm6QKiMvYI9x1apEVZimwwrj.jpeg&#34; alt=&#34;张昌蒲-月下佳人&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;蔡贞姬-与蝶共舞&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#蔡贞姬-与蝶共舞&#34;&gt;#&lt;/a&gt; 蔡贞姬 - 与蝶共舞&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/4Ku8dzet4pub91dMLvuRbfc50TI1qdmlnjAPgMtg.jpeg&#34; alt=&#34;蔡贞姬-与蝶共舞&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;蔡文姬-冠绝天下&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#蔡文姬-冠绝天下&#34;&gt;#&lt;/a&gt; 蔡文姬 - 冠绝天下&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/XZkOkoM0YGoNsr21YjeGNl06hsz92NYZ1kEz67hR.jpeg&#34; alt=&#34;蔡文姬-冠绝天下&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;孙权-冠绝天下&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#孙权-冠绝天下&#34;&gt;#&lt;/a&gt; 孙权 - 冠绝天下&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/dPHHNYLAGyQEzHh8V8FodAW8Yx2GPmQxm3k5WYqO.jpeg&#34; alt=&#34;孙权-冠绝天下&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;张辽-登峰陷阵&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#张辽-登峰陷阵&#34;&gt;#&lt;/a&gt; 张辽 - 登峰陷阵&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/8jzgfkyzAOH7lY7QHHtfH3vIkzQ6cVmNuVCmNeEd.jpeg&#34; alt=&#34;张辽-登峰陷阵&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;曹昂-竭战鳞伤&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#曹昂-竭战鳞伤&#34;&gt;#&lt;/a&gt; 曹昂 - 竭战鳞伤&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/oPzlBK7O8sCfY5OoqRK8Utb7lBJtyMOKSxX70tXM.jpeg&#34; alt=&#34;曹昂-竭战鳞伤&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;钟会钟繇-偷酒不拜&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#钟会钟繇-偷酒不拜&#34;&gt;#&lt;/a&gt; 钟会 &amp;amp; 钟繇 - 偷酒不拜&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/i7U6YuBge8c2KiuT2lD9nxhiJQjSWK3UG1cl4nUb.jpeg&#34; alt=&#34;钟会&amp;amp;钟繇-偷酒不拜&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;留赞-灵魂歌王&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#留赞-灵魂歌王&#34;&gt;#&lt;/a&gt; 留赞 - 灵魂歌王&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/JEtSQUJyknSNvqKBp4XJ4IePmHrKFPpXG3NgeR9d.jpeg&#34; alt=&#34;留赞-灵魂歌王&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;荀彧-驱虎吞狼&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#荀彧-驱虎吞狼&#34;&gt;#&lt;/a&gt; 荀彧 - 驱虎吞狼&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/6kLHMKjP3jZWtp0t8cSlACioboZYBapA24br0Bb5.jpeg&#34; alt=&#34;荀彧-驱虎吞狼&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;张飞夏侯氏-明良千古&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#张飞夏侯氏-明良千古&#34;&gt;#&lt;/a&gt; 张飞 &amp;amp; 夏侯氏 - 明良千古&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/EXOMmWTDI57NmW1mRTAMCKUwai0YoDhCTGlYbvUb.jpeg&#34; alt=&#34;张飞&amp;amp;夏侯氏-明良千古&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;赵云马云禄-明良千古&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#赵云马云禄-明良千古&#34;&gt;#&lt;/a&gt; 赵云 &amp;amp; 马云禄 - 明良千古&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/Y2dhrrzHYd1v5ruMXG44Jkoq1vkac77uVXI1wJB6.jpeg&#34; alt=&#34;赵云&amp;amp;马云禄-明良千古&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;马超杨婉-明良千古&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#马超杨婉-明良千古&#34;&gt;#&lt;/a&gt; 马超 &amp;amp; 杨婉 - 明良千古&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/mlyzStnFX3bs7OgGlc4nam5kbQwBPUFp6nuZdZ8G.jpeg&#34; alt=&#34;马超&amp;amp;杨婉-明良千古&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;关羽胡金定-明良千古&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#关羽胡金定-明良千古&#34;&gt;#&lt;/a&gt; 关羽 &amp;amp; 胡金定 - 明良千古&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/99nRKFYANgV15cUiAmv9j6lmdwqiorIxMvLYgyNj.jpeg&#34; alt=&#34;关羽&amp;amp;胡金定-明良千古&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;戏志才-举棋若定&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#戏志才-举棋若定&#34;&gt;#&lt;/a&gt; 戏志才 - 举棋若定&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/6a7f64RfFq7WWoC8L7FUuC2SoZIOJKKu7oOGul58.jpeg&#34; alt=&#34;戏志才-举棋若定&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;郭嘉-梅香如故&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#郭嘉-梅香如故&#34;&gt;#&lt;/a&gt; 郭嘉 - 梅香如故&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/SedOsxJkHiKm7mxVjNXoTVX5cu9araUOeYI7L7xn.jpeg&#34; alt=&#34;郭嘉-梅香如故&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;张星彩-临军对阵&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#张星彩-临军对阵&#34;&gt;#&lt;/a&gt; 张星彩 - 临军对阵&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/bpklbPfzjASjVETYDIXPpilgBXTGKiYvaUJtN6Oy.jpeg&#34; alt=&#34;张星彩-临军对阵&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;曹冲-聪察岐嶷&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#曹冲-聪察岐嶷&#34;&gt;#&lt;/a&gt; 曹冲 - 聪察岐嶷&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/n8noE96tVcY0psl8gP8amk7ScxqCAKq49Ss2Dd8a.jpeg&#34; alt=&#34;曹冲-聪察岐嶷&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;张昭张纮-同心协力&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#张昭张纮-同心协力&#34;&gt;#&lt;/a&gt; 张昭张纮 - 同心协力&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/dVLRImpp0hE8Y5tmMtVuROQYilVNbvWmkUbcKPFr.jpeg&#34; alt=&#34;张昭张纮-同心协力&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;黄忠-明良千古&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#黄忠-明良千古&#34;&gt;#&lt;/a&gt; 黄忠 - 明良千古&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/KKU0VyRJGIPqsEeUFTzbQ3PEf4c27FN5qUpD2iNM.jpeg&#34; alt=&#34;黄忠-明良千古&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;刘赪-明良千古&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#刘赪-明良千古&#34;&gt;#&lt;/a&gt; 刘赪 - 明良千古&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/4FPdnmAFwU4C7iy1THlN4SQGnOjyhjjVZpifaxnd.jpeg&#34; alt=&#34;刘赪-明良千古&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;朱然-剑舞枫飞&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#朱然-剑舞枫飞&#34;&gt;#&lt;/a&gt; 朱然 - 剑舞枫飞&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/5xk36VyRR2St1AMecOn2YrrVqtReqPUEig5YmQMO.jpeg&#34; alt=&#34;朱然-剑舞枫飞&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;王元姬-莲池戏水&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#王元姬-莲池戏水&#34;&gt;#&lt;/a&gt; 王元姬 - 莲池戏水&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/fNEnD7QYnNH7mjDd5OybdpFaxo2965YXbgzwPdU9.jpeg&#34; alt=&#34;王元姬-莲池戏水&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;徐盛-破军杀将&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#徐盛-破军杀将&#34;&gt;#&lt;/a&gt; 徐盛 - 破军杀将&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/tLKYW5yN0Vl1HEcVlxm0CSCYIJPI6VTS6lSB3IgB.jpeg&#34; alt=&#34;徐盛-破军杀将&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;花鬘-南蛮公主&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#花鬘-南蛮公主&#34;&gt;#&lt;/a&gt; 花鬘 - 南蛮公主&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/At8ex0HLH9fASAAwOZ3wJnKStkYZupa5quDeFY6O.jpeg&#34; alt=&#34;花鬘-南蛮公主&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;曹操-雄吞天下&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#曹操-雄吞天下&#34;&gt;#&lt;/a&gt; 曹操 - 雄吞天下&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/S8M9z0qqSenSnaFEMQtspf2l3NZoIcp0S4zWimw5.jpeg&#34; alt=&#34;曹操-雄吞天下&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;张春华-雪中舞刃&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#张春华-雪中舞刃&#34;&gt;#&lt;/a&gt; 张春华 - 雪中舞刃&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/YYktjLbiDnQBUZDsW6cZkmHLuAhiW9h3dSvGqEuS.jpeg&#34; alt=&#34;张春华-雪中舞刃&#34; /&gt;&lt;/p&gt;
-&lt;h1 id=&#34;佳节庆典&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#佳节庆典&#34;&gt;#&lt;/a&gt; 佳节庆典&lt;/h1&gt;
-&lt;h2 id=&#34;2023-兔年清明&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2023-兔年清明&#34;&gt;#&lt;/a&gt; 2023 - 兔年清明&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/lctjEaj2p01piHDg8OKd9tVtsOEHWwgDFYv0bhuV.jpeg&#34; alt=&#34;2023-兔年清明&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2023-兔年春节&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2023-兔年春节&#34;&gt;#&lt;/a&gt; 2023 - 兔年春节&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/ikkowUajAhK9Uk7rboKZJz1wpXa8TzoNKATs9CXJ.jpeg&#34; alt=&#34;2023-兔年春节&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2022-虎年端午&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2022-虎年端午&#34;&gt;#&lt;/a&gt; 2022 - 虎年端午&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/BrTa3wVd3dDFyQwH2S8kjVLboGvMnGnPw2Zlbvi1.jpeg&#34; alt=&#34;2022-虎年端午&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2022-虎年清明&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2022-虎年清明&#34;&gt;#&lt;/a&gt; 2022 - 虎年清明&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/wvS3skEXImOkSWQXWFRVzH0YYpRTrrpqXcr33qJG.jpeg&#34; alt=&#34;2022-虎年清明&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2022-虎年春节&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2022-虎年春节&#34;&gt;#&lt;/a&gt; 2022 - 虎年春节&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/fQKKAVnoJLZpwTnBltiOMxCv6hEO2gc6tWuBotew.jpeg&#34; alt=&#34;2022-虎年春节&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2022-虎年冬至&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2022-虎年冬至&#34;&gt;#&lt;/a&gt; 2022 - 虎年冬至&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/3sxttL3ALEJAYB2BfS0CyNMZMvpvFsoL9bUJQlHi.jpeg&#34; alt=&#34;2022-虎年冬至&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2022-虎年中秋&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2022-虎年中秋&#34;&gt;#&lt;/a&gt; 2022 - 虎年中秋&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/w4FZ46Tx3mXDzDyPkrss6LoK6HzFVuXZEfmJzQNO.jpeg&#34; alt=&#34;2022-虎年中秋&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2022-虎年七夕&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2022-虎年七夕&#34;&gt;#&lt;/a&gt; 2022 - 虎年七夕&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/Hgw8HNzW1a4nqrz4lw3eZwBJvEGD9y6NeQ8wIz5M.jpeg&#34; alt=&#34;2022-虎年七夕&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2021-牛年端午&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2021-牛年端午&#34;&gt;#&lt;/a&gt; 2021 - 牛年端午&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/P3rxF2qCTH6BPwpeJv8Ipg9bafKt1C1sNnq1JOg5.jpeg&#34; alt=&#34;2021-牛年端午&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2021-牛年立冬&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2021-牛年立冬&#34;&gt;#&lt;/a&gt; 2021 - 牛年立冬&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/ElhwfQp05kzpQsfufxNsiI9xbn5NFzHMymWNB6Um.jpeg&#34; alt=&#34;2021-牛年立冬&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2021-牛年清明&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2021-牛年清明&#34;&gt;#&lt;/a&gt; 2021 - 牛年清明&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/MaWTO2Lfg3AUQLFZATwf0ZRaK1GUVaWx6TG3TYeM.jpeg&#34; alt=&#34;2021-牛年清明&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2021-牛年春节&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2021-牛年春节&#34;&gt;#&lt;/a&gt; 2021 - 牛年春节&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/hNLj3eOgnNRduaiTaKB561xz4u2lheRLuBrzTe1a.jpeg&#34; alt=&#34;2021-牛年春节&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2021-牛年中秋&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2021-牛年中秋&#34;&gt;#&lt;/a&gt; 2021 - 牛年中秋&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/riIctvg39IAWHzMEl553CAUUoDSSeL6fisQGY00l.jpeg&#34; alt=&#34;2021-牛年中秋&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2021-牛年七夕&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2021-牛年七夕&#34;&gt;#&lt;/a&gt; 2021 - 牛年七夕&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/yvpkRrr1ObYVLnl4I5uf4Oi9pk235yQv9DJvcqSQ.jpeg&#34; alt=&#34;2021-牛年七夕&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2020-鼠年端午&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2020-鼠年端午&#34;&gt;#&lt;/a&gt; 2020 - 鼠年端午&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/NLiwLUOqSvdeA895OmP7hOUAywOQn2GAYAZEMj49.jpeg&#34; alt=&#34;2020-鼠年端午&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2020-鼠年春节&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2020-鼠年春节&#34;&gt;#&lt;/a&gt; 2020 - 鼠年春节&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/SC6Gff4kBUBYpRuJMZi6KZjBivyOWpHcNnDix3EL.jpeg&#34; alt=&#34;2020-鼠年春节&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2020-鼠年春分&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2020-鼠年春分&#34;&gt;#&lt;/a&gt; 2020 - 鼠年春分&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/worXkCcp5dphxpidUe1TIAiavQJDDhbObr0RNa7k.jpeg&#34; alt=&#34;2020-鼠年春分&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2020-鼠年冬至&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2020-鼠年冬至&#34;&gt;#&lt;/a&gt; 2020 - 鼠年冬至&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/fX1DeBOFD14MngMPvE149WZViVqu7e1HFWhuG0mv.jpeg&#34; alt=&#34;2020-鼠年冬至&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2020-鼠年中秋&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2020-鼠年中秋&#34;&gt;#&lt;/a&gt; 2020 - 鼠年中秋&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/a7IB2yjBkUmPnEwPODG4RFAx2LItbpaWDmtiAnia.jpeg&#34; alt=&#34;2020-鼠年中秋&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2020-鼠年七夕&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2020-鼠年七夕&#34;&gt;#&lt;/a&gt; 2020 - 鼠年七夕&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/kYUTaW3FXRE3Ym4HRYreua3ONOAJupM254dXQbpp.jpeg&#34; alt=&#34;2020-鼠年七夕&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2019-猪年端午&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2019-猪年端午&#34;&gt;#&lt;/a&gt; 2019 - 猪年端午&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/tSvH2ESL6b3PI9GqsJTsQeYvS3dmPotGEERyeI4o.jpeg&#34; alt=&#34;2019-猪年端午&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2019-猪年大雪&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2019-猪年大雪&#34;&gt;#&lt;/a&gt; 2019 - 猪年大雪&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/D8hjEs5pP5Fc87VaS4uni4xDTPZy32DUybyIVU92.jpeg&#34; alt=&#34;2019-猪年大雪&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2019-猪年圣诞&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2019-猪年圣诞&#34;&gt;#&lt;/a&gt; 2019 - 猪年圣诞&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/iIcKQO5lFSCI4wRdKQfbBs8TeWEU6iRYeCi6FPdM.jpeg&#34; alt=&#34;2019-猪年圣诞&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2019-猪年中秋&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2019-猪年中秋&#34;&gt;#&lt;/a&gt; 2019 - 猪年中秋&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/7fVIxnF8vuY974URODtLxMNdGGe1RuP4Q9GqO1iM.jpeg&#34; alt=&#34;2019-猪年中秋&#34; /&gt;&lt;/p&gt;
-&lt;h2 id=&#34;2019-猪年七夕&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#2019-猪年七夕&#34;&gt;#&lt;/a&gt; 2019 - 猪年七夕&lt;/h2&gt;
-&lt;p&gt;&lt;img data-src=&#34;https://www.sanguosha.cn/storage/uploads/images/bRKj32LVpBD2hdpn1nLkFqNsmT8J7pnGU8OxbDhj.jpeg&#34; alt=&#34;2019-猪年七夕&#34; /&gt;&lt;/p&gt;
  ]]></description>
         </item>
     </channel>

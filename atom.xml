@@ -405,8 +405,9 @@
 &lt;h2 id=&#34;agent智能体&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#agent智能体&#34;&gt;#&lt;/a&gt; Agent（智能体）&lt;/h2&gt;
 &lt;h3 id=&#34;权威定义&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#权威定义&#34;&gt;#&lt;/a&gt; 权威定义&lt;/h3&gt;
 &lt;ul&gt;
+&lt;li&gt;An AI agent 是一种以 large language model 作为推理引擎的 AI 系统，能够自主感知其环境、规划行动、使用工具，并执行多步任务以实现目标 —— 无需在每一步都有人类输入。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;DeepMind（2022 ReAct 顶会论文）&lt;/strong&gt;：将大语言模型的推理能力与外部环境的行动能力结合，通过思考 - 行动 - 观察的迭代闭环，自主完成复杂目标的智能系统。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;OpenAI 官方定义&lt;/strong&gt;：能够基于用户指令，自主调用工具、处理数据、完成多步骤任务的大模型应用形态，核心是自主决策 + 环境交互。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;核心定义&lt;/strong&gt;：Agent 是具备感知、思考、决策、行动能力的自主智能实体，能够基于给定目标，自主调用工具和技能，完成复杂任务，不需要人类一步步指令。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;底层本质&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#底层本质&#34;&gt;#&lt;/a&gt; 底层本质&lt;/h3&gt;
 &lt;p&gt;Agent 不是大模型本身，大模型只是 Agent 的「大脑」，Agent 是以 LLM 为核心的完整闭环系统。它解决了原生大模型的三大核心痛点：&lt;/p&gt;
@@ -449,7 +450,9 @@
 &lt;p&gt;或者创建 Markdown 格式的智能体（保存在  &lt;code&gt;~/.config/opencode/agents/&lt;/code&gt;  或  &lt;code&gt;.opencode/agents/&lt;/code&gt; ）：&lt;/p&gt;
 &lt;figure class=&#34;highlight markdown&#34;&gt;&lt;figcaption data-lang=&#34;markdown&#34;&gt;&lt;/figcaption&gt;&lt;table&gt;&lt;tr&gt;&lt;td data-num=&#34;1&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token front-matter-block&#34;&gt;&lt;span class=&#34;token punctuation&#34;&gt;---&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;2&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token front-matter yaml language-yaml&#34;&gt;&lt;span class=&#34;token key atrule&#34;&gt;description&lt;/span&gt;&lt;span class=&#34;token punctuation&#34;&gt;:&lt;/span&gt; 代码审查智能体&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;3&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token key atrule&#34;&gt;mode&lt;/span&gt;&lt;span class=&#34;token punctuation&#34;&gt;:&lt;/span&gt; subagent&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;4&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token key atrule&#34;&gt;tools&lt;/span&gt;&lt;span class=&#34;token punctuation&#34;&gt;:&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;5&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;  &lt;span class=&#34;token key atrule&#34;&gt;write&lt;/span&gt;&lt;span class=&#34;token punctuation&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;token boolean important&#34;&gt;false&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;6&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;  &lt;span class=&#34;token key atrule&#34;&gt;edit&lt;/span&gt;&lt;span class=&#34;token punctuation&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;token boolean important&#34;&gt;false&lt;/span&gt;&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;7&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token punctuation&#34;&gt;---&lt;/span&gt;&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;8&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;9&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;你是一个代码审查专家。专注于：&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;10&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token list punctuation&#34;&gt;-&lt;/span&gt; 代码质量和最佳实践&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;11&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token list punctuation&#34;&gt;-&lt;/span&gt; 潜在的 bug 和边缘情况&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td data-num=&#34;12&#34;&gt;&lt;/td&gt;&lt;td&gt;&lt;pre&gt;&lt;span class=&#34;token list punctuation&#34;&gt;-&lt;/span&gt; 性能和安全问题&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/figure&gt;&lt;h2 id=&#34;skills技能&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#skills技能&#34;&gt;#&lt;/a&gt; Skills（技能）&lt;/h2&gt;
 &lt;h3 id=&#34;权威定义-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#权威定义-2&#34;&gt;#&lt;/a&gt; 权威定义&lt;/h3&gt;
-&lt;p&gt;Skills（业界也称为 Tools），是可被大模型精准调度、完成单一明确任务、标准化封装的原子化能力模块，定义来自 OpenAI 2023 年 Function Calling 官方文档与 Assistants API 规范。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;官方定义（Agent Skills 官网）&lt;/strong&gt;：&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9hZ2VudHNraWxscy5pby9ob21l&#34;&gt;Agent Skills are folders of instructions, scripts, and resources that agents can discover and use to do things more accurately and efficiently.&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
 &lt;h3 id=&#34;底层本质-2&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#底层本质-2&#34;&gt;#&lt;/a&gt; 底层本质&lt;/h3&gt;
 &lt;p&gt;Skills 是 Agent 的「手脚」，是连接大模型语言理解能力与现实世界操作能力的唯一桥梁。没有 Skills 的 Agent，只能是「纸上谈兵」的文本生成器，无法完成任何需要实际操作的任务。&lt;/p&gt;
 &lt;p&gt;Skills 的 5 个核心标准特征（工业级落地必须严格遵守）：&lt;/p&gt;
@@ -494,7 +497,11 @@
 &lt;/ul&gt;
 &lt;h2 id=&#34;mcp模型上下文协议&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#mcp模型上下文协议&#34;&gt;#&lt;/a&gt; MCP（模型上下文协议）&lt;/h2&gt;
 &lt;h3 id=&#34;权威定义-3&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#权威定义-3&#34;&gt;#&lt;/a&gt; 权威定义&lt;/h3&gt;
-&lt;p&gt;MCP 全称 Model Context Protocol（模型上下文协议），是 Anthropic 在 2024 年 11 月正式发布的、开源的、标准化的通信协议。官方定义：一种用于在大语言模型与外部工具、数据源、系统之间建立安全、标准化、双向通信的开放协议，核心解决不同工具、不同语言、不同环境之间的能力互操作问题。&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;The Model Context Protocol（MCP）&lt;/code&gt; 是由 Anthropic 于 2024 年 11 月发布的一个开放标准，定义了连接 AI 模型到外部工具、数据源和服务的通用接口。在 MCP 之前，每个 AI 集成都需要定制的、一次性的实现。MCP 标准化了 AI 客户端与外部能力的通信方式 —— 因此一次集成即可适配任何兼容的 AI 系统。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;架构定义&lt;/strong&gt;：MCP 是一种客户端 - 服务器协议 ——MCP 客户端是希望使用外部能力的 AI 系统（例如 Claude、Cursor、带 Copilot 的 VS Code），MCP 服务器是通过标准化 API 向外部能力（例如 GitHub、数据库、文件系统、浏览器）暴露这些能力的服务。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;官方定义&lt;/strong&gt;：&lt;span class=&#34;exturl&#34; data-url=&#34;aHR0cHM6Ly9tb2RlbGNvbnRleHRwcm90b2NvbC5pby9kb2NzL2dldHRpbmctc3RhcnRlZC9pbnRybw==&#34;&gt;MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems.&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
 &lt;h3 id=&#34;底层本质-3&#34;&gt;&lt;a class=&#34;anchor&#34; href=&#34;#底层本质-3&#34;&gt;#&lt;/a&gt; 底层本质&lt;/h3&gt;
 &lt;p&gt;MCP 不是工具、不是 Skill、不是插件，而是一套全球统一的「电网标准与插座规范」。&lt;/p&gt;
 &lt;ul&gt;

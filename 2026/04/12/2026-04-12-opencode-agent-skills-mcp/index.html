@@ -78,7 +78,7 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
       <i class="ic i-pen"></i>
     </span>
     <span class="text">本文字数</span>
-    <span>6.4k</span>
+    <span>6.8k</span>
     <span class="text">字</span>
   </span>
   <span class="item" title="阅读时长">
@@ -119,12 +119,12 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
       </div>
       <div id="imgs" class="pjax">
         <ul>
-          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309022040038.jpg"></li>
-          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309031423789.jpg"></li>
-          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309031423780.jpg"></li>
-          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202308191646855.jpg"></li>
-          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202308191646851.jpg"></li>
-          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202401242042979.jpg"></li>
+          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309031653321.jpg"></li>
+          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309031423785.jpg"></li>
+          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309022040037.jpg"></li>
+          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309022040031.jpg"></li>
+          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309022040032.jpg"></li>
+          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309031423788.jpg"></li>
         </ul>
       </div>
       
@@ -210,8 +210,9 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
 <h2 id="agent智能体"><a class="anchor" href="#agent智能体">#</a> Agent（智能体）</h2>
 <h3 id="权威定义"><a class="anchor" href="#权威定义">#</a> 权威定义</h3>
 <ul>
+<li>An AI agent 是一种以 large language model 作为推理引擎的 AI 系统，能够自主感知其环境、规划行动、使用工具，并执行多步任务以实现目标 —— 无需在每一步都有人类输入。</li>
 <li><strong>DeepMind（2022 ReAct 顶会论文）</strong>：将大语言模型的推理能力与外部环境的行动能力结合，通过思考 - 行动 - 观察的迭代闭环，自主完成复杂目标的智能系统。</li>
-<li><strong>OpenAI 官方定义</strong>：能够基于用户指令，自主调用工具、处理数据、完成多步骤任务的大模型应用形态，核心是自主决策 + 环境交互。</li>
+<li><strong>核心定义</strong>：Agent 是具备感知、思考、决策、行动能力的自主智能实体，能够基于给定目标，自主调用工具和技能，完成复杂任务，不需要人类一步步指令。</li>
 </ul>
 <h3 id="底层本质"><a class="anchor" href="#底层本质">#</a> 底层本质</h3>
 <p>Agent 不是大模型本身，大模型只是 Agent 的「大脑」，Agent 是以 LLM 为核心的完整闭环系统。它解决了原生大模型的三大核心痛点：</p>
@@ -254,7 +255,9 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
 <p>或者创建 Markdown 格式的智能体（保存在  <code>~/.config/opencode/agents/</code>  或  <code>.opencode/agents/</code> ）：</p>
 <figure class="highlight markdown"><figcaption data-lang="markdown"></figcaption><table><tr><td data-num="1"></td><td><pre><span class="token front-matter-block"><span class="token punctuation">---</span></pre></td></tr><tr><td data-num="2"></td><td><pre><span class="token front-matter yaml language-yaml"><span class="token key atrule">description</span><span class="token punctuation">:</span> 代码审查智能体</pre></td></tr><tr><td data-num="3"></td><td><pre><span class="token key atrule">mode</span><span class="token punctuation">:</span> subagent</pre></td></tr><tr><td data-num="4"></td><td><pre><span class="token key atrule">tools</span><span class="token punctuation">:</span></pre></td></tr><tr><td data-num="5"></td><td><pre>  <span class="token key atrule">write</span><span class="token punctuation">:</span> <span class="token boolean important">false</span></pre></td></tr><tr><td data-num="6"></td><td><pre>  <span class="token key atrule">edit</span><span class="token punctuation">:</span> <span class="token boolean important">false</span></span></pre></td></tr><tr><td data-num="7"></td><td><pre><span class="token punctuation">---</span></span></pre></td></tr><tr><td data-num="8"></td><td><pre></pre></td></tr><tr><td data-num="9"></td><td><pre>你是一个代码审查专家。专注于：</pre></td></tr><tr><td data-num="10"></td><td><pre><span class="token list punctuation">-</span> 代码质量和最佳实践</pre></td></tr><tr><td data-num="11"></td><td><pre><span class="token list punctuation">-</span> 潜在的 bug 和边缘情况</pre></td></tr><tr><td data-num="12"></td><td><pre><span class="token list punctuation">-</span> 性能和安全问题</pre></td></tr></table></figure><h2 id="skills技能"><a class="anchor" href="#skills技能">#</a> Skills（技能）</h2>
 <h3 id="权威定义-2"><a class="anchor" href="#权威定义-2">#</a> 权威定义</h3>
-<p>Skills（业界也称为 Tools），是可被大模型精准调度、完成单一明确任务、标准化封装的原子化能力模块，定义来自 OpenAI 2023 年 Function Calling 官方文档与 Assistants API 规范。</p>
+<ul>
+<li><strong>官方定义（Agent Skills 官网）</strong>：<span class="exturl" data-url="aHR0cHM6Ly9hZ2VudHNraWxscy5pby9ob21l">Agent Skills are folders of instructions, scripts, and resources that agents can discover and use to do things more accurately and efficiently.</span></li>
+</ul>
 <h3 id="底层本质-2"><a class="anchor" href="#底层本质-2">#</a> 底层本质</h3>
 <p>Skills 是 Agent 的「手脚」，是连接大模型语言理解能力与现实世界操作能力的唯一桥梁。没有 Skills 的 Agent，只能是「纸上谈兵」的文本生成器，无法完成任何需要实际操作的任务。</p>
 <p>Skills 的 5 个核心标准特征（工业级落地必须严格遵守）：</p>
@@ -299,7 +302,11 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
 </ul>
 <h2 id="mcp模型上下文协议"><a class="anchor" href="#mcp模型上下文协议">#</a> MCP（模型上下文协议）</h2>
 <h3 id="权威定义-3"><a class="anchor" href="#权威定义-3">#</a> 权威定义</h3>
-<p>MCP 全称 Model Context Protocol（模型上下文协议），是 Anthropic 在 2024 年 11 月正式发布的、开源的、标准化的通信协议。官方定义：一种用于在大语言模型与外部工具、数据源、系统之间建立安全、标准化、双向通信的开放协议，核心解决不同工具、不同语言、不同环境之间的能力互操作问题。</p>
+<p><code>The Model Context Protocol（MCP）</code> 是由 Anthropic 于 2024 年 11 月发布的一个开放标准，定义了连接 AI 模型到外部工具、数据源和服务的通用接口。在 MCP 之前，每个 AI 集成都需要定制的、一次性的实现。MCP 标准化了 AI 客户端与外部能力的通信方式 —— 因此一次集成即可适配任何兼容的 AI 系统。</p>
+<ul>
+<li><strong>架构定义</strong>：MCP 是一种客户端 - 服务器协议 ——MCP 客户端是希望使用外部能力的 AI 系统（例如 Claude、Cursor、带 Copilot 的 VS Code），MCP 服务器是通过标准化 API 向外部能力（例如 GitHub、数据库、文件系统、浏览器）暴露这些能力的服务。</li>
+<li><strong>官方定义</strong>：<span class="exturl" data-url="aHR0cHM6Ly9tb2RlbGNvbnRleHRwcm90b2NvbC5pby9kb2NzL2dldHRpbmctc3RhcnRlZC9pbnRybw==">MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems.</span></li>
+</ul>
 <h3 id="底层本质-3"><a class="anchor" href="#底层本质-3">#</a> 底层本质</h3>
 <p>MCP 不是工具、不是 Skill、不是插件，而是一套全球统一的「电网标准与插座规范」。</p>
 <ul>
@@ -507,7 +514,7 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
       <i class="ic i-calendar-check"></i>
     </span>
     <span class="text">更新于</span>
-    <time title="修改时间：2026-04-12 18:38:36" itemprop="dateModified" datetime="2026-04-12T18:38:36+08:00">2026-04-12</time>
+    <time title="修改时间：2026-04-12 19:09:27" itemprop="dateModified" datetime="2026-04-12T19:09:27+08:00">2026-04-12</time>
   </span>
   <span id="2026/04/12/2026-04-12-opencode-agent-skills-mcp/" class="item leancloud_visitors" data-flag-title="OpenCode 中 Agent、Skills 与 MCP 的区别与使用" title="阅读次数">
       <span class="icon">
@@ -549,7 +556,7 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
     <div class="item left">
       
 
-  <a href="/2025/11/02/2025-11-02-design-patterns-in-cpp/" itemprop="url" rel="prev" data-background-image="https:&#x2F;&#x2F;cdn.jsdelivr.net&#x2F;gh&#x2F;haust-Kevin&#x2F;static@master&#x2F;images&#x2F;common&#x2F;202309031423785.jpg" title="23 种设计模式完整指南 - C++实现详解">
+  <a href="/2025/11/02/2025-11-02-design-patterns-in-cpp/" itemprop="url" rel="prev" data-background-image="https:&#x2F;&#x2F;cdn.jsdelivr.net&#x2F;gh&#x2F;haust-Kevin&#x2F;static@master&#x2F;images&#x2F;common&#x2F;202308191646846.jpg" title="23 种设计模式完整指南 - C++实现详解">
   <span class="type">上一篇</span>
   <span class="category"><i class="ic i-flag"></i> C++</span>
   <h3>23 种设计模式完整指南 - C++实现详解</h3>
@@ -559,7 +566,7 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
     <div class="item right">
       
 
-  <a href="/2026/04/12/2026-04-12-Connecting-OpenCode-to-GitHub-MCP-Server/" itemprop="url" rel="next" data-background-image="https:&#x2F;&#x2F;cdn.jsdelivr.net&#x2F;gh&#x2F;haust-Kevin&#x2F;static@master&#x2F;images&#x2F;common&#x2F;202309022040037.jpg" title="在 OpenCode 里使用 GitHub MCP Server 访问 GitHub">
+  <a href="/2026/04/12/2026-04-12-Connecting-OpenCode-to-GitHub-MCP-Server/" itemprop="url" rel="next" data-background-image="https:&#x2F;&#x2F;cdn.jsdelivr.net&#x2F;gh&#x2F;haust-Kevin&#x2F;static@master&#x2F;images&#x2F;common&#x2F;202309031423785.jpg" title="在 OpenCode 里使用 GitHub MCP Server 访问 GitHub">
   <span class="type">下一篇</span>
   <span class="category"><i class="ic i-flag"></i> AI</span>
   <h3>在 OpenCode 里使用 GitHub MCP Server 访问 GitHub</h3>
@@ -732,12 +739,76 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
   <li class="item">
     
 <div class="breadcrumb">
-<a href="/categories/%E9%9D%A2%E8%AF%95%E6%8C%87%E5%8C%97/" title="分类于 面试指北">面试指北</a>
-<i class="ic i-angle-right"></i>
-<a href="/categories/%E9%9D%A2%E8%AF%95%E6%8C%87%E5%8C%97/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80/" title="分类于 计算机基础">计算机基础</a>
+<a href="/categories/OpenHarmony/" title="分类于 OpenHarmony">OpenHarmony</a>
 </div>
 
-    <span><a href="/2023/10/24/2023-10-interview-network/" title="面试指北：计算机网络">面试指北：计算机网络</a></span>
+    <span><a href="/2025/02/16/2025-02-openharmony-ipc/" title="OpenHarmony：IPC 通信编程范式">OpenHarmony：IPC 通信编程范式</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/%E4%BA%BA%E6%96%87%E7%A4%BE%E7%A7%91/" title="分类于 人文社科">人文社科</a>
+</div>
+
+    <span><a href="/2023/08/22/2023-08-%E7%BD%97%E7%BF%94%E8%B0%88%E3%80%8A%E9%87%8D%E5%88%91%E4%B8%BB%E4%B9%89%E3%80%8B/" title="罗翔说刑法：重刑主义">罗翔说刑法：重刑主义</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/AI/" title="分类于 AI">AI</a>
+</div>
+
+    <span><a href="/2026/04/12/2026-04-12-Connecting-OpenCode-to-GitHub-MCP-Server/" title="在 OpenCode 里使用 GitHub MCP Server 访问 GitHub">在 OpenCode 里使用 GitHub MCP Server 访问 GitHub</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/" title="分类于 技术分享">技术分享</a>
+<i class="ic i-angle-right"></i>
+<a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/C/" title="分类于 C++">C++</a>
+</div>
+
+    <span><a href="/2025/03/17/2025-04-threadpool-by-cpp-01-fwk/" title="C++ ThreadPool：01. Java ThreadPoolExecutor 的 C++ 实现">C++ ThreadPool：01. Java ThreadPoolExecutor 的 C++ 实现</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/Linux/" title="分类于 Linux">Linux</a>
+</div>
+
+    <span><a href="/2023/08/17/2023-08-brew-replace-download-source/" title="HomeBrew：brew 更换下载源">HomeBrew：brew 更换下载源</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/%E5%A5%BD%E6%96%87%E6%91%98%E6%8A%84/" title="分类于 好文摘抄">好文摘抄</a>
+<i class="ic i-angle-right"></i>
+<a href="/categories/%E5%A5%BD%E6%96%87%E6%91%98%E6%8A%84/%E5%B0%8F%E8%AF%B4/" title="分类于 小说">小说</a>
+</div>
+
+    <span><a href="/2023/08/20/2023-08-%E7%8B%82%E4%BA%BA%E6%97%A5%E8%AE%B0/" title="狂人日记">狂人日记</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/" title="分类于 技术分享">技术分享</a>
+<i class="ic i-angle-right"></i>
+<a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/C/" title="分类于 C++">C++</a>
+</div>
+
+    <span><a href="/2025/03/18/2025-04-threadpool-by-cpp-02-blockingqueue-md/" title="C++ ThreadPool：02. BlockingQueue 的实现">C++ ThreadPool：02. BlockingQueue 的实现</a></span>
   </li>
 
       
@@ -761,67 +832,7 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
 <a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/C/" title="分类于 C++">C++</a>
 </div>
 
-    <span><a href="/2025/03/17/2025-04-threadpool-by-cpp-01-fwk/" title="C++ ThreadPool：01. Java ThreadPoolExecutor 的 C++ 实现">C++ ThreadPool：01. Java ThreadPoolExecutor 的 C++ 实现</a></span>
-  </li>
-
-      
-  <li class="item">
-    
-<div class="breadcrumb">
-</div>
-
-    <span><a href="/2023/09/04/2023-09-sgs-wallpaper/" title="三国杀官方原画">三国杀官方原画</a></span>
-  </li>
-
-      
-  <li class="item">
-    
-<div class="breadcrumb">
-<a href="/categories/AI/" title="分类于 AI">AI</a>
-</div>
-
-    <span><a href="/2026/04/12/2026-04-12-playwright-mcp-usage/" title="Playwright MCP 使用指南">Playwright MCP 使用指南</a></span>
-  </li>
-
-      
-  <li class="item">
-    
-<div class="breadcrumb">
-</div>
-
-    <span><a href="/2023/08/15/2023-08-hello-world/" title="Hello World">Hello World</a></span>
-  </li>
-
-      
-  <li class="item">
-    
-<div class="breadcrumb">
-<a href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/" title="分类于 数据库">数据库</a>
-</div>
-
-    <span><a href="/2023/10/28/2023-10-interview-db-mysql/" title="面试指北：MySQL 数据库">面试指北：MySQL 数据库</a></span>
-  </li>
-
-      
-  <li class="item">
-    
-<div class="breadcrumb">
-<a href="/categories/Linux/" title="分类于 Linux">Linux</a>
-</div>
-
-    <span><a href="/2023/08/19/2023-08-docker-container-2-image/" title="Docker：容器备份">Docker：容器备份</a></span>
-  </li>
-
-      
-  <li class="item">
-    
-<div class="breadcrumb">
-<a href="/categories/%E9%9D%A2%E8%AF%95%E6%8C%87%E5%8C%97/" title="分类于 面试指北">面试指北</a>
-<i class="ic i-angle-right"></i>
-<a href="/categories/%E9%9D%A2%E8%AF%95%E6%8C%87%E5%8C%97/Java/" title="分类于 Java">Java</a>
-</div>
-
-    <span><a href="/2023/10/25/2023-10-interview-Java-basic/" title="面试指北：Java 基础">面试指北：Java 基础</a></span>
+    <span><a href="/2025/03/16/2025-03-understanding-of-shared-from-this/" title="C++：深入理解 std::enable_shared_from_this 与 shared_from_this">C++：深入理解 std::enable_shared_from_this 与 shared_from_this</a></span>
   </li>
 
       
@@ -833,7 +844,7 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
 <a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/C/" title="分类于 C++">C++</a>
 </div>
 
-    <span><a href="/2025/01/26/2025-01-singleton-in-so/" title="单例模式的陷阱">单例模式的陷阱</a></span>
+    <span><a href="/2025/11/02/2025-11-02-design-patterns-in-cpp/" title="23 种设计模式完整指南 - C++实现详解">23 种设计模式完整指南 - C++实现详解</a></span>
   </li>
 
   </ul>
@@ -864,7 +875,7 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
     <span class="post-meta-item-icon">
       <i class="ic i-coffee"></i>
     </span>
-    <span title="站点阅读时长">2:22</span>
+    <span title="站点阅读时长">2:23</span>
   </div>
   <div class="powered-by">
     基于 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & Theme.<span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL2FtZWhpbWUvaGV4by10aGVtZS1zaG9rYQ==">Shoka</span>

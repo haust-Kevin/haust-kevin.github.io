@@ -1,0 +1,747 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#FFF">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+<link rel="icon" type="image/ico" sizes="32x32" href="/images/favicon.ico">
+  <meta http-equiv="Cache-Control" content="no-transform">
+  <meta http-equiv="Cache-Control" content="no-siteapp">
+
+
+<link rel="alternate" type="application/rss+xml" title="沉思录" href="https://haust-kevin.github.io/rss.xml" />
+<link rel="alternate" type="application/atom+xml" title="沉思录" href="https://haust-kevin.github.io/atom.xml" />
+<link rel="alternate" type="application/json" title="沉思录" href="https://haust-kevin.github.io/feed.json" />
+
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/artitalk"></script>
+
+<link rel="stylesheet" href="//fonts.googleapis.com/css?family=HarmonyOS%20Sans:300,300italic,400,400italic,700,700italic%7CFredericka%20the%20Great:300,300italic,400,400italic,700,700italic%7CNoto%20Serif%20JP:300,300italic,400,400italic,700,700italic%7CNoto%20Serif%20SC:300,300italic,400,400italic,700,700italic%7CInconsolata:300,300italic,400,400italic,700,700italic&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="/css/app.css?v=0.2.5">
+
+  
+  <meta name="keywords" content="Linux,C++,网络编程,IO 多路复用,select,poll,epoll,系统调用,高并发,面试" />
+
+
+<link rel="canonical" href="https://haust-kevin.github.io/2026/10/09/2026-10-09-select-poll-epoll-interview/">
+
+
+
+  <title>
+select、poll、epoll 到底差在哪？从内核实现聊到面试官追问 - 技术分享 |
+Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div id="loading">
+    <div class="cat">
+      <div class="body"></div>
+      <div class="head">
+        <div class="face"></div>
+      </div>
+      <div class="foot">
+        <div class="tummy-end"></div>
+        <div class="bottom"></div>
+        <div class="legs left"></div>
+        <div class="legs right"></div>
+      </div>
+      <div class="paw">
+        <div class="hands left"></div>
+        <div class="hands right"></div>
+      </div>
+    </div>
+  </div>
+  <div id="container">
+    <header id="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="inner">
+        <div id="brand">
+          <div class="pjax">
+          
+  <h1 itemprop="name headline">select、poll、epoll 到底差在哪？从内核实现聊到面试官追问
+  </h1>
+  
+<div class="meta">
+  <span class="item" title="创建时间：2026-10-09 10:00:00">
+    <span class="icon">
+      <i class="ic i-calendar"></i>
+    </span>
+    <span class="text">发表于</span>
+    <time itemprop="dateCreated datePublished" datetime="2026-10-09T10:00:00+08:00">2026-10-09</time>
+  </span>
+  <span class="item" title="本文字数">
+    <span class="icon">
+      <i class="ic i-pen"></i>
+    </span>
+    <span class="text">本文字数</span>
+    <span>4.8k</span>
+    <span class="text">字</span>
+  </span>
+  <span class="item" title="阅读时长">
+    <span class="icon">
+      <i class="ic i-clock"></i>
+    </span>
+    <span class="text">阅读时长</span>
+    <span>4 分钟</span>
+  </span>
+</div>
+
+
+          </div>
+        </div>
+        <nav id="nav">
+  <div class="inner">
+    <div class="toggle">
+      <div class="lines" aria-label="切换导航栏">
+        <span class="line"></span>
+        <span class="line"></span>
+        <span class="line"></span>
+      </div>
+    </div>
+    <ul class="menu">
+      <li class="item title"><a href="/" rel="start">Kevin's Blog</a></li>
+    </ul>
+    <ul class="right">
+      <li class="item theme">
+        <i class="ic i-sun"></i>
+      </li>
+      <li class="item search">
+        <i class="ic i-search"></i>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+      </div>
+      <div id="imgs" class="pjax">
+        <ul>
+          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202401242041048.jpg"></li>
+          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309022040040.jpg"></li>
+          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309022040032.jpg"></li>
+          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202308191646862.jpg"></li>
+          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309022040024.jpg"></li>
+          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309031423776.jpg"></li>
+        </ul>
+      </div>
+      
+      <div id="waves">
+        <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+          <defs>
+            <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+          </defs>
+          <g class="parallax">
+            <use xlink:href="#gentle-wave" x="48" y="0" />
+            <use xlink:href="#gentle-wave" x="48" y="3" />
+            <use xlink:href="#gentle-wave" x="48" y="5" />
+            <use xlink:href="#gentle-wave" x="48" y="7" />
+          </g>
+        </svg>
+      </div>
+    </header>
+    <main>
+      <div class="inner">
+        <div id="main" class="pjax">
+          
+  <div class="article wrap">
+    
+<div class="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
+<i class="ic i-home"></i>
+<span><a href="/">首页</a></span><i class="ic i-angle-right"></i>
+<span  class="current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/" itemprop="item" rel="index" title="分类于 技术分享"><span itemprop="name">技术分享</span></a>
+<meta itemprop="position" content="1" /></span>
+</div>
+
+    <article itemscope itemtype="http://schema.org/Article" class="post block" lang="zh-CN">
+  <link itemprop="mainEntityOfPage" href="https://haust-kevin.github.io/2026/10/09/2026-10-09-select-poll-epoll-interview/">
+
+  <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <meta itemprop="image" content="/images/avatar.jpg">
+    <meta itemprop="name" content="小饼干">
+    <meta itemprop="description" content="Talk is cheap. Show me the skill., 思考未知，追求卓越">
+  </span>
+
+  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+    <meta itemprop="name" content="沉思录">
+  </span>
+
+  <div class="body md" itemprop="articleBody">
+    
+
+    <div class="note primary">
+<p>从内核实现看 select /poll/epoll 三种 IO 多路复用的数据结构和开销差异，附 6 个面试官高频追问。</p>
+</div>
+<h1 id="select-poll-epoll-到底差在哪从内核实现聊到面试官追问"><a class="anchor" href="#select-poll-epoll-到底差在哪从内核实现聊到面试官追问">#</a> select、poll、epoll 到底差在哪？从内核实现聊到面试官追问</h1>
+<p>答 “epoll 性能最好，select 有 1024 限制”，面试官点头，然后补一句 “那 epoll 为什么快？内核里做了什么？”，要是卡了半秒，这题就算没过。</p>
+<p>答案不急着背，先看一次调用里内核到底干了什么。三个系统调用挨个拆开，最后是面试官最爱追问的 6 个问题。</p>
+<h2 id="目录"><a class="anchor" href="#目录">#</a> 目录</h2>
+<ol>
+<li><a href="#%E7%BB%93%E8%AE%BA%E9%80%9F%E8%A7%88">结论速览</a></li>
+<li><a href="#%E8%83%8C%E6%99%AF%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81-io-%E5%A4%9A%E8%B7%AF%E5%A4%8D%E7%94%A8">背景：为什么需要 IO 多路复用</a></li>
+<li><a href="#select%E5%85%A8%E9%87%8F%E6%8B%B7%E8%B4%9D%E4%B8%8E%E5%85%A8%E9%87%8F%E9%81%8D%E5%8E%86">select：全量拷贝与全量遍历</a></li>
+<li><a href="#poll%E5%8E%BB%E6%8E%89%E4%BA%86-1024-%E4%BD%86%E6%B2%A1%E5%8E%BB%E6%8E%89-on">poll：去掉了 1024 但没去掉 O (n)</a></li>
+<li><a href="#epoll%E8%AE%A9%E5%86%85%E6%A0%B8%E6%9B%BF%E4%BD%A0%E8%AE%B0%E8%B4%A6">epoll：让内核替你记账</a></li>
+<li><a href="#lt-%E4%B8%8E-et%E8%A7%A6%E5%8F%91%E6%A8%A1%E5%BC%8F%E6%80%8E%E4%B9%88%E9%80%89">LT 与 ET：触发模式怎么选</a></li>
+<li><a href="#%E9%9D%A2%E8%AF%95%E5%AE%98%E9%AB%98%E9%A2%91%E8%BF%BD%E9%97%AE-top-6">面试官高频追问 Top 6</a></li>
+<li><a href="#%E6%80%BB%E7%BB%93">总结</a></li>
+</ol>
+<hr />
+<h2 id="结论速览"><a class="anchor" href="#结论速览">#</a> 结论速览</h2>
+<p>三个东西都是 <strong>IO 多路复用</strong> —— 一个线程盯着多个 fd（文件描述符），内核告诉我们谁就绪了，谁没就绪，避免 “一个连接一个线程” 的浪费。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>select</th>
+<th>poll</th>
+<th>epoll</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户态用的数据结构</td>
+<td><code>fd_set</code>  位图</td>
+<td><code>pollfd</code>  结构体数组</td>
+<td>只跟 fd 打交道，事件由内核管</td>
+</tr>
+<tr>
+<td>fd 数量上限</td>
+<td>默认 1024（ <code>FD_SETSIZE</code> ）</td>
+<td>无硬上限（看  <code>ulimit</code> ）</td>
+<td>无硬上限</td>
+</tr>
+<tr>
+<td>每次调用成本</td>
+<td>建位图 + 拷贝进内核 + 内核全量扫 + 用户态再扫</td>
+<td>拷贝数组 + 内核全量扫 + 用户态再扫</td>
+<td>只取就绪链表，不扫全量</td>
+</tr>
+<tr>
+<td>时间复杂度</td>
+<td>O (n)，n 为监控总数</td>
+<td>O(n)</td>
+<td>O (活跃连接数)</td>
+</tr>
+<tr>
+<td>触发模式</td>
+<td>只有水平触发（LT）</td>
+<td>只有水平触发（LT）</td>
+<td>LT + ET（边缘触发）</td>
+</tr>
+<tr>
+<td>跨平台</td>
+<td>POSIX 全支持</td>
+<td>POSIX 全支持</td>
+<td>仅 Linux</td>
+</tr>
+</tbody>
+</table>
+<p>一句话记住差异：select/poll 是 “每次问所有人”，epoll 是 “谁有事谁举手”。</p>
+<hr />
+<h2 id="背景为什么需要-io-多路复用"><a class="anchor" href="#背景为什么需要-io-多路复用">#</a> 背景：为什么需要 IO 多路复用</h2>
+<p>假设你在写一个网络服务器，要同时服务 1 万个连接，朴素的做法有这么几种，但都有毛病：</p>
+<ul>
+<li><strong>阻塞 IO + 每连接一个线程</strong>：1 万连接 = 1 万线程，线程栈、上下文切换、调度开销直接把机器吃垮。</li>
+<li><strong>非阻塞 IO + 忙轮询</strong>：主循环不停遍历所有 fd 问 “你好了吗”，CPU 空转，白烧电。</li>
+<li><strong>IO 多路复用</strong>：把 “有没有就绪” 这件事交给内核统一报告，单线程（或少量线程）就能扛住大量连接。select /poll/epoll 就是内核提供的三种报告机制。</li>
+</ul>
+<p>所以这道题的本质是：内核用什么数据结构、以什么方式、在什么时候告诉你 “哪个 fd 就绪了”。差异全在这三个问题上。</p>
+<hr />
+<h2 id="select全量拷贝与全量遍历"><a class="anchor" href="#select全量拷贝与全量遍历">#</a> select：全量拷贝与全量遍历</h2>
+<p>select 的用法记忆点： <code>fd_set</code>  是个<strong>位图</strong>，每一位代表一个 fd。</p>
+<figure class="highlight c"><figcaption data-lang="c"></figcaption><table><tr><td data-num="1"></td><td><pre>fd_set readfds<span class="token punctuation">;</span></pre></td></tr><tr><td data-num="2"></td><td><pre><span class="token function">FD_ZERO</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>readfds<span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// 每次调用前必须清零重建</span></pre></td></tr><tr><td data-num="3"></td><td><pre><span class="token function">FD_SET</span><span class="token punctuation">(</span>conn_fd<span class="token punctuation">,</span> <span class="token operator">&amp;</span>readfds<span class="token punctuation">)</span><span class="token punctuation">;</span>    <span class="token comment">// 把要监控的 fd 对应位置 1</span></pre></td></tr><tr><td data-num="4"></td><td><pre></pre></td></tr><tr><td data-num="5"></td><td><pre><span class="token keyword">int</span> n <span class="token operator">=</span> <span class="token function">select</span><span class="token punctuation">(</span>maxfd <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token operator">&amp;</span>readfds<span class="token punctuation">,</span> <span class="token constant">NULL</span><span class="token punctuation">,</span> <span class="token constant">NULL</span><span class="token punctuation">,</span> <span class="token operator">&amp;</span>timeout<span class="token punctuation">)</span><span class="token punctuation">;</span></pre></td></tr><tr><td data-num="6"></td><td><pre></pre></td></tr><tr><td data-num="7"></td><td><pre><span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token function">FD_ISSET</span><span class="token punctuation">(</span>conn_fd<span class="token punctuation">,</span> <span class="token operator">&amp;</span>readfds<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span></pre></td></tr><tr><td data-num="8"></td><td><pre>    <span class="token comment">// 这个 fd 可读了</span></pre></td></tr><tr><td data-num="9"></td><td><pre><span class="token punctuation">&#125;</span></pre></td></tr></table></figure><h3 id="一次调用的四项代价"><a class="anchor" href="#一次调用的四项代价">#</a> 一次调用的四项代价</h3>
+<p>一次 select 调用要付出这些代价：</p>
+<ol>
+<li><strong>每次都要重建位图</strong>： <code>fd_set</code>  是输入输出参数，内核会把就绪的 fd 在位图里给你标出来，也就是说调用之后位图被改了，下次调用前必须  <code>FD_ZERO</code>  +  <code>FD_SET</code>  重来一遍。</li>
+<li><strong>两次拷贝</strong>：重建好的位图要先从用户态拷进内核（ <code>select()</code>  内部），内核遍历完，结果又要拷回用户态。</li>
+<li><strong>两次遍历</strong>：内核要遍历所有被监控的 fd 检查就绪状态（O (n)）；返回后用户态还得再遍历一遍位图，找出哪些 fd 被标记了（又是 O (n)）。</li>
+<li><strong>1024 硬限制</strong>： <code>fd_set</code>  是定长位图， <code>FD_SETSIZE</code>  默认 1024，超过就数组越界，行为未定义。你能改宏重编，但不推荐 —— 位图越大，每次调用的拷贝和遍历成本越高。</li>
+</ol>
+<p>select 用最朴素的方式解决问题，代价是每一次调用都是 O (n)，而且 n 被写死在 1024。</p>
+<hr />
+<h2 id="poll去掉了-1024-但没去掉-on"><a class="anchor" href="#poll去掉了-1024-但没去掉-on">#</a> poll：去掉了 1024 但没去掉 O (n)</h2>
+<p>poll 把位图换成了<strong>结构体数组</strong>，每个元素是：</p>
+<figure class="highlight c"><figcaption data-lang="c"></figcaption><table><tr><td data-num="1"></td><td><pre><span class="token keyword">struct</span> <span class="token class-name">pollfd</span> <span class="token punctuation">&#123;</span></pre></td></tr><tr><td data-num="2"></td><td><pre>    <span class="token keyword">int</span> fd<span class="token punctuation">;</span>       <span class="token comment">// 要监控的文件描述符</span></pre></td></tr><tr><td data-num="3"></td><td><pre>    <span class="token keyword">short</span> events<span class="token punctuation">;</span> <span class="token comment">// 用户关心的事件：POLLIN / POLLOUT...</span></pre></td></tr><tr><td data-num="4"></td><td><pre>    <span class="token keyword">short</span> revents<span class="token punctuation">;</span><span class="token comment">// 内核填回来的实际就绪事件</span></pre></td></tr><tr><td data-num="5"></td><td><pre><span class="token punctuation">&#125;</span><span class="token punctuation">;</span></pre></td></tr></table></figure><figure class="highlight c"><figcaption data-lang="c"></figcaption><table><tr><td data-num="1"></td><td><pre><span class="token keyword">struct</span> <span class="token class-name">pollfd</span> fds<span class="token punctuation">[</span><span class="token number">10</span><span class="token punctuation">]</span><span class="token punctuation">;</span></pre></td></tr><tr><td data-num="2"></td><td><pre>fds<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">.</span>fd <span class="token operator">=</span> conn_fd<span class="token punctuation">;</span></pre></td></tr><tr><td data-num="3"></td><td><pre>fds<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">.</span>events <span class="token operator">=</span> POLLIN<span class="token punctuation">;</span></pre></td></tr><tr><td data-num="4"></td><td><pre></pre></td></tr><tr><td data-num="5"></td><td><pre><span class="token keyword">int</span> n <span class="token operator">=</span> <span class="token function">poll</span><span class="token punctuation">(</span>fds<span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">1000</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// 数组长度随意，不再受 1024 限制</span></pre></td></tr><tr><td data-num="6"></td><td><pre></pre></td></tr><tr><td data-num="7"></td><td><pre><span class="token keyword">if</span> <span class="token punctuation">(</span>fds<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">.</span>revents <span class="token operator">&amp;</span> POLLIN<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span></pre></td></tr><tr><td data-num="8"></td><td><pre>    <span class="token comment">// 可读</span></pre></td></tr><tr><td data-num="9"></td><td><pre><span class="token punctuation">&#125;</span></pre></td></tr></table></figure><h3 id="改进与遗留问题"><a class="anchor" href="#改进与遗留问题">#</a> 改进与遗留问题</h3>
+<p>改进很明显：</p>
+<ul>
+<li><strong>数量上限没了</strong>：数组多长由你定，实际受  <code>ulimit -n</code>  约束。</li>
+<li><strong> <code>revents</code>  由内核填</strong>：不像 select 那样调用后要重建位图。</li>
+</ul>
+<p>但核心问题一个没解决：</p>
+<ul>
+<li>每次调用还是要把整个数组拷贝进内核；</li>
+<li>内核还是要遍历每一个 fd 去检查就绪状态；</li>
+<li>返回后用户态还是要遍历全部 fd，看谁的  <code>revents</code>  非零。</li>
+</ul>
+<p>所以 poll 只是把 select 的 “位图 + 1024 限制” 优化成了 “数组 + 无上限”，时间复杂度依然是 O (n)，与活跃连接数无关。连接多而活跃少时，poll 照样是把 1 万个 fd 从头扫到尾。</p>
+<hr />
+<h2 id="epoll让内核替你记账"><a class="anchor" href="#epoll让内核替你记账">#</a> epoll：让内核替你记账</h2>
+<p>epoll 换了打法，它把 “每次调用问一遍所有人” 改成了 “注册一次，之后谁有事谁主动报告”。对应三个系统调用：</p>
+<figure class="highlight c"><figcaption data-lang="c"></figcaption><table><tr><td data-num="1"></td><td><pre><span class="token keyword">int</span> epfd <span class="token operator">=</span> <span class="token function">epoll_create1</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// 创建 epoll 实例（内核里的一个对象）</span></pre></td></tr><tr><td data-num="2"></td><td><pre></pre></td></tr><tr><td data-num="3"></td><td><pre><span class="token keyword">struct</span> <span class="token class-name">epoll_event</span> ev<span class="token punctuation">;</span></pre></td></tr><tr><td data-num="4"></td><td><pre>ev<span class="token punctuation">.</span>events <span class="token operator">=</span> EPOLLIN<span class="token punctuation">;</span>           <span class="token comment">// 关心可读事件</span></pre></td></tr><tr><td data-num="5"></td><td><pre>ev<span class="token punctuation">.</span>data<span class="token punctuation">.</span>fd <span class="token operator">=</span> conn_fd<span class="token punctuation">;</span></pre></td></tr><tr><td data-num="6"></td><td><pre><span class="token function">epoll_ctl</span><span class="token punctuation">(</span>epfd<span class="token punctuation">,</span> EPOLL_CTL_ADD<span class="token punctuation">,</span> conn_fd<span class="token punctuation">,</span> <span class="token operator">&amp;</span>ev<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">// 注册 fd，之后不用再传</span></pre></td></tr><tr><td data-num="7"></td><td><pre></pre></td></tr><tr><td data-num="8"></td><td><pre><span class="token keyword">struct</span> <span class="token class-name">epoll_event</span> ready<span class="token punctuation">[</span><span class="token number">128</span><span class="token punctuation">]</span><span class="token punctuation">;</span></pre></td></tr><tr><td data-num="9"></td><td><pre><span class="token keyword">int</span> n <span class="token operator">=</span> <span class="token function">epoll_wait</span><span class="token punctuation">(</span>epfd<span class="token punctuation">,</span> ready<span class="token punctuation">,</span> <span class="token number">128</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">// 阻塞等就绪</span></pre></td></tr><tr><td data-num="10"></td><td><pre></pre></td></tr><tr><td data-num="11"></td><td><pre><span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> n<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span></pre></td></tr><tr><td data-num="12"></td><td><pre>    <span class="token function">handle</span><span class="token punctuation">(</span>ready<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>data<span class="token punctuation">.</span>fd<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">//ready [] 里全是就绪的 fd</span></pre></td></tr><tr><td data-num="13"></td><td><pre><span class="token punctuation">&#125;</span></pre></td></tr></table></figure><h3 id="内核实现要点"><a class="anchor" href="#内核实现要点">#</a> 内核实现要点</h3>
+<p>每个 fd 就绪时内核做了什么，是这道题的面试加分项：</p>
+<ol>
+<li><strong>红黑树（rbtree）</strong>： <code>epoll_ctl</code>  注册 fd 时，内核为它创建一个  <code>epitem</code>  节点挂在一棵红黑树上，key 就是 fd。以后不用再重复拷贝全部 fd 给内核 —— 树就长在内核里。</li>
+<li><strong>事件回调</strong>：每个 fd 就绪时（比如 socket 收到数据），底层驱动会触发回调  <code>ep_poll_callback</code> ，把对应的  <code>epitem</code>  从红黑树挪到<strong>就绪链表（rdllist）</strong>。这个回调是内核里早就挂好的，不依赖你去轮询。</li>
+<li><strong> <code>epoll_wait</code>  只做两件事</strong>：看就绪链表空不空；不空就把链表上的事件经  <code>copy_to_user</code>  拷回用户态。不需要遍历所有注册过的 fd，开销只和 “有多少 fd 真的就绪了” 成正比。</li>
+<li><strong>mmap 是误传</strong>：网上说 epoll 用 mmap 共享内存零拷贝，其实现在的内核里  <code>epoll_wait</code>  返回时仍然有一次  <code>copy_to_user</code> ，只是只拷贝就绪事件（通常几个），量小到可以忽略。真正省的是 “注册时一次性拷贝 vs 每次调用全量拷贝”。</li>
+</ol>
+<h3 id="性能曲线"><a class="anchor" href="#性能曲线">#</a> 性能曲线</h3>
+<p>所有连接都活跃时（比如压测），三者差距不大；连接数大而活跃比例低时（真实业务常态），select/poll 照样 O (n)，epoll 稳定 O (活跃数)，差距拉开一个数量级。</p>
+<hr />
+<h2 id="lt-与-et触发模式怎么选"><a class="anchor" href="#lt-与-et触发模式怎么选">#</a> LT 与 ET：触发模式怎么选</h2>
+<p>epoll 多出来的一个自由度是<strong>触发模式</strong>，这也是高频追问。</p>
+<h3 id="水平触发-lt默认"><a class="anchor" href="#水平触发-lt默认">#</a> 水平触发 LT（默认）</h3>
+<p>只要 fd 还有数据可读（缓冲区非空）， <code>epoll_wait</code>  每次都会返回它。像 select/poll 一样 “有就报”，编程简单，不容易丢事件 —— 即使你一次没读完，下次还会通知。</p>
+<h3 id="边缘触发-et"><a class="anchor" href="#边缘触发-et">#</a> 边缘触发 ET</h3>
+<p>只在<strong>状态发生变化</strong>的那一刻通知一次（比如缓冲区从 “空” 变 “非空”），之后不再重复通知。你这次没读完，剩下的数据就一直躺在缓冲区里，没人再叫你。</p>
+<p>ET 的代价和约束：</p>
+<ul>
+<li><strong>必须配合非阻塞 IO</strong>：ET 只通知一次，你必须循环  <code>read</code>  直到返回  <code>EAGAIN</code>  才能确认读完了。如果 fd 是阻塞的，最后一次 read 会卡死在那里（没数据了还在等），整个事件循环直接瘫痪。</li>
+<li><strong>必须一次处理完</strong>：读不完就丢了下次通知，所以代码必须严谨。</li>
+</ul>
+<figure class="highlight c"><figcaption data-lang="c"></figcaption><table><tr><td data-num="1"></td><td><pre><span class="token comment">// ET 模式的正确读法：非阻塞 + 循环读到 EAGAIN</span></pre></td></tr><tr><td data-num="2"></td><td><pre><span class="token keyword">while</span> <span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span></pre></td></tr><tr><td data-num="3"></td><td><pre>    <span class="token class-name">ssize_t</span> n <span class="token operator">=</span> <span class="token function">read</span><span class="token punctuation">(</span>fd<span class="token punctuation">,</span> buf<span class="token punctuation">,</span> <span class="token keyword">sizeof</span><span class="token punctuation">(</span>buf<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span></pre></td></tr><tr><td data-num="4"></td><td><pre>    <span class="token keyword">if</span> <span class="token punctuation">(</span>n <span class="token operator">></span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">&#123;</span></pre></td></tr><tr><td data-num="5"></td><td><pre>        <span class="token function">process</span><span class="token punctuation">(</span>buf<span class="token punctuation">,</span> n<span class="token punctuation">)</span><span class="token punctuation">;</span></pre></td></tr><tr><td data-num="6"></td><td><pre>    <span class="token punctuation">&#125;</span> <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>n <span class="token operator">==</span> <span class="token operator">-</span><span class="token number">1</span> <span class="token operator">&amp;&amp;</span> errno <span class="token operator">==</span> EAGAIN<span class="token punctuation">)</span> <span class="token punctuation">&#123;</span></pre></td></tr><tr><td data-num="7"></td><td><pre>        <span class="token keyword">break</span><span class="token punctuation">;</span>   <span class="token comment">// 读完了</span></pre></td></tr><tr><td data-num="8"></td><td><pre>    <span class="token punctuation">&#125;</span> <span class="token keyword">else</span> <span class="token punctuation">&#123;</span></pre></td></tr><tr><td data-num="9"></td><td><pre>        <span class="token keyword">break</span><span class="token punctuation">;</span>   <span class="token comment">// 出错或对端关闭</span></pre></td></tr><tr><td data-num="10"></td><td><pre>    <span class="token punctuation">&#125;</span></pre></td></tr><tr><td data-num="11"></td><td><pre><span class="token punctuation">&#125;</span></pre></td></tr></table></figure><h3 id="怎么选"><a class="anchor" href="#怎么选">#</a> 怎么选</h3>
+<p>追求极致性能、对代码可控性有信心 → ET；追求简单稳定、不想丢事件 → LT。大多数业务用 LT 就够了，Redis 的 Reactor 用的是 ET，Nginx 默认 LT 也支持 ET。</p>
+<h3 id="补充epolloneshot"><a class="anchor" href="#补充epolloneshot">#</a> 补充：EPOLLONESHOT</h3>
+<p>在 ET 下，一个 fd 的数据可能被多个线程同时  <code>epoll_wait</code>  到。要避免重复处理，注册时加  <code>EPOLLONESHOT</code> ，事件处理后要重新  <code>epoll_ctl</code>  才能再次触发。多线程 Reactor 的必修课。</p>
+<hr />
+<h2 id="面试官高频追问-top-6"><a class="anchor" href="#面试官高频追问-top-6">#</a> 面试官高频追问 Top 6</h2>
+<h3 id="q1连接数少的时候用哪个"><a class="anchor" href="#q1连接数少的时候用哪个">#</a> Q1：连接数少的时候用哪个？</h3>
+<p>几十到几百连接时三者性能差异很小。此时优先考虑<strong>跨平台</strong>：select/poll 是 POSIX 标准，macOS/Windows 都有；epoll 只有 Linux 有。所以 “连接少 + 要跨平台”→ select/poll；“Linux + 高并发”→ epoll；macOS 对应 kqueue，Windows 对应 IOCP。</p>
+<h3 id="q2select-的-1024-限制能不能改"><a class="anchor" href="#q2select-的-1024-限制能不能改">#</a> Q2：select 的 1024 限制能不能改？</h3>
+<p>能改  <code>FD_SETSIZE</code>  重新编译，但不推荐。位图变大会直接拉高每次调用的拷贝和遍历成本，而且改了宏不是所有库都跟着变。要支持大量 fd 就换 poll/epoll。</p>
+<h3 id="q3epoll-是不是异步的"><a class="anchor" href="#q3epoll-是不是异步的">#</a> Q3：epoll 是不是异步的？</h3>
+<p>不是严格意义上的异步 IO。epoll 本身还是<strong>同步阻塞</strong>模型 —— 你阻塞在  <code>epoll_wait</code>  上，内核只负责 “就绪通知”，数据还是要你自己  <code>read/write</code> 。真正的异步 IO（如 Windows IOCP、Linux AIO）是内核把数据搬好了再通知你。别把 “IO 多路复用” 和 “异步 IO” 混为一谈，这是常见的低级错误。</p>
+<h3 id="q4惊群thundering-herd是什么epoll-怎么处理"><a class="anchor" href="#q4惊群thundering-herd是什么epoll-怎么处理">#</a> Q4：惊群（thundering herd）是什么？epoll 怎么处理？</h3>
+<p>多个进程 / 线程同时  <code>epoll_wait</code>  同一个监听 socket，有新连接时内核可能唤醒全部，但只有一个能 accept 到，其余白醒一场。Linux 的解决方案是  <code>EPOLLEXCLUSIVE</code> （让内核只唤醒一个），或者经典做法：用一个主线程 accept，再把 fd 分发给工作线程。</p>
+<h3 id="q5et-模式下为什么必须非阻塞"><a class="anchor" href="#q5et-模式下为什么必须非阻塞">#</a> Q5：ET 模式下为什么必须非阻塞？</h3>
+<p>因为 ET 只通知一次，你必须循环读到  <code>EAGAIN</code>  才证明读完了。阻塞 fd 的最后一次  <code>read</code>  会永远等下去（没数据了），直接把事件循环卡死。所以 ET + 非阻塞是固定搭配。</p>
+<h3 id="q6poll-比-select-好在哪"><a class="anchor" href="#q6poll-比-select-好在哪">#</a> Q6：poll 比 select 好在哪？</h3>
+<p>两句话：不再受 1024 限制； <code>revents</code>  由内核回填，不需要每次重建集合。但 O (n) 的遍历问题和每次全量拷贝的问题都没解决，所以它只是 “中间态”。</p>
+<hr />
+<h2 id="总结"><a class="anchor" href="#总结">#</a> 总结</h2>
+<p>三个模型的内核开销差异，本质是<strong>数据处理方式</strong>的差异：</p>
+<ul>
+<li><strong>select</strong>：位图 ⊂ 固定 1024 ⊂ 每次全量拷贝 + 全量遍历 ⊂ 仅 LT</li>
+<li><strong>poll</strong>：数组 ⊂ 无上限 ⊂ 依然全量拷贝 + 全量遍历 ⊂ 仅 LT</li>
+<li><strong>epoll</strong>：红黑树 + 就绪链表 + 回调 ⊂ 注册一次 ⊂ 只处理活跃 fd ⊂ LT/ET</li>
+</ul>
+<p>面试官如果再问 “为什么性能差距这么大”，你就答：select/poll 的开销与 “总共监控多少 fd” 成正比，epoll 的开销与 “多少 fd 真的就绪” 成正比 —— 后者在绝大多数真实场景里小几个数量级。</p>
+<p>能把这句话说出口，这道题就算满分了。</p>
+
+      <div class="tags">
+          <a href="/tags/Linux/" rel="tag"><i class="ic i-tag"></i> Linux</a>
+          <a href="/tags/C/" rel="tag"><i class="ic i-tag"></i> C++</a>
+          <a href="/tags/%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/" rel="tag"><i class="ic i-tag"></i> 网络编程</a>
+          <a href="/tags/IO-%E5%A4%9A%E8%B7%AF%E5%A4%8D%E7%94%A8/" rel="tag"><i class="ic i-tag"></i> IO 多路复用</a>
+          <a href="/tags/select/" rel="tag"><i class="ic i-tag"></i> select</a>
+          <a href="/tags/poll/" rel="tag"><i class="ic i-tag"></i> poll</a>
+          <a href="/tags/epoll/" rel="tag"><i class="ic i-tag"></i> epoll</a>
+          <a href="/tags/%E7%B3%BB%E7%BB%9F%E8%B0%83%E7%94%A8/" rel="tag"><i class="ic i-tag"></i> 系统调用</a>
+          <a href="/tags/%E9%AB%98%E5%B9%B6%E5%8F%91/" rel="tag"><i class="ic i-tag"></i> 高并发</a>
+          <a href="/tags/%E9%9D%A2%E8%AF%95/" rel="tag"><i class="ic i-tag"></i> 面试</a>
+      </div>
+  </div>
+
+   <footer>
+
+    <div class="meta">
+  <span class="item">
+    <span class="icon">
+      <i class="ic i-calendar-check"></i>
+    </span>
+    <span class="text">更新于</span>
+    <time title="修改时间：2026-12-31 10:56:21" itemprop="dateModified" datetime="2026-12-31T10:56:21+08:00">2026-12-31</time>
+  </span>
+  <span id="2026/10/09/2026-10-09-select-poll-epoll-interview/" class="item leancloud_visitors" data-flag-title="select、poll、epoll 到底差在哪？从内核实现聊到面试官追问" title="阅读次数">
+      <span class="icon">
+        <i class="ic i-eye"></i>
+      </span>
+      <span class="text">阅读次数</span>
+      <span class="leancloud-visitors-count"></span>
+      <span class="text">次</span>
+  </span>
+</div>
+
+      
+
+      
+
+<div id="copyright">
+<ul>
+  <li class="author">
+    <strong>本文作者： </strong>小饼干 <i class="ic i-at"><em>@</em></i>沉思录
+  </li>
+  <li class="link">
+    <strong>本文链接：</strong>
+    <a href="https://haust-kevin.github.io/2026/10/09/2026-10-09-select-poll-epoll-interview/" title="select、poll、epoll 到底差在哪？从内核实现聊到面试官追问">https://haust-kevin.github.io/2026/10/09/2026-10-09-select-poll-epoll-interview/</a>
+  </li>
+  <li class="license">
+    <strong>版权声明： </strong>本站所有文章除特别声明外，均采用 <span class="exturl" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><i class="ic i-creative-commons"><em>(CC)</em></i>BY-NC-SA</span> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+  </footer>
+
+</article>
+
+  </div>
+  
+
+<div class="post-nav">
+    <div class="item left">
+      
+
+  <a href="/2026/04/12/2026-04-12-playwright-mcp-usage/" itemprop="url" rel="prev" data-background-image="https:&#x2F;&#x2F;cdn.jsdelivr.net&#x2F;gh&#x2F;haust-Kevin&#x2F;static@master&#x2F;images&#x2F;common&#x2F;202308191646854.jpg" title="Playwright MCP 使用指南">
+  <span class="type">上一篇</span>
+  <span class="category"><i class="ic i-flag"></i> AI</span>
+  <h3>Playwright MCP 使用指南</h3>
+  </a>
+
+    </div>
+    <div class="item right">
+    </div>
+</div>
+
+  
+  <div class="wrap" id="comments"></div>
+
+
+        </div>
+        <div id="sidebar">
+          
+
+<div class="inner">
+
+  <div class="panels">
+    <div class="inner">
+      <div class="contents panel pjax" data-title="文章目录">
+          <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#select-poll-epoll-%E5%88%B0%E5%BA%95%E5%B7%AE%E5%9C%A8%E5%93%AA%E4%BB%8E%E5%86%85%E6%A0%B8%E5%AE%9E%E7%8E%B0%E8%81%8A%E5%88%B0%E9%9D%A2%E8%AF%95%E5%AE%98%E8%BF%BD%E9%97%AE"><span class="toc-number">1.</span> <span class="toc-text"> select、poll、epoll 到底差在哪？从内核实现聊到面试官追问</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%AE%E5%BD%95"><span class="toc-number">1.1.</span> <span class="toc-text"> 目录</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%93%E8%AE%BA%E9%80%9F%E8%A7%88"><span class="toc-number">1.2.</span> <span class="toc-text"> 结论速览</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%83%8C%E6%99%AF%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81-io-%E5%A4%9A%E8%B7%AF%E5%A4%8D%E7%94%A8"><span class="toc-number">1.3.</span> <span class="toc-text"> 背景：为什么需要 IO 多路复用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#select%E5%85%A8%E9%87%8F%E6%8B%B7%E8%B4%9D%E4%B8%8E%E5%85%A8%E9%87%8F%E9%81%8D%E5%8E%86"><span class="toc-number">1.4.</span> <span class="toc-text"> select：全量拷贝与全量遍历</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80%E6%AC%A1%E8%B0%83%E7%94%A8%E7%9A%84%E5%9B%9B%E9%A1%B9%E4%BB%A3%E4%BB%B7"><span class="toc-number">1.4.1.</span> <span class="toc-text"> 一次调用的四项代价</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#poll%E5%8E%BB%E6%8E%89%E4%BA%86-1024-%E4%BD%86%E6%B2%A1%E5%8E%BB%E6%8E%89-on"><span class="toc-number">1.5.</span> <span class="toc-text"> poll：去掉了 1024 但没去掉 O (n)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%94%B9%E8%BF%9B%E4%B8%8E%E9%81%97%E7%95%99%E9%97%AE%E9%A2%98"><span class="toc-number">1.5.1.</span> <span class="toc-text"> 改进与遗留问题</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#epoll%E8%AE%A9%E5%86%85%E6%A0%B8%E6%9B%BF%E4%BD%A0%E8%AE%B0%E8%B4%A6"><span class="toc-number">1.6.</span> <span class="toc-text"> epoll：让内核替你记账</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%86%85%E6%A0%B8%E5%AE%9E%E7%8E%B0%E8%A6%81%E7%82%B9"><span class="toc-number">1.6.1.</span> <span class="toc-text"> 内核实现要点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%A7%E8%83%BD%E6%9B%B2%E7%BA%BF"><span class="toc-number">1.6.2.</span> <span class="toc-text"> 性能曲线</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#lt-%E4%B8%8E-et%E8%A7%A6%E5%8F%91%E6%A8%A1%E5%BC%8F%E6%80%8E%E4%B9%88%E9%80%89"><span class="toc-number">1.7.</span> <span class="toc-text"> LT 与 ET：触发模式怎么选</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B0%B4%E5%B9%B3%E8%A7%A6%E5%8F%91-lt%E9%BB%98%E8%AE%A4"><span class="toc-number">1.7.1.</span> <span class="toc-text"> 水平触发 LT（默认）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BE%B9%E7%BC%98%E8%A7%A6%E5%8F%91-et"><span class="toc-number">1.7.2.</span> <span class="toc-text"> 边缘触发 ET</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E9%80%89"><span class="toc-number">1.7.3.</span> <span class="toc-text"> 怎么选</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A1%A5%E5%85%85epolloneshot"><span class="toc-number">1.7.4.</span> <span class="toc-text"> 补充：EPOLLONESHOT</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%9D%A2%E8%AF%95%E5%AE%98%E9%AB%98%E9%A2%91%E8%BF%BD%E9%97%AE-top-6"><span class="toc-number">1.8.</span> <span class="toc-text"> 面试官高频追问 Top 6</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#q1%E8%BF%9E%E6%8E%A5%E6%95%B0%E5%B0%91%E7%9A%84%E6%97%B6%E5%80%99%E7%94%A8%E5%93%AA%E4%B8%AA"><span class="toc-number">1.8.1.</span> <span class="toc-text"> Q1：连接数少的时候用哪个？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#q2select-%E7%9A%84-1024-%E9%99%90%E5%88%B6%E8%83%BD%E4%B8%8D%E8%83%BD%E6%94%B9"><span class="toc-number">1.8.2.</span> <span class="toc-text"> Q2：select 的 1024 限制能不能改？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#q3epoll-%E6%98%AF%E4%B8%8D%E6%98%AF%E5%BC%82%E6%AD%A5%E7%9A%84"><span class="toc-number">1.8.3.</span> <span class="toc-text"> Q3：epoll 是不是异步的？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#q4%E6%83%8A%E7%BE%A4thundering-herd%E6%98%AF%E4%BB%80%E4%B9%88epoll-%E6%80%8E%E4%B9%88%E5%A4%84%E7%90%86"><span class="toc-number">1.8.4.</span> <span class="toc-text"> Q4：惊群（thundering herd）是什么？epoll 怎么处理？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#q5et-%E6%A8%A1%E5%BC%8F%E4%B8%8B%E4%B8%BA%E4%BB%80%E4%B9%88%E5%BF%85%E9%A1%BB%E9%9D%9E%E9%98%BB%E5%A1%9E"><span class="toc-number">1.8.5.</span> <span class="toc-text"> Q5：ET 模式下为什么必须非阻塞？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#q6poll-%E6%AF%94-select-%E5%A5%BD%E5%9C%A8%E5%93%AA"><span class="toc-number">1.8.6.</span> <span class="toc-text"> Q6：poll 比 select 好在哪？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-number">1.9.</span> <span class="toc-text"> 总结</span></a></li></ol></li></ol>
+      </div>
+      <div class="related panel pjax" data-title="系列文章">
+        <ul>
+          <li><a href="/2025/01/26/2025-01-singleton-in-so/" rel="bookmark" title="单例模式的陷阱">单例模式的陷阱</a></li><li><a href="/2025/03/16/2025-03-understanding-of-shared-from-this/" rel="bookmark" title="C++：深入理解 std::enable_shared_from_this 与 shared_from_this">C++：深入理解 std::enable_shared_from_this 与 shared_from_this</a></li><li><a href="/2025/03/17/2025-04-threadpool-by-cpp-01-fwk/" rel="bookmark" title="C++ ThreadPool：01. Java ThreadPoolExecutor 的 C++ 实现">C++ ThreadPool：01. Java ThreadPoolExecutor 的 C++ 实现</a></li><li><a href="/2025/03/18/2025-04-threadpool-by-cpp-02-blockingqueue-md/" rel="bookmark" title="C++ ThreadPool：02. BlockingQueue 的实现">C++ ThreadPool：02. BlockingQueue 的实现</a></li><li><a href="/2025/11/01/2025-11-01-global-destruct-trap/" rel="bookmark" title="全局对象析构陷阱：为什么不能依赖其他全局或单例对象">全局对象析构陷阱：为什么不能依赖其他全局或单例对象</a></li><li><a href="/2025/11/02/2025-11-02-design-patterns-in-cpp/" rel="bookmark" title="23 种设计模式完整指南 - C++实现详解">23 种设计模式完整指南 - C++实现详解</a></li><li class="active"><a href="/2026/10/09/2026-10-09-select-poll-epoll-interview/" rel="bookmark" title="select、poll、epoll 到底差在哪？从内核实现聊到面试官追问">select、poll、epoll 到底差在哪？从内核实现聊到面试官追问</a></li>
+        </ul>
+      </div>
+      <div class="overview panel" data-title="站点概览">
+        <div class="author" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <img class="image" itemprop="image" alt="小饼干"
+      data-src="/images/avatar.jpg">
+  <p class="name" itemprop="name">小饼干</p>
+  <div class="description" itemprop="description">思考未知，追求卓越</div>
+</div>
+
+<nav class="state">
+    <div class="item posts">
+      <a href="/archives/">
+        <span class="count">27</span>
+        <span class="name">文章</span>
+      </a>
+    </div>
+    <div class="item categories">
+      <a href="/categories/">
+        <span class="count">19</span>
+        <span class="name">分类</span>
+      </a>
+    </div>
+    <div class="item tags">
+      <a href="/tags/">
+        <span class="count">69</span>
+        <span class="name">标签</span>
+      </a>
+    </div>
+</nav>
+
+<div class="social">
+      <span class="exturl item github" data-url="aHR0cHM6Ly9naXRodWIuY29tL2hhdXN0LUtldmlu" title="https:&#x2F;&#x2F;github.com&#x2F;haust-Kevin"><i class="ic i-github"></i></span>
+      <span class="exturl item zhihu" data-url="aHR0cHM6Ly93d3cuemhpaHUuY29tL3Blb3BsZS93YW5nLWRpbmctYmFuZy05Ng==" title="https:&#x2F;&#x2F;www.zhihu.com&#x2F;people&#x2F;wang-ding-bang-96"><i class="ic i-zhihu"></i></span>
+      <a href="/about/about-me" title="&#x2F;about&#x2F;about-me" class="item about"><i class="ic i-address-card"></i></a>
+      <span class="exturl item email" data-url="bWFpbHRvOjMzNjQ5MTc5OTBAcXEuY29t" title="mailto:3364917990@qq.com"><i class="ic i-envelope"></i></span>
+      <span class="exturl item bilibili" data-url="aHR0cHM6Ly9zcGFjZS5iaWxpYmlsaS5jb20vNDgxNzgwMTcw" title="https:&#x2F;&#x2F;space.bilibili.com&#x2F;481780170"><i class="ic i-bilibili"></i></span>
+      <span class="exturl item qq" data-url="aHR0cDovL3dwYS5xcS5jb20vbXNncmQ/dj0zJnVpbj0zMzY0OTE3OTkwJnNpdGU9cXEmbWVudT15ZXM=" title="http:&#x2F;&#x2F;wpa.qq.com&#x2F;msgrd?v&#x3D;3&amp;uin&#x3D;3364917990&amp;site&#x3D;qq&amp;menu&#x3D;yes"><i class="ic i-qq"></i></span>
+</div>
+
+<ul class="menu">
+  
+    
+  <li class="item">
+    <a href="/" rel="section"><i class="ic i-home"></i>首页</a>
+  </li>
+
+        
+  <li class="item dropdown">
+      <a href="javascript:void(0);"><i class="ic i-feather"></i>文章</a>
+    <ul class="submenu">
+
+        
+  <li class="item">
+    <a href="/archives/" rel="section"><i class="ic i-list-alt"></i>归档</a>
+  </li>
+
+        
+  <li class="item">
+    <a href="/categories/" rel="section"><i class="ic i-th"></i>分类</a>
+  </li>
+
+        
+  <li class="item">
+    <a href="/tags/" rel="section"><i class="ic i-tags"></i>标签</a>
+  </li>
+
+  </ul>
+        
+  <li class="item dropdown">
+      <a href="/links/friends/" rel="section"><i class="ic i-link"></i>链接</a>
+    <ul class="submenu">
+
+        
+  <li class="item">
+    <a href="/links/friends/" rel="section"><i class="ic i-heart"></i>友链</a>
+  </li>
+
+        
+  <li class="item">
+    <a href="/links/recommend/" rel="section"><i class="ic i-magic"></i>推荐</a>
+  </li>
+
+  </ul>
+        
+  <li class="item dropdown">
+      <a href="javascript:void(0);"><i class="ic i-user"></i>关于</a>
+    <ul class="submenu">
+
+        
+  <li class="item">
+    <a href="/about/about-me/" rel="section"><i class="ic i-address-card"></i>博主</a>
+  </li>
+
+        
+  <li class="item">
+    <a href="/about/about-site/" rel="section"><i class="ic i-cloud"></i>本站</a>
+  </li>
+
+  </ul>
+    
+  <li class="item">
+    <a href="/moments/" rel="section"><i class="ic i-pen"></i>说说</a>
+  </li>
+
+    
+  <li class="item">
+    <span class="exturl" data-url="aHR0cHM6Ly93d3cudHJhdmVsbGluZ3MuY24vZ28uaHRtbA=="><i class="ic i-paper-plane"></i>开往</span>
+  </li>
+
+
+</ul>
+
+      </div>
+    </div>
+  </div>
+
+  <ul id="quick">
+    <li class="prev pjax">
+    </li>
+    <li class="up"><i class="ic i-arrow-up"></i></li>
+    <li class="down"><i class="ic i-arrow-down"></i></li>
+    <li class="next pjax">
+    </li>
+    <li class="percent"></li>
+  </ul>
+</div>
+
+
+        </div>
+        <div class="dimmer"></div>
+      </div>
+    </main>
+    <footer id="footer">
+      <div class="inner">
+        <div class="widgets">
+          
+<div class="rpost pjax">
+  <h2>随机文章</h2>
+  <ul>
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/%E9%9D%A2%E8%AF%95%E6%8C%87%E5%8C%97/" title="分类于 面试指北">面试指北</a>
+<i class="ic i-angle-right"></i>
+<a href="/categories/%E9%9D%A2%E8%AF%95%E6%8C%87%E5%8C%97/Java/" title="分类于 Java">Java</a>
+</div>
+
+    <span><a href="/2023/10/26/2023-10-interview-jvm/" title="面试指北：Java 虚拟机">面试指北：Java 虚拟机</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/%E5%A5%BD%E6%96%87%E6%91%98%E6%8A%84/" title="分类于 好文摘抄">好文摘抄</a>
+<i class="ic i-angle-right"></i>
+<a href="/categories/%E5%A5%BD%E6%96%87%E6%91%98%E6%8A%84/%E5%B0%8F%E8%AF%B4/" title="分类于 小说">小说</a>
+</div>
+
+    <span><a href="/2023/08/20/2023-08-%E7%8B%82%E4%BA%BA%E6%97%A5%E8%AE%B0/" title="狂人日记">狂人日记</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2023/09/04/2023-09-sgs-wallpaper/" title="三国杀官方原画">三国杀官方原画</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/AI/" title="分类于 AI">AI</a>
+</div>
+
+    <span><a href="/2026/04/12/2026-04-12-playwright-mcp-usage/" title="Playwright MCP 使用指南">Playwright MCP 使用指南</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/%E9%9D%A2%E8%AF%95%E6%8C%87%E5%8C%97/" title="分类于 面试指北">面试指北</a>
+<i class="ic i-angle-right"></i>
+<a href="/categories/%E9%9D%A2%E8%AF%95%E6%8C%87%E5%8C%97/Web/" title="分类于 Web">Web</a>
+</div>
+
+    <span><a href="/2023/11/01/2023-11-interview-web-spring/" title="面试指北：Spring">面试指北：Spring</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/AI/" title="分类于 AI">AI</a>
+</div>
+
+    <span><a href="/2026/04/12/2026-04-12-Connecting-OpenCode-to-GitHub-MCP-Server/" title="在 OpenCode 里使用 GitHub MCP Server 访问 GitHub">在 OpenCode 里使用 GitHub MCP Server 访问 GitHub</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/" title="分类于 技术分享">技术分享</a>
+<i class="ic i-angle-right"></i>
+<a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/C/" title="分类于 C++">C++</a>
+</div>
+
+    <span><a href="/2025/03/18/2025-04-threadpool-by-cpp-02-blockingqueue-md/" title="C++ ThreadPool：02. BlockingQueue 的实现">C++ ThreadPool：02. BlockingQueue 的实现</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/Linux/" title="分类于 Linux">Linux</a>
+</div>
+
+    <span><a href="/2023/08/17/2023-08-brew-replace-download-source/" title="HomeBrew：brew 更换下载源">HomeBrew：brew 更换下载源</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/Linux/" title="分类于 Linux">Linux</a>
+</div>
+
+    <span><a href="/2023/08/19/2023-08-docker-container-2-image/" title="Docker：容器备份">Docker：容器备份</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/" title="分类于 数据库">数据库</a>
+</div>
+
+    <span><a href="/2023/10/28/2023-10-interview-db-mysql/" title="面试指北：MySQL 数据库">面试指北：MySQL 数据库</a></span>
+  </li>
+
+  </ul>
+</div>
+<div>
+  <h2>最新评论</h2>
+  <ul class="leancloud-recent-comment"></ul>
+</div>
+
+        </div>
+        <div class="status">
+  <div class="copyright">
+    
+    &copy; 2023 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="ic i-blog"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">小饼干 @ Kevin's Blog</span>
+  </div>
+  <div class="count">
+    <span class="post-meta-item-icon">
+      <i class="ic i-chart-area"></i>
+    </span>
+    <span title="站点总字数">162k 字</span>
+
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="ic i-coffee"></i>
+    </span>
+    <span title="站点阅读时长">2:27</span>
+  </div>
+  <div class="powered-by">
+    基于 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & Theme.<span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL2FtZWhpbWUvaGV4by10aGVtZS1zaG9rYQ==">Shoka</span>
+  </div>
+</div>
+
+      </div>
+    </footer>
+  </div>
+<script data-config type="text/javascript">
+  var LOCAL = {
+    path: '2026/10/09/2026-10-09-select-poll-epoll-interview/',
+    favicon: {
+      show: "要每天开心哦 ^_^",
+      hide: "等你回来呦~"
+    },
+    search : {
+      placeholder: "文章搜索",
+      empty: "关于 「 ${query} 」，什么也没搜到",
+      stats: "${time} ms 内找到 ${hits} 条结果"
+    },
+    valine: true,fancybox: true,
+    copyright: '复制成功，转载请遵守 <i class="ic i-creative-commons"></i>BY-NC-SA 协议。',
+    ignores : [
+      function(uri) {
+        return uri.includes('#');
+      },
+      function(uri) {
+        return new RegExp(LOCAL.path+"$").test(uri);
+      }
+    ]
+  };
+</script>
+
+<script src="https://cdn.polyfill.io/v2/polyfill.js"></script>
+
+<script src="//cdn.jsdelivr.net/combine/npm/pace-js@1.0.2/pace.min.js,npm/pjax@0.2.8/pjax.min.js,npm/whatwg-fetch@3.4.0/dist/fetch.umd.min.js,npm/animejs@3.2.0/lib/anime.min.js,npm/algoliasearch@4/dist/algoliasearch-lite.umd.js,npm/instantsearch.js@4/dist/instantsearch.production.min.js,npm/lozad@1/dist/lozad.min.js,npm/quicklink@2/dist/quicklink.umd.js"></script>
+
+<script src="/js/app.js?v=0.2.5"></script>
+
+
+
+
+</body>
+</html>

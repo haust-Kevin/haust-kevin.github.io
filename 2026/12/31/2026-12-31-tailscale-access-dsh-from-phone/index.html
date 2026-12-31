@@ -78,7 +78,7 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
       <i class="ic i-pen"></i>
     </span>
     <span class="text">本文字数</span>
-    <span>3.9k</span>
+    <span>4.1k</span>
     <span class="text">字</span>
   </span>
   <span class="item" title="阅读时长">
@@ -119,12 +119,12 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
       </div>
       <div id="imgs" class="pjax">
         <ul>
-          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202308191646850.jpg"></li>
-          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309022040045.jpg"></li>
+          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309031423788.jpg"></li>
+          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/20250119182810269.png"></li>
+          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309031423790.jpg"></li>
+          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309031653320.jpg"></li>
+          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309022040034.jpg"></li>
           <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309031653322.jpg"></li>
-          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202309031423779.jpg"></li>
-          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202308191646843.jpg"></li>
-          <li class="item" data-background-image="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/common/202308191646847.jpg"></li>
         </ul>
       </div>
       
@@ -214,6 +214,10 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
 </div>
 <h2 id="第三步手机端安装-tailscale"><a class="anchor" href="#第三步手机端安装-tailscale">#</a> 第三步：手机端安装 Tailscale</h2>
 <p>iOS 在 App Store 搜 Tailscale，Android 在 Google Play 下载；用不了 Google Play 的话，GitHub 上  <code>tailscale/tailscale-android</code>  的 Releases 页面有 APK。安装后用<strong>和电脑同一个账号</strong>登录，然后把开关拨到连接。</p>
+<p>连接成功后长这样，页面下方列出的是网络里的所有设备，以及它们各自的  <code>100.x</code>  地址，电脑的那条也在其中：</p>
+<p>
+<img data-src="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/20261231115739122.jpg" alt="Tailscale 手机端：已连接，并列出网络中的设备与各自的 100.x 地址" width="1080" height="2400" style="width:360px;height:560px;object-fit:cover;object-position:top;">
+</p>
 <p>从这一刻起，手机就仿佛和电脑在同一个局域网里。几个细节：</p>
 <ul>
 <li>手机上 Tailscale 会占用系统唯一的 VPN 通道，和其他 VPN 类软件不能同时开；</li>
@@ -227,6 +231,13 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
 <li><strong>图省事</strong>：直接「继续访问」。链路本身有 Tailscale 和 TLS 的双重保护，中间人风险很低，日常用足够。</li>
 </ul>
 <p>证书过了之后，页面会用 token 换取会话 cookie，然后自动跳转到正常的 DSH 界面 —— 就是你在电脑上看到的那个 Web 界面，会话、工具、终端都在。之后把  <code>https://100.64.0.100:57445/</code> （不带 token）加到手机主屏幕就行。</p>
+<p>下面两张就是手机上打开的样子：新建会话页能切换工作区和模式，输入框、模型选择都和电脑上一致；侧边栏里的工作区和历史会话也能直接切：</p>
+<p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:0.5rem 0;">
+  <img data-src="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/20261231115738890.jpg" alt="手机浏览器里打开的 DSH 新建会话页" width="1080" height="2400" style="flex:1 1 240px;max-width:min(340px,100%);height:auto;">
+  <img data-src="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/20261231115739003.jpg" alt="手机浏览器里打开的 DSH 侧边栏" width="1080" height="2400" style="flex:1 1 240px;max-width:min(340px,100%);height:auto;">
+</div>
+</p>
 <div class="note success">
 <p>如果哪天打开后看到的是登录页而不是 DSH 界面（比如 DSH 重启后换了端口，或者你清过浏览器数据），在电脑设置页重新复制一次链接访问即可。登录页本身也支持粘贴完整链接或者只粘贴 token。</p>
 </div>
@@ -253,6 +264,8 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
 <li>不要再把这个端口映射到公网或者套一层反向代理暴露出去。Tailscale 已经解决了可达性问题，再暴露一层等于白费。</li>
 <li>手机丢了的话，去 Tailscale 的管理后台把那台设备移出网络，再在 DSH 的设备管理里把它退出登录。</li>
 </ul>
+<p>管理后台的 Machines 页面里，每台设备右侧的「…」菜单中就有 Remove：</p>
+<p><img data-src="https://cdn.jsdelivr.net/gh/haust-Kevin/static@master/images/20261231114705031.png" alt="Tailscale 管理后台：在 Machines 页面移除设备" /></p>
 <h2 id="小结"><a class="anchor" href="#小结">#</a> 小结</h2>
 <p>整套方案的妙处在于分工：Tailscale 用 WireGuard 把手机和电脑拉进同一张虚拟局域网，解决「够得到」；DSH 自带的浏览器访问提供 HTTPS、token 认证和会话管理，解决「谁能进」。两者都是现成的，配置加起来不到十分钟，之后手机上打开的就是电脑上那个完整的 DSH—— 会话同步、工具、终端一个不少。</p>
 
@@ -273,7 +286,7 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
       <i class="ic i-calendar-check"></i>
     </span>
     <span class="text">更新于</span>
-    <time title="修改时间：2026-12-31 11:14:07" itemprop="dateModified" datetime="2026-12-31T11:14:07+08:00">2026-12-31</time>
+    <time title="修改时间：2026-12-31 11:57:52" itemprop="dateModified" datetime="2026-12-31T11:57:52+08:00">2026-12-31</time>
   </span>
   <span id="2026/12/31/2026-12-31-tailscale-access-dsh-from-phone/" class="item leancloud_visitors" data-flag-title="用 Tailscale 从手机远程访问电脑上的 DSH" title="阅读次数">
       <span class="icon">
@@ -315,7 +328,7 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
     <div class="item left">
       
 
-  <a href="/2026/10/09/2026-10-09-select-poll-epoll-interview/" itemprop="url" rel="prev" data-background-image="https:&#x2F;&#x2F;cdn.jsdelivr.net&#x2F;gh&#x2F;haust-Kevin&#x2F;static@master&#x2F;images&#x2F;common&#x2F;202308191646855.jpg" title="select、poll、epoll 到底差在哪？从内核实现聊到面试官追问">
+  <a href="/2026/10/09/2026-10-09-select-poll-epoll-interview/" itemprop="url" rel="prev" data-background-image="https:&#x2F;&#x2F;cdn.jsdelivr.net&#x2F;gh&#x2F;haust-Kevin&#x2F;static@master&#x2F;images&#x2F;common&#x2F;202309022040032.jpg" title="select、poll、epoll 到底差在哪？从内核实现聊到面试官追问">
   <span class="type">上一篇</span>
   <span class="category"><i class="ic i-flag"></i> 技术分享</span>
   <h3>select、poll、epoll 到底差在哪？从内核实现聊到面试官追问</h3>
@@ -488,10 +501,9 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
   <li class="item">
     
 <div class="breadcrumb">
-<a href="/categories/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/" title="分类于 环境搭建">环境搭建</a>
 </div>
 
-    <span><a href="/2025/01/19/2025-01-rust-init-env/" title="Rust：环境搭建">Rust：环境搭建</a></span>
+    <span><a href="/2023/08/15/2023-08-hello-world/" title="Hello World">Hello World</a></span>
   </li>
 
       
@@ -501,19 +513,7 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
 <a href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/" title="分类于 数据库">数据库</a>
 </div>
 
-    <span><a href="/2023/10/28/2023-10-interview-db-mysql/" title="面试指北：MySQL 数据库">面试指北：MySQL 数据库</a></span>
-  </li>
-
-      
-  <li class="item">
-    
-<div class="breadcrumb">
-<a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/" title="分类于 技术分享">技术分享</a>
-<i class="ic i-angle-right"></i>
-<a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/C/" title="分类于 C++">C++</a>
-</div>
-
-    <span><a href="/2025/11/02/2025-11-02-design-patterns-in-cpp/" title="23 种设计模式完整指南 - C++实现详解">23 种设计模式完整指南 - C++实现详解</a></span>
+    <span><a href="/2023/10/28/2023-10-interview-db-redis/" title="面试指北：Redis 数据库">面试指北：Redis 数据库</a></span>
   </li>
 
       
@@ -522,22 +522,30 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
 <div class="breadcrumb">
 <a href="/categories/%E9%9D%A2%E8%AF%95%E6%8C%87%E5%8C%97/" title="分类于 面试指北">面试指北</a>
 <i class="ic i-angle-right"></i>
-<a href="/categories/%E9%9D%A2%E8%AF%95%E6%8C%87%E5%8C%97/Web/" title="分类于 Web">Web</a>
+<a href="/categories/%E9%9D%A2%E8%AF%95%E6%8C%87%E5%8C%97/Java/" title="分类于 Java">Java</a>
 </div>
 
-    <span><a href="/2023/11/01/2023-11-interview-web-spring/" title="面试指北：Spring">面试指北：Spring</a></span>
+    <span><a href="/2023/10/26/2023-10-interview-jvm/" title="面试指北：Java 虚拟机">面试指北：Java 虚拟机</a></span>
   </li>
 
       
   <li class="item">
     
 <div class="breadcrumb">
-<a href="/categories/%E5%A5%BD%E6%96%87%E6%91%98%E6%8A%84/" title="分类于 好文摘抄">好文摘抄</a>
-<i class="ic i-angle-right"></i>
-<a href="/categories/%E5%A5%BD%E6%96%87%E6%91%98%E6%8A%84/%E5%B0%8F%E8%AF%B4/" title="分类于 小说">小说</a>
+<a href="/categories/AI/" title="分类于 AI">AI</a>
 </div>
 
-    <span><a href="/2023/08/20/2023-08-%E7%8B%82%E4%BA%BA%E6%97%A5%E8%AE%B0/" title="狂人日记">狂人日记</a></span>
+    <span><a href="/2026/04/12/2026-04-12-playwright-mcp-usage/" title="Playwright MCP 使用指南">Playwright MCP 使用指南</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/" title="分类于 技术分享">技术分享</a>
+</div>
+
+    <span><a href="/2026/10/09/2026-10-09-select-poll-epoll-interview/" title="select、poll、epoll 到底差在哪？从内核实现聊到面试官追问">select、poll、epoll 到底差在哪？从内核实现聊到面试官追问</a></span>
   </li>
 
       
@@ -556,42 +564,46 @@ Kevin's Blog = 沉思录 = Talk is cheap. Show me the skill.</title>
   <li class="item">
     
 <div class="breadcrumb">
-<a href="/categories/%E4%BA%BA%E6%96%87%E7%A4%BE%E7%A7%91/" title="分类于 人文社科">人文社科</a>
-</div>
-
-    <span><a href="/2023/08/22/2023-08-%E7%BD%97%E7%BF%94%E8%B0%88%E3%80%8A%E9%87%8D%E5%88%91%E4%B8%BB%E4%B9%89%E3%80%8B/" title="罗翔说刑法：重刑主义">罗翔说刑法：重刑主义</a></span>
-  </li>
-
-      
-  <li class="item">
-    
-<div class="breadcrumb">
-<a href="/categories/%E9%9D%A2%E8%AF%95%E6%8C%87%E5%8C%97/" title="分类于 面试指北">面试指北</a>
-<i class="ic i-angle-right"></i>
-<a href="/categories/%E9%9D%A2%E8%AF%95%E6%8C%87%E5%8C%97/%E4%B8%AD%E9%97%B4%E4%BB%B6/" title="分类于 中间件">中间件</a>
-</div>
-
-    <span><a href="/2023/11/03/2023-11-interview-middleware-mq/" title="面试指北：消息队列">面试指北：消息队列</a></span>
-  </li>
-
-      
-  <li class="item">
-    
-<div class="breadcrumb">
 <a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/" title="分类于 技术分享">技术分享</a>
+<i class="ic i-angle-right"></i>
+<a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/C/" title="分类于 C++">C++</a>
 </div>
 
-    <span><a href="/2026/10/09/2026-10-09-select-poll-epoll-interview/" title="select、poll、epoll 到底差在哪？从内核实现聊到面试官追问">select、poll、epoll 到底差在哪？从内核实现聊到面试官追问</a></span>
+    <span><a href="/2025/11/01/2025-11-01-global-destruct-trap/" title="全局对象析构陷阱：为什么不能依赖其他全局或单例对象">全局对象析构陷阱：为什么不能依赖其他全局或单例对象</a></span>
   </li>
 
       
   <li class="item">
     
 <div class="breadcrumb">
-<a href="/categories/Linux/" title="分类于 Linux">Linux</a>
+<a href="/categories/%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3/" title="分类于 算法题解">算法题解</a>
+<i class="ic i-angle-right"></i>
+<a href="/categories/%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3/LeetCode/" title="分类于 LeetCode">LeetCode</a>
 </div>
 
-    <span><a href="/2023/08/19/2023-08-docker-container-2-image/" title="Docker：容器备份">Docker：容器备份</a></span>
+    <span><a href="/2024/04/27/2024-04-leetcode-permutation-sequence/" title="LeetCode：60. 排列序列">LeetCode：60. 排列序列</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/%E5%A5%BD%E6%96%87%E6%91%98%E6%8A%84/" title="分类于 好文摘抄">好文摘抄</a>
+<i class="ic i-angle-right"></i>
+<a href="/categories/%E5%A5%BD%E6%96%87%E6%91%98%E6%8A%84/%E5%B0%8F%E8%AF%B4/" title="分类于 小说">小说</a>
+</div>
+
+    <span><a href="/2023/08/20/2023-08-%E7%8B%82%E4%BA%BA%E6%97%A5%E8%AE%B0/" title="狂人日记">狂人日记</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+<a href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/" title="分类于 数据库">数据库</a>
+</div>
+
+    <span><a href="/2023/10/28/2023-10-interview-db-mysql/" title="面试指北：MySQL 数据库">面试指北：MySQL 数据库</a></span>
   </li>
 
   </ul>
